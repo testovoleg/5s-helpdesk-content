@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T14:06:30+03:00",
+  "generated_at": "2026-11-30T14:10:05+03:00",
   "count": 689,
   "sections": {
     "tips": [
@@ -821,7 +821,7 @@
       "path": "tips/5S AUTO/Автосервис/Как отвязать автомобиль клиента",
       "file": "kak-otvyazat-avtomobil-klienta.md",
       "id": "kak-otvyazat-avtomobil-klienta",
-      "sha": "20a2da7fc5ace28b53fa3c7d4371ebd697647d23",
+      "sha": "0d472327d029b9047c5c90503600de5c4f1ca93f",
       "title": "Как отвязать автомобиль клиента",
       "type": "tips",
       "order": 0,
