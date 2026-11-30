@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T14:14:29+03:00",
+  "generated_at": "2026-11-30T14:18:54+03:00",
   "count": 689,
   "sections": {
     "tips": [
@@ -845,7 +845,7 @@
       "path": "tips/5S AUTO/Администрирование/Новое подразделение не отображается при настройке доступа по подразделениям",
       "file": "novoe-podrazdelenie-ne-otobrazhaetsya-v-dostupe-po-podrazdeleniyam.md",
       "id": "novoe-podrazdelenie-ne-otobrazhaetsya-v-dostupe-po-podrazdeleniyam",
-      "sha": "c2a75601a3c19b9bb725e2f356c279f0682d8365",
+      "sha": "0b895be2ecdba778fe75d4df8362a0a09877da84",
       "title": "Новое подразделение не отображается при настройке доступа по подразделениям",
       "type": "tips",
       "order": 0,
@@ -863,7 +863,7 @@
       "path": "tips/5S AUTO/CRM/Фильтр сделок по подразделению показывает сделки другого подразделения",
       "file": "filtr-sdelok-pokazyvaet-drugie-podrazdeleniya.md",
       "id": "filtr-sdelok-pokazyvaet-drugie-podrazdeleniya",
-      "sha": "a471993852121c014882bdefa71f70f7a02bf6db",
+      "sha": "a590cd065edd87e4e0c9f2e678c55ec8d1597267",
       "title": "Фильтр сделок по подразделению показывает сделки другого подразделения",
       "type": "tips",
       "order": 16,
