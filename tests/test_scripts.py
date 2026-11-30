@@ -227,5 +227,96 @@ class IndexContentTest(unittest.TestCase):
         self.assertFalse(gi.same_content([], {"count": 1}))
 
 
+class TipSectionsTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        old_root = cc.ROOT
+        cc.ROOT = self.root
+        self.addCleanup(lambda: setattr(cc, "ROOT", old_root))
+
+        for rel in (
+            "tips/G/tip-a/tip-a.md",
+            "tips/G/tip-b/tip-b.md",
+            "articles/G/art-1/art-1.md",
+            "lessons/C/les-1/les-1.md",
+        ):
+            p = self.root / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text("# Заголовок\n", encoding="utf-8")
+
+    def test_valid_sections_pass(self):
+        tip_a = self.root / "tips/G/tip-a/tip-a.md"
+        tip_a.write_text(
+            "# Совет A\n\n## См. также\n\n- [B](../tip-b/tip-b.md)\n\n"
+            "## Материалы для изучения\n\n- [S](../../../articles/G/art-1/art-1.md)\n"
+            "- [L](../../../lessons/C/les-1/les-1.md)\n",
+            encoding="utf-8",
+        )
+        errors: list[str] = []
+        cc.check_tip_sections(tip_a, errors)
+        self.assertEqual(errors, [])
+
+    def test_wrong_section_types_and_overlap_fail(self):
+        tip_a = self.root / "tips/G/tip-a/tip-a.md"
+        tip_a.write_text(
+            "# Совет A\n\n## См. также\n\n"
+            "- [A](tip-a.md)\n"
+            "- [B](../tip-b/tip-b.md)\n"
+            "- [Art](../../../articles/G/art-1/art-1.md)\n\n"
+            "## Материалы для изучения\n\n"
+            "- [B](../tip-b/tip-b.md)\n",
+            encoding="utf-8",
+        )
+        errors: list[str] = []
+        cc.check_tip_sections(tip_a, errors)
+        joined = "\n".join(errors)
+        self.assertIn("ссылка на самого себя", joined)
+        self.assertIn("только советы", joined)
+        self.assertIn("только статьи и уроки", joined)
+        self.assertIn("указан и в «См. также», и в «Материалах для изучения»", joined)
+
+    def test_see_also_candidates_respect_unpublished(self):
+        for name in ("art-rare", "art-2"):
+            p = self.root / f"articles/G/{name}/{name}.md"
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text("# Статья\n", encoding="utf-8")
+        for extra in ("tip-c", "tip-d", "tip-draft"):
+            p = self.root / f"tips/G/{extra}/{extra}.md"
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(f"# {extra}\n", encoding="utf-8")
+
+        (self.root / "tips/G/tip-a/tip-a.md").write_text(
+            "# Совет A\n\n## Материалы для изучения\n\n"
+            "- [R](../../../articles/G/art-rare/art-rare.md)\n\n"
+            "## Теги\n\nуникальный-тег\n",
+            encoding="utf-8",
+        )
+        (self.root / "tips/G/tip-b/tip-b.md").write_text(
+            "# Совет B\n\n## См. также\n\n- [A](../tip-a/tip-a.md)\n\n"
+            "## Материалы для изучения\n\n"
+            "- [R](../../../articles/G/art-rare/art-rare.md)\n\n"
+            "## Теги\n\nуникальный-тег\n",
+            encoding="utf-8",
+        )
+        (self.root / "tips/G/tip-draft/tip-draft.md").write_text(
+            "# Черновик\n\n## См. также\n\n- [A](../tip-a/tip-a.md)\n\n"
+            "## Материалы для изучения\n\n"
+            "- [R](../../../articles/G/art-rare/art-rare.md)\n\n"
+            "## Теги\n\nуникальный-тег\n",
+            encoding="utf-8",
+        )
+        (self.root / ".unpublished").write_text("tips/G/tip-draft\n", encoding="utf-8")
+
+        materials = list(cc.material_dirs())
+        results = cc.find_see_also_candidates(materials, only_missing=True, min_score=5.0)
+        by_path = {path: cands for path, _, cands in results}
+        self.assertIn("tips/G/tip-a/tip-a.md", by_path)
+        titles = [t for _, t, _ in by_path["tips/G/tip-a/tip-a.md"]]
+        self.assertIn("Совет B", titles)
+        self.assertNotIn("Черновик", titles)
+
+
 if __name__ == "__main__":
     unittest.main()
