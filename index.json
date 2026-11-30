@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-30T09:00:53+03:00",
-  "count": 681,
+  "generated_at": "2026-11-30T11:02:10+03:00",
+  "count": 682,
   "sections": {
     "tips": [
       {
@@ -817,6 +817,24 @@
     ]
   },
   "materials": [
+    {
+      "path": "tips/5S AUTO/CRM/Фильтр сделок по подразделению показывает сделки другого подразделения",
+      "file": "filtr-sdelok-pokazyvaet-drugie-podrazdeleniya.md",
+      "id": "filtr-sdelok-pokazyvaet-drugie-podrazdeleniya",
+      "sha": "2118f6db87a1e632f9b79398a491989a7ca764db",
+      "title": "Фильтр сделок по подразделению показывает сделки другого подразделения",
+      "type": "tips",
+      "order": 0,
+      "updated_at": "2026-11-30",
+      "date_kind": "created",
+      "added_at": "2026-11-30T11:01:34+03:00",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "kind": "created"
+        }
+      ]
+    },
     {
       "path": "tips/5S AUTO/CRM/Нет кнопки «Объединить процессы» в групповых действиях со сделками",
       "file": "net-knopki-obedinit-processy.md",
