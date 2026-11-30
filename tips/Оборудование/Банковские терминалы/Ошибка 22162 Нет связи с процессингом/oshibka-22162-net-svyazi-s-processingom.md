@@ -49,6 +49,8 @@
 
 - [Ошибка 22161 Не удалось создать COM-объект POSConnector](../%D0%9E%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%2022161%20%D0%9D%D0%B5%20%D1%83%D0%B4%D0%B0%D0%BB%D0%BE%D1%81%D1%8C%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D1%82%D1%8C%20COM-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%20POSConnector/oshibka-22161-ne-udalos-sozdat-com-obekt-posconnector.md)
 - [Ошибка 22166 Сверка итогов не выполнена](../%D0%9E%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%2022166%20%D0%A1%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%20%D0%B8%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%20%D0%BD%D0%B5%20%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B0/oshibka-22166-sverka-itogov-ne-vypolnena.md)
+- [Ошибка 22168 Не указан номер терминала (TID)](../Ошибка%2022168%20Не%20указан%20номер%20терминала%20(TID)/oshibka-22168-ne-ukazan-nomer-terminala-tid.md)
+- [Результат операции неизвестен – списание могло пройти](../Результат%20операции%20неизвестен%20–%20списание%20могло%20пройти/rezultat-operacii-neizvesten-spisanie-moglo-proyti.md)
 
 ## Похожие вопросы
 
