@@ -317,6 +317,41 @@ class TipSectionsTest(unittest.TestCase):
         self.assertIn("Совет B", titles)
         self.assertNotIn("Черновик", titles)
 
+    def test_reverse_see_also_checks_existing_tips_even_with_see_also(self):
+        art = self.root / "articles/G/art-rare/art-rare.md"
+        art.parent.mkdir(parents=True, exist_ok=True)
+        art.write_text("# Статья\n", encoding="utf-8")
+        for extra in ("tip-c", "tip-d", "tip-new"):
+            p = self.root / f"tips/G/{extra}/{extra}.md"
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(f"# {extra}\n", encoding="utf-8")
+
+        # Совет B уже имеет «См. также» (на C), но ещё не ссылается на новый Совет New
+        tip_b = self.root / "tips/G/tip-b/tip-b.md"
+        tip_b.write_text(
+            "# Совет B\n\n## См. также\n\n- [C](../tip-c/tip-c.md)\n\n"
+            "## Материалы для изучения\n\n"
+            "- [R](../../../articles/G/art-rare/art-rare.md)\n\n"
+            "## Теги\n\nуникальный-тег\n",
+            encoding="utf-8",
+        )
+        tip_new = self.root / "tips/G/tip-new/tip-new.md"
+        tip_new.write_text(
+            "# Новый совет\n\n## См. также\n\n- [B](../tip-b/tip-b.md)\n\n"
+            "## Материалы для изучения\n\n"
+            "- [R](../../../articles/G/art-rare/art-rare.md)\n\n"
+            "## Теги\n\nуникальный-тег\n",
+            encoding="utf-8",
+        )
+
+        materials = list(cc.material_dirs())
+        rev = cc.find_reverse_see_also_for_new_tips(
+            materials, new_tip_paths={tip_new}, min_score=5.0
+        )
+        self.assertEqual(len(rev), 1)
+        targets = [title for _, title, _, _ in rev[0][2]]
+        self.assertIn("Совет B", targets)
+
 
 if __name__ == "__main__":
     unittest.main()
