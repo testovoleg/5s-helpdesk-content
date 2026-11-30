@@ -28,6 +28,11 @@
 
 Более подробное описание доступно по ссылке: https://rarus.ru/press/publications/20190730-metodika-raboty-KKT-v-alfa-avto-avtosalon-avtoservis-avtozapchasti-prof-393386/
 
+## См. также
+
+- [Работа с оборудованием запрещена](../Работа%20с%20оборудованием%20запрещена/rabota-s-oborudovaniem-zapreshchena.md)
+- [Ошибки включения кассы](../Ошибки%20включения%20кассы/oshibki-vklyucheniya-kassy.md)
+
 ## Материалы для изучения
 
 - [Справочник «Оборудование»](../../../../articles/5S%20AUTO/Торговое%20оборудование/Справочник%20Оборудование/spravochnik-oborudovanie.md)
