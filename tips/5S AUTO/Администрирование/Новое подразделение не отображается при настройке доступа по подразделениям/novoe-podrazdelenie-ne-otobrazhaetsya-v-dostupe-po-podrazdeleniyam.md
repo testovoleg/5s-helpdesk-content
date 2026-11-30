@@ -4,6 +4,8 @@
 
 <sub>Тикет: https://support.5systems.ru/ru/ticket/list/filter/id/1/ticket/24390/ (YLD-10988)</sub>
 
+###### *Опубликовано 30.11.2026: [https://kb.5systems.ru/tips/5s-auto/administrirovanie/novoe-podrazdelenie-ne-otobrazhaetsya-v-dostupe-po-podrazdeleniyam](https://kb.5systems.ru/tips/5s-auto/administrirovanie/novoe-podrazdelenie-ne-otobrazhaetsya-v-dostupe-po-podrazdeleniyam)*
+
 ## Проблема
 
 После создания нового подразделения в справочнике **[«Подразделения компании»](../../../../articles/5S%20AUTO/Структура%20компании/Справочник%20Подразделения%20компании/spravochnik-podrazdeleniya-kompanii.md)** оно не появляется в списке выбора при настройке доступа пользователя: на вкладке **«Доступ к подразделениям»** в карточке [пользователя](../../../../articles/5S%20AUTO/Пользователи%20и%20права/Пользователи/polzovateli.md#справочник-пользователи) в окне **«Справочник Доступ по подразделениям»** отображаются только ранее созданные элементы, а нового подразделения среди них нет:
