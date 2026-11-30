@@ -4,6 +4,8 @@
 
 <sub>Тикет: https://support.5systems.ru/ru/ticket/list/filter/id/1/ticket/23718/ (FGN-77933)</sub>
 
+###### *Опубликовано 30.11.2026: [https://kb.5systems.ru/tips/5s-auto/avtoservis/kak-otvyazat-avtomobil-klienta](https://kb.5systems.ru/tips/5s-auto/avtoservis/kak-otvyazat-avtomobil-klienta)*
+
 ## Вопрос
 
 Как отвязать автомобиль клиента в программе (например, если клиент продал автомобиль или машину привязали к контрагенту по ошибке)?
