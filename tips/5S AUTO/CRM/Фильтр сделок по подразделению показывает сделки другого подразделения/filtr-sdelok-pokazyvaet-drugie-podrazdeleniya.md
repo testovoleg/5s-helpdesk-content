@@ -4,6 +4,8 @@
 
 <sub>Тикет: https://support.5systems.ru/ru/ticket/list/filter/id/1/ticket/23436/ (MRZ-62379)</sub>
 
+###### *Опубликовано 30.11.2026: [https://kb.5systems.ru/tips/5s-auto/crm/filtr-sdelok-pokazyvaet-drugie-podrazdeleniya](https://kb.5systems.ru/tips/5s-auto/crm/filtr-sdelok-pokazyvaet-drugie-podrazdeleniya)*
+
 ## Проблема
 
 При работе в модуле CRM (на канбане или в списке сделок) в окне **«Отбор сделок»** задан фильтр по конкретному подразделению, но в списке всё равно отображаются сделки другого подразделения (включая карточки с другим префиксом и из другого СТО или филиала):
