@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-30T12:05:39+03:00",
-  "count": 688,
+  "generated_at": "2026-11-30T13:23:25+03:00",
+  "count": 689,
   "sections": {
     "tips": [
       {
@@ -817,6 +817,24 @@
     ]
   },
   "materials": [
+    {
+      "path": "tips/5S AUTO/CRM/Как отвязать автомобиль клиента",
+      "file": "kak-otvyazat-avtomobil-klienta.md",
+      "id": "kak-otvyazat-avtomobil-klienta",
+      "sha": "92dd333a5fd268f0cc5502fd25d6b1bbf31016c5",
+      "title": "Как отвязать автомобиль клиента",
+      "type": "tips",
+      "order": 0,
+      "updated_at": "2026-11-30",
+      "date_kind": "created",
+      "added_at": "2026-11-30T13:23:23+03:00",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "kind": "created"
+        }
+      ]
+    },
     {
       "path": "tips/5S AUTO/Администрирование/Новое подразделение не отображается при настройке доступа по подразделениям",
       "file": "novoe-podrazdelenie-ne-otobrazhaetsya-v-dostupe-po-podrazdeleniyam.md",
