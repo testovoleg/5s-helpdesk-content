@@ -74,7 +74,8 @@
 
 ## См. также
 
-- [Где указать куратора контрагента](https://kb.5systems.ru/tips/5s-auto/crm/gde-ukazat-kuratora-kontragenta)
+- [Не появляются уведомления о пропущенных звонках](../Не%20появляются%20уведомления%20о%20пропущенных%20звонках/ne-poyavlyayutsya-uvedomleniya-o-propushchennyh-zvonkah.md)
+- [Где указать куратора контрагента](../Где%20указать%20куратора%20контрагента/gde-ukazat-kuratora-kontragenta.md)
 
 ## Материалы для изучения
 
