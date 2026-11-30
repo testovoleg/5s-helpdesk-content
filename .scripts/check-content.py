@@ -3,6 +3,8 @@
 
 Что проверяется:
   * относительные ссылки и якоря, картинки и вложения;
+  * разделы «См. также» (только советы) и «Материалы для изучения» (только статьи и уроки, без пересечений);
+  * подходящие советы для «См. также» (предупреждения при отсутствии блока и режим --see-also);
   * цели строк в .order;
   * пути в .unpublished;
   * повторы id материалов;
@@ -10,19 +12,25 @@
   * актуальность index.json.
 
 Ошибки дают код возврата 1. Предупреждения (вложения без ссылок,
-абсолютные ссылки на kb.5systems.ru в тексте) печатаются, но не мешают.
+абсолютные ссылки на kb.5systems.ru в тексте, пропущенные «См. также»)
+печатаются, но не мешают.
 
-    python3 .scripts/check-content.py           # проверка
-    python3 .scripts/check-content.py --stats   # ещё и сводка по ссылкам
+    python3 .scripts/check-content.py                 # проверка
+    python3 .scripts/check-content.py --stats         # ещё и сводка по ссылкам
+    python3 .scripts/check-content.py --see-also      # подбор советов для «См. также»
+    python3 .scripts/check-content.py --see-also текст  # фильтр по пути или заголовку
 """
 
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import subprocess
 import sys
+from collections import Counter
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
@@ -272,6 +280,335 @@ def check_links(
     return stats
 
 
+SEE_ALSO_SECTION = "См. также"
+STUDY_MATERIALS_SECTION = "Материалы для изучения"
+
+
+def split_h2_sections(masked_text: str) -> dict[str, tuple[int, str]]:
+    """Разбить замаскированный markdown по заголовкам H2: {заголовок: (первая_строка, текст)}."""
+    sections: dict[str, list[str]] = {}
+    starts: dict[str, int] = {}
+    current: str | None = None
+    for idx, line in enumerate(masked_text.splitlines(), 1):
+        match = re.match(r"^##\s+(.*)$", line)
+        if match:
+            current = match.group(1).strip()
+            sections.setdefault(current, [])
+            starts.setdefault(current, idx + 1)
+        elif current is not None:
+            sections[current].append(line)
+    return {name: (starts[name], "\n".join(lines)) for name, lines in sections.items()}
+
+
+def _section_internal_links(
+    md: Path, start_line: int, body: str
+) -> list[tuple[int, Path]]:
+    """Относительные ссылки на файлы внутри репозитория из текста раздела."""
+    results: list[tuple[int, Path]] = []
+    root_resolved = ROOT.resolve()
+    raw_links = list(iter_links(body))
+    for match in re.finditer(r'href="([^"]+)"', body):
+        raw_links.append((body.count("\n", 0, match.start()) + 1, match.group(1), False))
+    for rel_line, url, is_image in raw_links:
+        url = url.strip()
+        if is_image or not url or url.startswith("#") or url.startswith(SKIP_PREFIXES):
+            continue
+        path_part = url.partition("#")[0]
+        if not path_part or path_part.endswith("/"):
+            continue
+        target = (md.parent / unquote(path_part)).resolve()
+        try:
+            target.relative_to(root_resolved)
+        except ValueError:
+            continue
+        if target.exists():
+            results.append((start_line + rel_line - 1, target))
+    return results
+
+
+def check_tip_sections(md: Path, errors: list[str]) -> set[Path]:
+    """Проверить в совете разделение «См. также» (tips) и «Материалы для изучения» (articles/lessons)."""
+    root_resolved = ROOT.resolve()
+    rel_parts = md.resolve().relative_to(root_resolved).parts
+    if rel_parts[0] != "tips":
+        return set()
+    try:
+        text = md.read_text(encoding="utf-8")
+    except OSError:
+        return set()
+
+    rel_md = md.resolve().relative_to(root_resolved).as_posix()
+    sections = split_h2_sections(mask_code(text))
+
+    see_targets: set[Path] = set()
+    if SEE_ALSO_SECTION in sections:
+        start_line, body = sections[SEE_ALSO_SECTION]
+        for line, target in _section_internal_links(md, start_line, body):
+            target_rel = target.relative_to(root_resolved).as_posix()
+            top = target.relative_to(root_resolved).parts[0]
+            if target == md.resolve():
+                errors.append(
+                    f"{rel_md}:{line}: в «{SEE_ALSO_SECTION}» ссылка на самого себя"
+                )
+                continue
+            see_targets.add(target)
+            if top != "tips":
+                errors.append(
+                    f"{rel_md}:{line}: в «{SEE_ALSO_SECTION}» должны быть только советы (tips/), "
+                    f"найдена ссылка на {target_rel}"
+                )
+
+    mat_targets: set[Path] = set()
+    if STUDY_MATERIALS_SECTION in sections:
+        start_line, body = sections[STUDY_MATERIALS_SECTION]
+        for line, target in _section_internal_links(md, start_line, body):
+            target_rel = target.relative_to(root_resolved).as_posix()
+            top = target.relative_to(root_resolved).parts[0]
+            mat_targets.add(target)
+            if top not in ("articles", "lessons"):
+                errors.append(
+                    f"{rel_md}:{line}: в «{STUDY_MATERIALS_SECTION}» должны быть только статьи "
+                    f"и уроки (articles/ или lessons/), найдена ссылка на {target_rel}"
+                )
+
+    for overlap in sorted(see_targets & mat_targets):
+        overlap_rel = overlap.relative_to(root_resolved).as_posix()
+        errors.append(
+            f"{rel_md}: материал {overlap_rel} указан и в «{SEE_ALSO_SECTION}», "
+            "и в «Материалах для изучения»"
+        )
+
+    return see_targets
+
+
+def load_unpublished_dirs() -> set[Path]:
+    path = ROOT / ".unpublished"
+    if not path.exists():
+        return set()
+    dirs: set[Path] = set()
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        name = raw.strip()
+        if name and not name.startswith("#"):
+            dirs.add((ROOT / name).resolve())
+    return dirs
+
+
+def _collect_tip_graph(
+    materials: list[tuple[Path, list[str]]],
+) -> tuple[dict[Path, dict], Counter[Path], Counter[str]]:
+    """Собрать граф ссылок и тегов всех советов для подбора «См. также»."""
+    root_resolved = ROOT.resolve()
+    unpublished = load_unpublished_dirs()
+    tips: dict[Path, dict] = {}
+
+    for folder, mds in materials:
+        rel_parts = folder.resolve().relative_to(root_resolved).parts
+        if rel_parts[0] != "tips":
+            continue
+        main_file = "ARTICLE.md" if "ARTICLE.md" in mds else sorted(mds)[0]
+        md = (folder / main_file).resolve()
+        try:
+            text = md.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        masked = mask_code(text)
+        sections = split_h2_sections(masked)
+        title = next((ln[2:].strip() for ln in text.splitlines() if ln.startswith("# ")), folder.name)
+
+        see: set[Path] = set()
+        if SEE_ALSO_SECTION in sections:
+            start_line, body = sections[SEE_ALSO_SECTION]
+            see = {t for _, t in _section_internal_links(md, start_line, body) if t != md}
+
+        all_refs = {
+            t
+            for _, t in _section_internal_links(md, 1, masked)
+            if t.is_file() and t != md
+        }
+        tags_raw = sections.get("Теги", (1, ""))[1]
+        tags = {tag.strip().lower() for tag in tags_raw.split(",") if tag.strip()}
+
+        tips[md] = {
+            "folder": folder.relative_to(root_resolved).as_posix(),
+            "path": md.relative_to(root_resolved).as_posix(),
+            "title": title,
+            "is_unpublished": folder.resolve() in unpublished,
+            "see": see,
+            "refs": all_refs - see,
+            "tags": tags,
+        }
+
+    ref_df = Counter(ref for info in tips.values() for ref in info["refs"])
+    tag_df = Counter(tag for info in tips.values() for tag in info["tags"])
+    return tips, ref_df, tag_df
+
+
+def _score_tip_pair(
+    target_path: Path,
+    target_info: dict,
+    cand_path: Path,
+    cand_info: dict,
+    total: int,
+    ref_df: Counter[Path],
+    tag_df: Counter[str],
+) -> tuple[float, list[str]]:
+    """Оценить, насколько cand подходит для добавления в «См. также» совета target."""
+    score = 0.0
+    reasons: list[str] = []
+    if target_path in cand_info["see"]:
+        score += 5.0
+        reasons.append("обратная ссылка")
+
+    for ref in target_info["refs"] & cand_info["refs"]:
+        weight = math.log(total / max(1, ref_df[ref]))
+        if weight >= 1.5:
+            score += weight
+            reasons.append(f"общая ссылка: {ref.stem}")
+
+    for tag in target_info["tags"] & cand_info["tags"]:
+        weight = math.log(total / max(1, tag_df[tag]))
+        if weight >= 2.0:
+            score += weight * 0.7
+            reasons.append(f"тег «{tag}»")
+
+    return score, reasons
+
+
+def find_see_also_candidates(
+    materials: list[tuple[Path, list[str]]],
+    *,
+    only_missing: bool = True,
+    min_score: float = 8.0,
+    target_filter: str | None = None,
+    limit: int = 3,
+) -> list[tuple[str, str, list[tuple[float, str, list[str]]]]]:
+    """Подобрать подходящие советы для «См. также» по обратным ссылкам, общим статьям и тегам."""
+    tips, ref_df, tag_df = _collect_tip_graph(materials)
+    total = len(tips)
+    if total < 2:
+        return []
+
+    results: list[tuple[str, str, list[tuple[float, str, list[str]]]]] = []
+    for md_path, info in sorted(tips.items(), key=lambda item: item[1]["path"]):
+        if target_filter:
+            needle = target_filter.lower()
+            if needle not in info["path"].lower() and needle not in info["title"].lower():
+                continue
+        if only_missing and info["see"]:
+            continue
+
+        scored: list[tuple[float, str, list[str]]] = []
+        for other_path, other in tips.items():
+            if md_path == other_path or other_path in info["see"]:
+                continue
+            if not info["is_unpublished"] and other["is_unpublished"]:
+                continue
+
+            score, reasons = _score_tip_pair(
+                md_path, info, other_path, other, total, ref_df, tag_df
+            )
+            if score >= min_score:
+                scored.append((score, other["title"], reasons))
+
+        if scored:
+            scored.sort(key=lambda item: (-item[0], item[1]))
+            results.append((info["path"], info["title"], scored[:limit]))
+
+    return results
+
+
+def detect_new_tips(tips: dict[Path, dict], index: dict | None = None) -> set[Path]:
+    """Определить новые советы: добавленные локально, отсутствующие в origin/master или за 3 дня."""
+    root_resolved = ROOT.resolve()
+    new_paths: set[Path] = set()
+
+    # 1. Локально добавленные / неотслеживаемые в git
+    status_out = run_git("-c", "core.quotepath=false", "status", "--porcelain", "--", "tips")
+    if status_out:
+        for line in status_out.splitlines():
+            if len(line) < 4:
+                continue
+            code = line[:2]
+            rel = line[3:].strip().strip('"')
+            if ("A" in code or "?" in code) and rel.endswith(".md"):
+                new_paths.add((root_resolved / rel).resolve())
+
+    # 2. Советы текущей ветки, которых ещё нет в origin/master
+    master_out = run_git("-c", "core.quotepath=false", "ls-tree", "-r", "--name-only", "origin/master", "tips")
+    if master_out is not None:
+        master_files = {ln.strip() for ln in master_out.splitlines() if ln.strip()}
+        for md_path, info in tips.items():
+            if info["path"] not in master_files:
+                new_paths.add(md_path)
+
+    # 3. Недавно добавленные в index.json (последние 3 дня)
+    if index:
+        cutoff = (date.today() - timedelta(days=3)).isoformat()
+        added_by_folder = {
+            m.get("path"): m.get("added_at", "")
+            for m in index.get("materials", [])
+            if m.get("added_at")
+        }
+        for md_path, info in tips.items():
+            if added_by_folder.get(info["folder"], "")[:10] >= cutoff:
+                new_paths.add(md_path)
+
+    return new_paths & set(tips)
+
+
+def find_reverse_see_also_for_new_tips(
+    materials: list[tuple[Path, list[str]]],
+    index: dict | None = None,
+    *,
+    new_tip_paths: set[Path] | None = None,
+    target_filter: str | None = None,
+    min_score: float = 7.5,
+    limit: int = 5,
+) -> list[tuple[str, str, list[tuple[float, str, str, list[str]]]]]:
+    """Проверить, не подходят ли новые (или выбранные) советы в «См. также» уже существующих."""
+    tips, ref_df, tag_df = _collect_tip_graph(materials)
+    total = len(tips)
+    if total < 2:
+        return []
+
+    if target_filter:
+        needle = target_filter.lower()
+        selected = {
+            p
+            for p, info in tips.items()
+            if needle in info["path"].lower() or needle in info["title"].lower()
+        }
+    elif new_tip_paths is not None:
+        selected = {p.resolve() for p in new_tip_paths} & set(tips)
+    else:
+        selected = detect_new_tips(tips, index)
+
+    results: list[tuple[str, str, list[tuple[float, str, str, list[str]]]]] = []
+    for new_path in sorted(selected, key=lambda p: tips[p]["path"]):
+        new_info = tips[new_path]
+        if new_info["is_unpublished"] and not target_filter:
+            continue
+
+        targets: list[tuple[float, str, str, list[str]]] = []
+        for existing_path, existing_info in tips.items():
+            if existing_path == new_path or new_path in existing_info["see"]:
+                continue
+            if existing_info["is_unpublished"] and not new_info["is_unpublished"]:
+                continue
+
+            score, reasons = _score_tip_pair(
+                existing_path, existing_info, new_path, new_info, total, ref_df, tag_df
+            )
+            if score >= min_score:
+                targets.append((score, existing_info["title"], existing_info["path"], reasons))
+
+        if targets:
+            targets.sort(key=lambda item: (-item[0], item[1]))
+            results.append((new_info["path"], new_info["title"], targets[:limit]))
+
+    return results
+
+
 def check_orders(errors: list[str], warnings: list[str]) -> None:
     for order in ROOT.rglob(".order"):
         if ".git" in order.parts:
@@ -444,6 +781,7 @@ def main() -> int:
         main_file = "ARTICLE.md" if "ARTICLE.md" in mds else sorted(mds)[0]
         md = folder / main_file
         found = check_links(md, referenced, errors, warnings)
+        check_tip_sections(md, errors)
         stats["folder_links"] += found["folder_links"]
         stats["site_links"] += found["site_links"]
         callouts += check_callouts(md, warnings)
@@ -467,6 +805,14 @@ def main() -> int:
         check_published(index, errors)
         check_index(errors)
 
+    for tip_path, _, cands in find_see_also_candidates(materials, only_missing=True, min_score=8.0):
+        titles = ", ".join(f"«{title}»" for _, title, _ in cands)
+        warnings.append(f"{tip_path}: нет «{SEE_ALSO_SECTION}», подходят советы: {titles}")
+
+    for new_path, _, targets in find_reverse_see_also_for_new_tips(materials, index, min_score=7.5):
+        titles = ", ".join(f"«{title}»" for _, title, _, _ in targets)
+        warnings.append(f"{new_path}: новый совет подходит в «{SEE_ALSO_SECTION}» для: {titles}")
+
     unused = unused_attachments(referenced)
     tracked = set()
     listing = run_git("ls-files", "-z")
@@ -488,6 +834,34 @@ def main() -> int:
 
     if "--stats" in sys.argv:
         print_stats(index, stats, unused, callouts)
+        print()
+
+    if "--see-also" in sys.argv:
+        idx = sys.argv.index("--see-also")
+        target_filter = (
+            sys.argv[idx + 1]
+            if idx + 1 < len(sys.argv) and not sys.argv[idx + 1].startswith("-")
+            else None
+        )
+        suggestions = find_see_also_candidates(
+            materials, only_missing=False, min_score=5.5, target_filter=target_filter, limit=5
+        )
+        print("Кандидаты для «См. также»:")
+        if not suggestions:
+            print("  подходящих советов не найдено.")
+        for tip_path, tip_title, cands in suggestions:
+            print(f"  {tip_title} ({tip_path}):")
+            for score, cand_title, reasons in cands:
+                print(f"    - {cand_title} [{score:.1f}: {', '.join(reasons[:3])}]")
+        reverse = find_reverse_see_also_for_new_tips(
+            materials, index, target_filter=target_filter, min_score=5.5, limit=5
+        )
+        if reverse:
+            print("Подходят в «См. также» других советов:")
+            for new_path, new_title, targets in reverse:
+                print(f"  {new_title} ({new_path}):")
+                for score, target_title, _, reasons in targets:
+                    print(f"    - {target_title} [{score:.1f}: {', '.join(reasons[:3])}]")
         print()
 
     print(f"Проверено материалов: {len(materials)}")
