@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T10:30:54+03:00",
+  "generated_at": "2026-11-30T10:58:36+03:00",
   "count": 687,
   "sections": {
     "tips": [
@@ -821,17 +821,17 @@
       "path": "tips/5S AUTO/CRM/Фильтр сделок по подразделению показывает сделки другого подразделения",
       "file": "filtr-sdelok-pokazyvaet-drugie-podrazdeleniya.md",
       "id": "filtr-sdelok-pokazyvaet-drugie-podrazdeleniya",
-      "sha": "d6a95089cbe6a56b01aa7b8a96b33e2c1df4b306",
+      "sha": "c5a8a4d8ed87d6031222d12add24c02010888ac9",
       "title": "Фильтр сделок по подразделению показывает сделки другого подразделения",
       "type": "tips",
       "order": 0,
       "updated_at": "2026-11-30",
-      "date_kind": "created",
+      "date_kind": "updated",
       "added_at": "2026-11-30T10:30:52+03:00",
       "history": [
         {
           "date": "2026-11-30",
-          "kind": "created"
+          "kind": "updated"
         }
       ]
     },
