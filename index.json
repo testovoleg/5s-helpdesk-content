@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T17:14:21+03:00",
+  "generated_at": "2026-11-30T09:00:53+03:00",
   "count": 681,
   "sections": {
     "tips": [
@@ -821,7 +821,7 @@
       "path": "tips/5S AUTO/CRM/Нет кнопки «Объединить процессы» в групповых действиях со сделками",
       "file": "net-knopki-obedinit-processy.md",
       "id": "net-knopki-obedinit-processy",
-      "sha": "10a37601cc16731a42d9f31ad6ed32852bacef8f",
+      "sha": "4e8a579efcb981587dd915cfdce95834cbed5b51",
       "title": "Нет кнопки «Объединить процессы» в групповых действиях со сделками",
       "type": "tips",
       "order": 0,
