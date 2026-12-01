@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T11:52:05+03:00",
+  "generated_at": "2026-12-01T13:12:01+03:00",
   "count": 691,
   "sections": {
     "tips": [
@@ -7145,7 +7145,7 @@
       "path": "tips/5S AUTO/Практики/Как настроить учет выработки исполнителей по нормочасам для работ с фиксированной стоимостью",
       "file": "uchet-vyrabotki-ispolniteley-po-normochasam-dlya-rabot-s-fiksirovannoy-stoimostyu.md",
       "id": "uchet-vyrabotki-ispolniteley-po-normochasam-dlya-rabot-s-fiksirovannoy-stoimostyu",
-      "sha": "ef96304c936c4747b352ddc20a28a9d4056e37cf",
+      "sha": "484bfbad43f45b5268c820cd718c5766da11a515",
       "title": "Как настроить учет выработки исполнителей по нормочасам для работ с фиксированной стоимостью",
       "type": "tips",
       "order": 0,
@@ -14274,7 +14274,7 @@
       "path": "tips/5S AUTO/CRM/Не получается выбрать показатели в настройках отчета",
       "file": "ne-poluchaetsya-vybrat-pokazateli-v-nastroykah-otcheta.md",
       "id": "ne-poluchaetsya-vybrat-pokazateli-v-nastroykah-otcheta",
-      "sha": "c8904d90b8739d23ae016925b36301ca4a4b0c5f",
+      "sha": "f9e72cc244011bd8458d6ac43f742b024d3949ba",
       "title": "Не получается выбрать показатели в настройках отчета",
       "type": "tips",
       "order": 13,
