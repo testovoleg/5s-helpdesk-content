@@ -4,6 +4,8 @@
 
 <sub>Тикет: https://support.5systems.ru/ru/ticket/list/filter/id/1/ticket/23427/ (YRN-62403)</sub>
 
+###### *Опубликовано 01.12.2026: [https://kb.5systems.ru/tips/5s-auto/markirovka/kak-dobavit-novyy-tip-nomenklatury-dlya-markirovannogo-tovara](https://kb.5systems.ru/tips/5s-auto/markirovka/kak-dobavit-novyy-tip-nomenklatury-dlya-markirovannogo-tovara)*
+
 ## Вопрос
 
 Как добавить новый тип номенклатуры и товарную категорию «Честного знака» для учета маркированных товаров в программе (например, для парфюмерии, косметики, бытовой химии или антисептиков)?
