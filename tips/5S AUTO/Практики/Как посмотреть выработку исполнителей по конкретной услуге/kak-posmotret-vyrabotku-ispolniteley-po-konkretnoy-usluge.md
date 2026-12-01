@@ -2,6 +2,8 @@
 
 <table><tr><td><b>Обновлено:</b> 01.12.2026</td></tr></table>
 
+###### *Опубликовано 01.12.2026: [https://kb.5systems.ru/tips/5s-auto/praktiki/kak-posmotret-vyrabotku-ispolniteley-po-konkretnoy-usluge](https://kb.5systems.ru/tips/5s-auto/praktiki/kak-posmotret-vyrabotku-ispolniteley-po-konkretnoy-usluge)*
+
 <sub>Тикет: https://support.5systems.ru/ru/ticket/list/filter/id/1/ticket/24473/ (WJN-62917)</sub>
 
 ## Вопрос
