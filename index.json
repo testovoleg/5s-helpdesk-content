@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T08:42:05+03:00",
+  "generated_at": "2026-12-01T09:16:50+03:00",
   "count": 690,
   "sections": {
     "tips": [
@@ -821,7 +821,7 @@
       "path": "tips/5S AUTO/Маркировка/Как добавить новый тип номенклатуры для маркированного товара",
       "file": "kak-dobavit-novyy-tip-nomenklatury-dlya-markirovannogo-tovara.md",
       "id": "kak-dobavit-novyy-tip-nomenklatury-dlya-markirovannogo-tovara",
-      "sha": "ca2d601c1e1a0e4b1af95807701a8b14ab2c183d",
+      "sha": "63c1c32461c5372f591c1c7252ad963e07f9643b",
       "title": "Как добавить новый тип номенклатуры для маркированного товара",
       "type": "tips",
       "order": 1,
