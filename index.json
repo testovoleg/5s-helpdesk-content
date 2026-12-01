@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T15:14:58+03:00",
+  "generated_at": "2026-12-01T16:49:34+03:00",
   "count": 691,
   "sections": {
     "tips": [
@@ -12522,11 +12522,11 @@
       "path": "articles/5S AUTO/Автосервис/Расшифровка автомобиля по VIN",
       "file": "rasshifrovka-avtomobilya-po-vin.md",
       "id": "rasshifrovka-avtomobilya-po-vin",
-      "sha": "3ef51e3b56bd59256a324e31ed9b4da64704afcb",
+      "sha": "5d30d53934bc46fe585308b8433c6892fa2fbfcc",
       "title": "Расшифровка автомобиля по VIN",
       "type": "articles",
       "order": 2,
-      "updated_at": "2026-11-24",
+      "updated_at": "2026-12-01",
       "date_kind": "updated",
       "added_at": "2026-09-01T11:00:07+03:00",
       "history": [
@@ -12540,6 +12540,10 @@
         },
         {
           "date": "2026-11-24",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-01",
           "kind": "updated"
         }
       ],
