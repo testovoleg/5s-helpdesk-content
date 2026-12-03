@@ -1,12 +1,14 @@
 # Контакт-центр 5S Chat
 
-<table><tr><td><b>Время чтения:</b> 14 мин.</td><td><b>Обновлено:</b> 29.07.2026</td></tr></table>
+<table><tr><td><b>Время чтения:</b> 14 мин.</td><td><b>Обновлено:</b> 03.12.2026</td></tr></table>
 
 <sub>Источник: https://www.5systems.ru/help/kontakt-centr-5s-chat</sub>
 
 ###### *Опубликовано 03.09.2026: [https://kb.5systems.ru/articles/5s-auto/soobscheniya/kontakt-centr-5s-chat](https://kb.5systems.ru/articles/5s-auto/soobscheniya/kontakt-centr-5s-chat)*
 
 > *Актуально начиная с версии релиза 5S AUTO **2.8.3** в рамках **комплексной** **подписки "[Контакт-центр 5S Chat](https://www.5systems.ru/services/kontakt-centr-5s-chat)"** (актуальные тарифы см. в [Каталоге услуг](https://www.5systems.ru/services?field_tags_target_id%5B21%5D=21&sort_by=created&sort_order=ASC)).*
+
+> *Статья редактируется. Готовится описание изменений: релиз 5S AUTO 2.8.5 в процессе тестирования и отладки*
 
 ## Содержание
 
