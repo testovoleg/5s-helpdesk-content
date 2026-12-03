@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T11:19:43+03:00",
+  "generated_at": "2026-12-03T11:30:49+03:00",
   "count": 688,
   "sections": {
     "tips": [
@@ -9683,11 +9683,11 @@
       "path": "articles/5S AUTO/Сообщения/Контакт-центр 5S Chat",
       "file": "kontakt-centr-5s-chat.md",
       "id": "kontakt-centr-5s-chat",
-      "sha": "8bcb735021188440c8eafb194fe5f2b57786ab25",
+      "sha": "7ad2c3044a7fce0c8d36d637f9e87522601240b7",
       "title": "Контакт-центр 5S Chat",
       "type": "articles",
       "order": 14,
-      "updated_at": "2026-07-29",
+      "updated_at": "2026-12-03",
       "date_kind": "updated",
       "added_at": "2026-09-03T15:39:23+03:00",
       "history": [
@@ -9697,6 +9697,10 @@
         },
         {
           "date": "2026-07-29",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-03",
           "kind": "updated"
         }
       ],
