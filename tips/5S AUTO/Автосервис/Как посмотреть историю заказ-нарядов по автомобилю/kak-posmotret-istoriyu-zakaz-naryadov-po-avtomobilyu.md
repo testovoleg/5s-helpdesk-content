@@ -1,6 +1,8 @@
 # Как посмотреть историю заказ-нарядов по автомобилю
 
-<table><tr><td><b>Обновлено:</b> 03.12.2026</td></tr></table>
+<table><tr><td><b>Создано:</b> 03.12.2026</td></tr></table>
+
+###### *Опубликовано 03.12.2026: [https://kb.5systems.ru/tips/5s-auto/avtoservis/kak-posmotret-istoriyu-zakaz-naryadov-po-avtomobilyu](https://kb.5systems.ru/tips/5s-auto/avtoservis/kak-posmotret-istoriyu-zakaz-naryadov-po-avtomobilyu)*
 
 <sub>Тикет: https://support.5systems.ru/ru/ticket/list/filter/id/1/ticket/23108/ (WCE-76001)</sub>
 
