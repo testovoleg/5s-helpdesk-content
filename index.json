@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T11:30:49+03:00",
+  "generated_at": "2026-12-03T16:21:08+03:00",
   "count": 688,
   "sections": {
     "tips": [
@@ -2085,7 +2085,7 @@
       "path": "articles/5S AUTO/Автосервис/Работа с приложением 5S Remzona",
       "file": "rabota-s-prilozheniem-5s-remzona.md",
       "id": "rabota-s-prilozheniem-5s-remzona",
-      "sha": "5d84acd5cc5cbaafe1cb69ee1131dfb22a99cd13",
+      "sha": "f5241a12318e6de06c86cdf8f764c357871b31f9",
       "title": "Работа с приложением 5S Remzona",
       "type": "articles",
       "order": 17,
@@ -2102,7 +2102,7 @@
           "kind": "created"
         }
       ],
-      "reading_time": 24,
+      "reading_time": 23,
       "also_in": [
         {
           "path": "articles/5S Remzona",
@@ -2114,7 +2114,7 @@
       "path": "articles/5S AUTO/История релизов/Релиз 2.8.5",
       "file": "reliz-5s-auto-2-8-5.md",
       "id": "reliz-5s-auto-2-8-5",
-      "sha": "d53c2e38c5e3af1fb814173c5efe62871c55b141",
+      "sha": "986cb8fc48b2a13eb162a9dad5f238325f0b9d8b",
       "title": "Бета-релиз 2.8.5 (на тестировании)",
       "type": "articles",
       "order": 0,
