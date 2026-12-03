@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-03T16:22:05+03:00",
-  "count": 700,
+  "generated_at": "2026-12-03T16:58:12+03:00",
+  "count": 701,
   "sections": {
     "tips": [
       {
@@ -440,7 +440,7 @@
                 "path": "articles/5S AUTO/Приложение 5S LINK/Мобильное приложение 5S LINK v1",
                 "id": "mobilnoe-prilozhenie-5s-link-v1",
                 "uuid": "bb367d1c-f12c-457e-849b-4d53b79fd594",
-                "order": 4
+                "order": 5
               }
             ]
           },
@@ -503,7 +503,7 @@
                 "path": "articles/5S AUTO/Приложение 5S LINK/Мобильное приложение 5S LINK v1",
                 "id": "mobilnoe-prilozhenie-5s-link-v1",
                 "uuid": "bb367d1c-f12c-457e-849b-4d53b79fd594",
-                "order": 4
+                "order": 5
               }
             ]
           }
@@ -817,6 +817,25 @@
     ]
   },
   "materials": [
+    {
+      "path": "articles/5S AUTO/Приложение 5S LINK/Описание возможностей 5S LINK v2",
+      "file": "opisanie-vozmozhnostey-5s-link-v2.md",
+      "id": "opisanie-vozmozhnostey-5s-link-v2",
+      "sha": "f066268f6ebeedd728df1e35a47312f2c9a094da",
+      "title": "Описание возможностей 5S LINK v2",
+      "type": "articles",
+      "order": 0,
+      "updated_at": "2026-12-03",
+      "date_kind": "created",
+      "added_at": "2026-12-03T16:58:10+03:00",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "kind": "created"
+        }
+      ],
+      "reading_time": 10
+    },
     {
       "path": "articles/5S AUTO/Отчеты/Какой отчет CRM выбрать",
       "file": "kakoy-otchet-crm-vybrat.md",
@@ -6903,7 +6922,7 @@
       "sha": "b1e26a9d9d9e68708556a114898bcb9e898ac91a",
       "title": "Внешние пользователи",
       "type": "articles",
-      "order": 3,
+      "order": 4,
       "updated_at": "2025-03-27",
       "date_kind": "updated",
       "added_at": "2026-09-09T15:38:29+03:00",
@@ -7087,7 +7106,7 @@
       "sha": "d2ebcac31f2bf2a7cd94a915998bf67a78b549eb",
       "title": "Настройка каталога услуг",
       "type": "articles",
-      "order": 1,
+      "order": 2,
       "updated_at": "2025-02-19",
       "date_kind": "updated",
       "added_at": "2026-09-09T15:38:29+03:00",
@@ -7110,7 +7129,7 @@
       "sha": "e960437982f155d27de502fe7e3c0285f2039b07",
       "title": "Настройка приложения 5S LINK v2",
       "type": "articles",
-      "order": 0,
+      "order": 1,
       "updated_at": "2025-08-18",
       "date_kind": "updated",
       "added_at": "2026-09-09T15:38:29+03:00",
@@ -7133,7 +7152,7 @@
       "sha": "cbe498aa756bb3363c188efc575f1c922325ef8b",
       "title": "Настройка филиалов компании",
       "type": "articles",
-      "order": 2,
+      "order": 3,
       "updated_at": "2026-01-26",
       "date_kind": "updated",
       "added_at": "2026-09-09T15:38:29+03:00",
