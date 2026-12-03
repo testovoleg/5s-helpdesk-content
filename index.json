@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-01T15:13:03+03:00",
-  "count": 686,
+  "generated_at": "2026-12-03T09:14:18+03:00",
+  "count": 687,
   "sections": {
     "tips": [
       {
@@ -817,6 +817,24 @@
     ]
   },
   "materials": [
+    {
+      "path": "tips/5S AUTO/Автосервис/Как посмотреть историю заказ-нарядов по автомобилю",
+      "file": "kak-posmotret-istoriyu-zakaz-naryadov-po-avtomobilyu.md",
+      "id": "kak-posmotret-istoriyu-zakaz-naryadov-po-avtomobilyu",
+      "sha": "3b6683044c1cdf8d5f935a86a2867c82bfe52561",
+      "title": "Как посмотреть историю заказ-нарядов по автомобилю",
+      "type": "tips",
+      "order": 0,
+      "updated_at": "2026-12-03",
+      "date_kind": "created",
+      "added_at": "2026-12-03T09:14:16+03:00",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "kind": "created"
+        }
+      ]
+    },
     {
       "path": "tips/5S AUTO/Практики/Как посмотреть выработку исполнителей по конкретной услуге",
       "file": "kak-posmotret-vyrabotku-ispolniteley-po-konkretnoy-usluge.md",
