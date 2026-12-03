@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-03T16:21:08+03:00",
-  "count": 688,
+  "generated_at": "2026-12-03T16:24:42+03:00",
+  "count": 681,
   "sections": {
     "tips": [
       {
@@ -433,16 +433,7 @@
             "path": "articles/5S AUTO/Приложение 5S LINK",
             "id": "prilozhenie-5s-link",
             "uuid": "cef9bef5-da94-4b95-b3d5-006387cbc866",
-            "order": 26,
-            "sections": [
-              {
-                "name": "Мобильное приложение 5S LINK v1",
-                "path": "articles/5S AUTO/Приложение 5S LINK/Мобильное приложение 5S LINK v1",
-                "id": "mobilnoe-prilozhenie-5s-link-v1",
-                "uuid": "bb367d1c-f12c-457e-849b-4d53b79fd594",
-                "order": 4
-              }
-            ]
+            "order": 26
           },
           {
             "name": "Аналитика",
@@ -496,16 +487,7 @@
             "id": "prilozhenie-5s-link",
             "uuid": "cef9bef5-da94-4b95-b3d5-006387cbc866",
             "order": 0,
-            "borrowed": true,
-            "sections": [
-              {
-                "name": "Мобильное приложение 5S LINK v1",
-                "path": "articles/5S AUTO/Приложение 5S LINK/Мобильное приложение 5S LINK v1",
-                "id": "mobilnoe-prilozhenie-5s-link-v1",
-                "uuid": "bb367d1c-f12c-457e-849b-4d53b79fd594",
-                "order": 4
-              }
-            ]
+            "borrowed": true
           }
         ]
       },
@@ -6655,167 +6637,6 @@
       "reading_time": 3
     },
     {
-      "path": "articles/5S AUTO/Приложение 5S LINK/Мобильное приложение 5S LINK v1/Push-сообщения",
-      "file": "push-soobscheniya.md",
-      "id": "push-soobscheniya",
-      "sha": "f402e652b3f51253c257a8d23dc2ff6fc5d90163",
-      "title": "Push-сообщения",
-      "type": "articles",
-      "order": 6,
-      "updated_at": "2025-01-17",
-      "date_kind": "updated",
-      "added_at": "2026-09-09T15:38:29+03:00",
-      "history": [
-        {
-          "date": "2024-12-09",
-          "kind": "updated"
-        },
-        {
-          "date": "2025-01-17",
-          "kind": "updated"
-        }
-      ],
-      "reading_time": 11
-    },
-    {
-      "path": "articles/5S AUTO/Приложение 5S LINK/Мобильное приложение 5S LINK v1/Запись на ремонт через 5S LINK",
-      "file": "zapis-na-remont-cherez-5s-link.md",
-      "id": "zapis-na-remont-cherez-5s-link",
-      "sha": "194d3b2cc5745e8542d5ea2752d908950c663d79",
-      "title": "Запись на ремонт через 5S LINK",
-      "type": "articles",
-      "order": 2,
-      "updated_at": "2025-01-17",
-      "date_kind": "updated",
-      "added_at": "2026-09-09T15:38:29+03:00",
-      "history": [
-        {
-          "date": "2023-05-10",
-          "kind": "updated"
-        },
-        {
-          "date": "2025-01-17",
-          "kind": "updated"
-        }
-      ],
-      "reading_time": 12
-    },
-    {
-      "path": "articles/5S AUTO/Приложение 5S LINK/Мобильное приложение 5S LINK v1/Интерфейс 5S LINK",
-      "file": "interfeys-5s-link.md",
-      "id": "interfeys-5s-link",
-      "sha": "4dcb99fcc2f903be5748ab2d2cafa0be6d71fb0d",
-      "title": "Интерфейс 5S LINK",
-      "type": "articles",
-      "order": 1,
-      "updated_at": "2025-01-17",
-      "date_kind": "updated",
-      "added_at": "2026-09-09T15:38:29+03:00",
-      "history": [
-        {
-          "date": "2023-05-10",
-          "kind": "updated"
-        },
-        {
-          "date": "2025-01-17",
-          "kind": "updated"
-        }
-      ],
-      "reading_time": 14
-    },
-    {
-      "path": "articles/5S AUTO/Приложение 5S LINK/Мобильное приложение 5S LINK v1/Настройки 5S LINK в Личном кабинете",
-      "file": "nastroyki-5s-link-v-lichnom-kabinete.md",
-      "id": "nastroyki-5s-link-v-lichnom-kabinete",
-      "sha": "865ad2cb4488b05ad998f20b6732ed172045d864",
-      "title": "Настройки 5S LINK в Личном кабинете",
-      "type": "articles",
-      "order": 5,
-      "updated_at": "2026-07-30",
-      "date_kind": "updated",
-      "added_at": "2026-09-09T15:38:29+03:00",
-      "history": [
-        {
-          "date": "2023-05-10",
-          "kind": "updated"
-        },
-        {
-          "date": "2026-07-30",
-          "kind": "updated"
-        }
-      ],
-      "reading_time": 19
-    },
-    {
-      "path": "articles/5S AUTO/Приложение 5S LINK/Мобильное приложение 5S LINK v1/Настройки интеграции программы с 5S LINK",
-      "file": "nastroyki-integracii-programmy-s-5s-link.md",
-      "id": "nastroyki-integracii-programmy-s-5s-link",
-      "sha": "5499c34a6a9b6b9f9b6f89550327403e778e2004",
-      "title": "Настройки интеграции программы с 5S LINK",
-      "type": "articles",
-      "order": 4,
-      "updated_at": "2025-01-17",
-      "date_kind": "updated",
-      "added_at": "2026-09-09T15:38:29+03:00",
-      "history": [
-        {
-          "date": "2023-05-10",
-          "kind": "updated"
-        },
-        {
-          "date": "2025-01-17",
-          "kind": "updated"
-        }
-      ],
-      "reading_time": 21
-    },
-    {
-      "path": "articles/5S AUTO/Приложение 5S LINK/Мобильное приложение 5S LINK v1/Отзывы в 5S LINK",
-      "file": "otzyvy-v-5s-link.md",
-      "id": "otzyvy-v-5s-link",
-      "sha": "c933e62c42595fe58c71e58338bd46c583e8ec68",
-      "title": "Отзывы в 5S LINK",
-      "type": "articles",
-      "order": 3,
-      "updated_at": "2026-07-30",
-      "date_kind": "updated",
-      "added_at": "2026-09-09T15:38:29+03:00",
-      "history": [
-        {
-          "date": "2023-05-10",
-          "kind": "updated"
-        },
-        {
-          "date": "2026-07-30",
-          "kind": "updated"
-        }
-      ],
-      "reading_time": 10
-    },
-    {
-      "path": "articles/5S AUTO/Приложение 5S LINK/Мобильное приложение 5S LINK v1/Регистрация и авторизация в 5S LINK",
-      "file": "registraciya-i-avtorizaciya-v-5s-link.md",
-      "id": "registraciya-i-avtorizaciya-v-5s-link",
-      "sha": "e343679076a3a017c8a9f8d550e35b828d512966",
-      "title": "Регистрация и авторизация в 5S LINK",
-      "type": "articles",
-      "order": 0,
-      "updated_at": "2025-01-17",
-      "date_kind": "updated",
-      "added_at": "2026-09-09T15:38:29+03:00",
-      "history": [
-        {
-          "date": "2023-05-10",
-          "kind": "updated"
-        },
-        {
-          "date": "2025-01-17",
-          "kind": "updated"
-        }
-      ],
-      "reading_time": 5
-    },
-    {
       "path": "articles/5S AUTO/Приложение 5S LINK/Настройка каталога услуг",
       "file": "nastroyka-kataloga-uslug.md",
       "id": "nastroyka-kataloga-uslug",
@@ -6842,7 +6663,7 @@
       "path": "articles/5S AUTO/Приложение 5S LINK/Настройка приложения 5S LINK v2",
       "file": "nastroyka-prilozheniya-5s-link-v2.md",
       "id": "nastroyka-prilozheniya-5s-link-v2",
-      "sha": "2a3392fd454cdd320b821bae5a8a95fe99025877",
+      "sha": "7e019dbe890d28b078c9cd40149404a3a9bd161e",
       "title": "Настройка приложения 5S LINK v2",
       "type": "articles",
       "order": 0,
@@ -7565,7 +7386,7 @@
       "path": "articles/5S AUTO/Отчеты/Отчет Регистрация внешних пользователей",
       "file": "otchet-registraciya-vneshnikh-polzovateley.md",
       "id": "otchet-registraciya-vneshnikh-polzovateley",
-      "sha": "dd1375407da9e2240318cf2cd41e40da8ca3de62",
+      "sha": "7b1878ca7c4129c9e22741efede5916a8d5ac5e0",
       "title": "Отчет “Регистрация внешних пользователей”",
       "type": "articles",
       "order": 11,
