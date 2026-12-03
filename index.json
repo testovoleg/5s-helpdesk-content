@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T16:57:44+03:00",
+  "generated_at": "2026-12-03T09:07:39+03:00",
   "count": 692,
   "sections": {
     "tips": [
@@ -821,16 +821,20 @@
       "path": "tips/5S AUTO/Автосервис/Как посмотреть историю заказ-нарядов по автомобилю",
       "file": "kak-posmotret-istoriyu-zakaz-naryadov-po-avtomobilyu.md",
       "id": "kak-posmotret-istoriyu-zakaz-naryadov-po-avtomobilyu",
-      "sha": "09cde31d3b9b3bb2ce8056fcdb4665392c781475",
+      "sha": "a2a4bef34f22ec6d86f44f9f9a9968fcb8fd9492",
       "title": "Как посмотреть историю заказ-нарядов по автомобилю",
       "type": "tips",
       "order": 0,
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-03",
       "date_kind": "updated",
       "added_at": "2026-12-02T16:12:38+03:00",
       "history": [
         {
           "date": "2026-12-02",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-03",
           "kind": "updated"
         }
       ]
