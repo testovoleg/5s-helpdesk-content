@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T16:58:12+03:00",
+  "generated_at": "2026-12-03T17:07:42+03:00",
   "count": 701,
   "sections": {
     "tips": [
@@ -840,7 +840,7 @@
       "path": "articles/5S AUTO/Отчеты/Какой отчет CRM выбрать",
       "file": "kakoy-otchet-crm-vybrat.md",
       "id": "kakoy-otchet-crm-vybrat",
-      "sha": "5cef0e34a67b0a390b5abb4cce15813efdb6e0aa",
+      "sha": "04732f168160d4631366238377308ec43b1f0270",
       "title": "Какой отчет CRM выбрать",
       "type": "articles",
       "order": 12,
@@ -897,7 +897,7 @@
       "path": "articles/5S AUTO/Отчеты/Отчет История по заказ-нарядам",
       "file": "otchet-istoriya-po-zakaz-naryadam.md",
       "id": "otchet-istoriya-po-zakaz-naryadam",
-      "sha": "72b20e169e6d800bf600c2291b045a18e2ac18b3",
+      "sha": "ba32f4986521eee198283fdebdd6e6d10f74bcf7",
       "title": "Отчет «История по заказ-нарядам»",
       "type": "articles",
       "order": 12,
@@ -916,7 +916,7 @@
       "path": "articles/5S AUTO/Отчеты/Отчет Остатки и обороты партий товаров",
       "file": "otchet-ostatki-i-oboroty-partiy-tovarov.md",
       "id": "otchet-ostatki-i-oboroty-partiy-tovarov",
-      "sha": "6cd669543cdeef54a797e5852f22c34ba2119975",
+      "sha": "fa0b4b718f5c961152aa2a1621060c9eda4996d7",
       "title": "Отчет «Остатки и обороты партий товаров»",
       "type": "articles",
       "order": 12,
@@ -935,7 +935,7 @@
       "path": "articles/5S AUTO/Отчеты/Отчет Сводная ведомость",
       "file": "otchet-svodnaya-vedomost.md",
       "id": "otchet-svodnaya-vedomost",
-      "sha": "069446e171fdad9d1e51e168530eac7c75c2443c",
+      "sha": "35a472c6f8db6d220ddde7cb2897f85b5b059eda",
       "title": "Отчет «Сводная ведомость»",
       "type": "articles",
       "order": 12,
