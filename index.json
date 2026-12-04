@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T14:45:20+03:00",
+  "generated_at": "2026-12-04T16:00:57+03:00",
   "count": 682,
   "sections": {
     "tips": [
@@ -800,6 +800,25 @@
   },
   "materials": [
     {
+      "path": "articles/5S AUTO/Отчеты/Отчет История по заказ-нарядам",
+      "file": "otchet-istoriya-po-zakaz-naryadam.md",
+      "id": "otchet-istoriya-po-zakaz-naryadam",
+      "sha": "9d933c0d28b7c6301ea7c1ffbddad077306a92a4",
+      "title": "Отчет «История по заказ-нарядам»",
+      "type": "articles",
+      "order": 4,
+      "updated_at": "2026-12-04",
+      "date_kind": "created",
+      "added_at": "2026-12-04T12:41:17+03:00",
+      "history": [
+        {
+          "date": "2026-12-04",
+          "kind": "created"
+        }
+      ],
+      "reading_time": 4
+    },
+    {
       "path": "articles/5S AUTO/Отчеты/Отчет Выработка исполнителей",
       "file": "otchet-vyrabotka-ispolniteley.md",
       "id": "otchet-vyrabotka-ispolniteley",
@@ -818,25 +837,6 @@
         {
           "date": "2026-12-04",
           "kind": "updated"
-        }
-      ],
-      "reading_time": 4
-    },
-    {
-      "path": "articles/5S AUTO/Отчеты/Отчет История по заказ-нарядам",
-      "file": "otchet-istoriya-po-zakaz-naryadam.md",
-      "id": "otchet-istoriya-po-zakaz-naryadam",
-      "sha": "9d933c0d28b7c6301ea7c1ffbddad077306a92a4",
-      "title": "Отчет «История по заказ-нарядам»",
-      "type": "articles",
-      "order": 4,
-      "updated_at": "2026-12-04",
-      "date_kind": "created",
-      "added_at": "2026-12-03T10:28:16+03:00",
-      "history": [
-        {
-          "date": "2026-12-04",
-          "kind": "created"
         }
       ],
       "reading_time": 4
