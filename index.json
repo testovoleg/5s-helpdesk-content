@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-03T16:24:42+03:00",
-  "count": 681,
+  "generated_at": "2026-12-04T12:41:20+03:00",
+  "count": 682,
   "sections": {
     "tips": [
       {
@@ -813,6 +813,29 @@
       "history": [
         {
           "date": "2026-12-03",
+          "kind": "created"
+        }
+      ],
+      "reading_time": 4
+    },
+    {
+      "path": "articles/5S AUTO/Отчеты/Отчет История по заказ-нарядам",
+      "file": "otchet-istoriya-po-zakaz-naryadam.md",
+      "id": "otchet-istoriya-po-zakaz-naryadam",
+      "sha": "c21b7fa214dd2fedc8f12e0617cfec0295dcee46",
+      "title": "Отчет «История по заказ-нарядам»",
+      "type": "articles",
+      "order": 12,
+      "updated_at": "2026-12-04",
+      "date_kind": "created",
+      "added_at": "2026-12-03T10:28:16+03:00",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-04",
           "kind": "created"
         }
       ],
