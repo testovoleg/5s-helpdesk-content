@@ -1,6 +1,8 @@
 # Отчет «История по заказ-нарядам»
 
-<table><tr><td><b>Время чтения:</b> 4 мин.</td><td><b>Обновлено:</b> 03.12.2026</td></tr></table>
+<table><tr><td><b>Время чтения:</b> 4 мин.</td><td><b>Обновлено:</b> 04.12.2026</td></tr></table>
+
+###### *Опубликовано 04.12.2026: [https://kb.5systems.ru/articles/5s-auto/otchety/otchet-istoriya-po-zakaz-naryadam](https://kb.5systems.ru/articles/5s-auto/otchety/otchet-istoriya-po-zakaz-naryadam)*
 
 <sub>Тикет: https://support.5systems.ru/ru/ticket/list/filter/id/1/ticket/23108/ (WCE-76001)</sub>
 
