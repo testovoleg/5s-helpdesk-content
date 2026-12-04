@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T17:07:42+03:00",
+  "generated_at": "2026-12-04T12:12:22+03:00",
   "count": 701,
   "sections": {
     "tips": [
@@ -821,20 +821,24 @@
       "path": "articles/5S AUTO/Приложение 5S LINK/Описание возможностей 5S LINK v2",
       "file": "opisanie-vozmozhnostey-5s-link-v2.md",
       "id": "opisanie-vozmozhnostey-5s-link-v2",
-      "sha": "f066268f6ebeedd728df1e35a47312f2c9a094da",
+      "sha": "68f9b6bb9e6bbf1c244064349ee1a50b4775b7f3",
       "title": "Описание возможностей 5S LINK v2",
       "type": "articles",
       "order": 0,
-      "updated_at": "2026-12-03",
-      "date_kind": "created",
+      "updated_at": "2026-12-04",
+      "date_kind": "updated",
       "added_at": "2026-12-03T16:58:10+03:00",
       "history": [
         {
           "date": "2026-12-03",
           "kind": "created"
+        },
+        {
+          "date": "2026-12-04",
+          "kind": "updated"
         }
       ],
-      "reading_time": 10
+      "reading_time": 12
     },
     {
       "path": "articles/5S AUTO/Отчеты/Какой отчет CRM выбрать",
