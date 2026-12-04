@@ -56,6 +56,9 @@ RE_TABLE = re.compile(
 # иначе там остается висячий перенос там, где ее приклеили к абзацу
 RE_SOURCE = re.compile(r"(?m)[ \t]*\r?\n?^<sub>Источник: .*?</sub>[ \t]*")
 RE_SOURCE_FIND = re.compile(r"(?m)^<sub>Источник: .*?</sub>")
+# Дата последнего обновления отложенного черновика (только для .unpublished в Katya)
+RE_DRAFT_UPDATED = re.compile(r"(?m)[ \t]*\r?\n?^<sub>Черновик обновл[её]н: .*?</sub>[ \t]*")
+RE_DRAFT_UPDATED_FIND = re.compile(r"(?m)^<sub>Черновик обновл[её]н: (\d{2}\.\d{2}\.\d{4})</sub>")
 # Как строка источника выглядела раньше — нужна только при сравнении версий
 RE_SOURCE_OLD = re.compile(r"(?m)^\*\*Источник:\*\* .*(?:\r?\n)?")
 # Признак переноса со старой базы знаний
@@ -87,6 +90,7 @@ def body(text: str) -> str:
         RE_READING,
         RE_SOURCE,
         RE_SOURCE_OLD,
+        RE_DRAFT_UPDATED,
     ):
         text = rx.sub("", text)
     # Пустые строки и хвостовые пробелы к общему виду: их двигало
@@ -263,6 +267,8 @@ def apply(
     transferred = bool(RE_SOURCE_SITE.search(text))
 
     updated, label = current_date_and_label(text)
+    draft_match = RE_DRAFT_UPDATED_FIND.search(text)
+    draft_updated = draft_match.group(1) if draft_match else None
     today_str = today.strftime("%d.%m.%Y")
     if unpublished is None:
         unpublished = load_unpublished()
@@ -292,22 +298,49 @@ def apply(
     elif first_publish and not from_git:
         updated = today_str
         label = LABEL_NEW
+        draft_updated = None
     elif from_git:
         history = content_history(rel)
-        updated = (history[-1] if history else today).strftime("%d.%m.%Y")
-        label = LABEL_NEW if is_draft or len(set(history)) <= 1 else LABEL_OLD
-    elif changed and not (keep_dates and updated) and not first_transfer:
-        updated = today_str
-        # Если материал создан сегодня или остаётся черновиком в .unpublished,
-        # сохраняем «Создано» вместо «Обновлено»
-        if old is None or same_day_creation or is_draft:
+        if is_draft and not transferred:
+            first_date = history[0] if history else today
+            last_date = history[-1] if history else today
+            updated = first_date.strftime("%d.%m.%Y")
             label = LABEL_NEW
+            draft_updated = last_date.strftime("%d.%m.%Y") if last_date > first_date else None
         else:
-            label = LABEL_OLD
+            updated = (history[-1] if history else today).strftime("%d.%m.%Y")
+            label = LABEL_NEW if len(set(history)) <= 1 else LABEL_OLD
+            draft_updated = None
+    elif changed and not (keep_dates and updated) and not first_transfer:
+        if is_draft and not transferred:
+            if old is None or not updated:
+                updated = today_str
+                label = LABEL_NEW
+                draft_updated = None
+            else:
+                label = LABEL_NEW
+                if updated != today_str or draft_updated is not None:
+                    draft_updated = today_str
+        else:
+            updated = today_str
+            # Если материал создан сегодня или впервые добавляется, сохраняем «Создано»
+            label = LABEL_NEW if (old is None or same_day_creation) else LABEL_OLD
+            draft_updated = None
     elif not updated:
         history = content_history(rel)
-        updated = (history[-1] if history else today).strftime("%d.%m.%Y")
-        label = LABEL_NEW if is_draft or len(set(history)) <= 1 else LABEL_OLD
+        if is_draft and not transferred:
+            first_date = history[0] if history else today
+            last_date = history[-1] if history else today
+            updated = first_date.strftime("%d.%m.%Y")
+            label = LABEL_NEW
+            draft_updated = last_date.strftime("%d.%m.%Y") if last_date > first_date else None
+        else:
+            updated = (history[-1] if history else today).strftime("%d.%m.%Y")
+            label = LABEL_NEW if len(set(history)) <= 1 else LABEL_OLD
+            draft_updated = None
+
+    if not is_draft or transferred:
+        draft_updated = None
 
     label = LABEL_OLD if transferred else (label or LABEL_NEW)
 
@@ -324,7 +357,7 @@ def apply(
 
     # Вырезаем старые строки и вставляем блок сразу после заголовка
     stripped = text
-    for rx in (RE_SOURCE, RE_TABLE, RE_ONELINE, RE_UPDATED, RE_READING):
+    for rx in (RE_SOURCE, RE_DRAFT_UPDATED, RE_TABLE, RE_ONELINE, RE_UPDATED, RE_READING):
         stripped = rx.sub("", stripped)
     # После вырезания строк остаются лишние пустые строки — схлопываем,
     # иначе абзацы разъезжаются при каждом прогоне
@@ -337,6 +370,8 @@ def apply(
     block = build_block(reading, updated, label, layout)
     if source:
         block = f"{block}\n\n{source}"
+    if draft_updated:
+        block = f"{block}\n\n<sub>Черновик обновлен: {draft_updated}</sub>"
     head = stripped[: h1.end()].rstrip()
     tail = stripped[h1.end() :].lstrip("\r\n")
     new = f"{head}\n\n{block}\n\n{tail}"

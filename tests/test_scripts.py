@@ -416,7 +416,60 @@ class UpdateMetaLabelTest(unittest.TestCase):
              mock.patch.object(um, "head_ids", return_value={("articles", "draft-1")}):
             um.apply(path, date(2026, 12, 4))
 
-        self.assertIn("<b>Создано:</b> 04.12.2026", path.read_text(encoding="utf-8"))
+        result = path.read_text(encoding="utf-8")
+        self.assertIn("<b>Создано:</b> 03.12.2026", result)
+        self.assertIn("<sub>Черновик обновлен: 04.12.2026</sub>", result)
+
+    def test_new_unpublished_draft_has_no_draft_updated_line(self):
+        (self.root / ".unpublished").write_text("articles/G/draft-new\n", encoding="utf-8")
+        rel = "articles/G/draft-new/draft-new.md"
+        text = "# Новый черновик\n\nПервый текст.\n"
+        path = self._write_article(rel, text)
+
+        with mock.patch.object(um, "head_version", return_value=None), \
+             mock.patch.object(um, "head_ids", return_value={("articles", "other")}):
+            um.apply(path, date(2026, 12, 4))
+
+        result = path.read_text(encoding="utf-8")
+        self.assertIn("<b>Создано:</b> 04.12.2026", result)
+        self.assertNotIn("Черновик обновлен", result)
+
+    def test_published_article_drops_draft_updated_line(self):
+        rel = "articles/G/art-1/art-1.md"
+        old_text = (
+            "# Статья\n\n"
+            "<table><tr><td><b>Время чтения:</b> 3 мин.</td><td><b>Создано:</b> 03.12.2026</td></tr></table>\n\n"
+            "<sub>Черновик обновлен: 04.12.2026</sub>\n\n"
+            "Первый текст.\n"
+        )
+        path = self._write_article(rel, old_text + "\nПравка при выходе.\n")
+
+        with mock.patch.object(um, "head_version", return_value=old_text), \
+             mock.patch.object(um, "head_ids", return_value={("articles", "art-1")}):
+            um.apply(path, date(2026, 12, 5))
+
+        result = path.read_text(encoding="utf-8")
+        self.assertIn("<b>Обновлено:</b> 05.12.2026", result)
+        self.assertNotIn("Черновик обновлен", result)
+
+    def test_from_git_unpublished_draft_sets_draft_updated_line(self):
+        (self.root / ".unpublished").write_text("articles/G/draft-1\n", encoding="utf-8")
+        rel = "articles/G/draft-1/draft-1.md"
+        text = (
+            "# Черновик\n\n"
+            "<table><tr><td><b>Время чтения:</b> 3 мин.</td><td><b>Обновлено:</b> 04.12.2026</td></tr></table>\n\n"
+            "Текст.\n"
+        )
+        path = self._write_article(rel, text)
+
+        with mock.patch.object(um, "head_version", return_value=text), \
+             mock.patch.object(um, "head_ids", return_value={("articles", "draft-1")}), \
+             mock.patch.object(um, "content_history", return_value=[date(2026, 12, 3), date(2026, 12, 4)]):
+            um.apply(path, date(2026, 12, 4), from_git=True)
+
+        result = path.read_text(encoding="utf-8")
+        self.assertIn("<b>Создано:</b> 03.12.2026", result)
+        self.assertIn("<sub>Черновик обновлен: 04.12.2026</sub>", result)
 
     def test_transferred_unpublished_draft_stays_updated(self):
         (self.root / ".unpublished").write_text("articles/G/draft-old\n", encoding="utf-8")
@@ -433,7 +486,9 @@ class UpdateMetaLabelTest(unittest.TestCase):
              mock.patch.object(um, "head_ids", return_value={("articles", "draft-old")}):
             um.apply(path, date(2026, 12, 4))
 
-        self.assertIn("<b>Обновлено:</b> 04.12.2026", path.read_text(encoding="utf-8"))
+        result = path.read_text(encoding="utf-8")
+        self.assertIn("<b>Обновлено:</b> 04.12.2026", result)
+        self.assertNotIn("Черновик обновлен", result)
 
     def test_from_git_same_day_commits_keep_created(self):
         rel = "articles/G/art-1/art-1.md"
