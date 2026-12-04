@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T13:24:12+03:00",
+  "generated_at": "2026-12-04T14:18:50+03:00",
   "count": 682,
   "sections": {
     "tips": [
@@ -803,17 +803,21 @@
       "path": "articles/5S AUTO/Отчеты/Отчет Выработка исполнителей",
       "file": "otchet-vyrabotka-ispolniteley.md",
       "id": "otchet-vyrabotka-ispolniteley",
-      "sha": "0bff84b1e4550306f4325a9689057c0518831b77",
+      "sha": "10186f9c9f0bcc179773a2f3b9dc2108d7b00c4b",
       "title": "Отчет «Выработка исполнителей»",
       "type": "articles",
       "order": 3,
-      "updated_at": "2026-12-03",
-      "date_kind": "created",
+      "updated_at": "2026-12-04",
+      "date_kind": "updated",
       "added_at": "2026-12-03T11:19:42+03:00",
       "history": [
         {
           "date": "2026-12-03",
           "kind": "created"
+        },
+        {
+          "date": "2026-12-04",
+          "kind": "updated"
         }
       ],
       "reading_time": 4
