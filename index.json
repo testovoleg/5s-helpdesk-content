@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T12:12:22+03:00",
+  "generated_at": "2026-12-04T12:53:42+03:00",
   "count": 701,
   "sections": {
     "tips": [
@@ -821,7 +821,7 @@
       "path": "articles/5S AUTO/Приложение 5S LINK/Описание возможностей 5S LINK v2",
       "file": "opisanie-vozmozhnostey-5s-link-v2.md",
       "id": "opisanie-vozmozhnostey-5s-link-v2",
-      "sha": "68f9b6bb9e6bbf1c244064349ee1a50b4775b7f3",
+      "sha": "ddc025798dd2ef3d1782eb4a3c5a33bed1a56602",
       "title": "Описание возможностей 5S LINK v2",
       "type": "articles",
       "order": 0,
@@ -901,7 +901,7 @@
       "path": "articles/5S AUTO/Отчеты/Отчет История по заказ-нарядам",
       "file": "otchet-istoriya-po-zakaz-naryadam.md",
       "id": "otchet-istoriya-po-zakaz-naryadam",
-      "sha": "ba32f4986521eee198283fdebdd6e6d10f74bcf7",
+      "sha": "36aa8f1a72271ac1e90485b4e0b922b74e51ba95",
       "title": "Отчет «История по заказ-нарядам»",
       "type": "articles",
       "order": 12,
