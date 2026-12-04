@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T16:40:28+03:00",
+  "generated_at": "2026-12-04T16:57:57+03:00",
   "count": 696,
   "sections": {
     "tips": [
@@ -879,12 +879,12 @@
       "path": "articles/5S AUTO/Отчеты/Отчет Анализ продаж и торговой наценки",
       "file": "otchet-analiz-prodazh-i-torgovoy-nacenki.md",
       "id": "otchet-analiz-prodazh-i-torgovoy-nacenki",
-      "sha": "c276f65bd36827bb5a36a063a28e4ba30c9f3944",
+      "sha": "cabce23ab1eca05a3e108661b765f21621079e72",
       "title": "Отчет «Анализ продаж и торговой наценки»",
       "type": "articles",
       "order": 14,
       "updated_at": "2026-12-04",
-      "date_kind": "updated",
+      "date_kind": "created",
       "added_at": "2026-12-03T10:28:16+03:00",
       "history": [
         {
@@ -893,7 +893,7 @@
         },
         {
           "date": "2026-12-04",
-          "kind": "updated"
+          "kind": "created"
         }
       ],
       "reading_time": 3

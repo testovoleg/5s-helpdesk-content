@@ -11,7 +11,9 @@ import hashlib
 import importlib.util
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -351,6 +353,103 @@ class TipSectionsTest(unittest.TestCase):
         self.assertEqual(len(rev), 1)
         targets = [title for _, title, _, _ in rev[0][2]]
         self.assertIn("Совет B", targets)
+
+
+class UpdateMetaLabelTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        old_root = um.ROOT
+        um.ROOT = self.root
+        self.addCleanup(lambda: setattr(um, "ROOT", old_root))
+        um._HEAD_IDS = None
+
+    def _write_article(self, rel: str, text: str) -> Path:
+        p = self.root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+        return p
+
+    def test_same_day_edit_keeps_created_label(self):
+        rel = "articles/G/art-1/art-1.md"
+        old_text = (
+            "# Статья\n\n"
+            "<table><tr><td><b>Время чтения:</b> 3 мин.</td><td><b>Создано:</b> 04.12.2026</td></tr></table>\n\n"
+            "Первый текст.\n"
+        )
+        new_text = old_text + "\nДополнение в тот же день.\n"
+        path = self._write_article(rel, new_text)
+
+        with mock.patch.object(um, "head_version", return_value=old_text), \
+             mock.patch.object(um, "head_ids", return_value={("articles", "art-1")}):
+            um.apply(path, date(2026, 12, 4))
+
+        self.assertIn("<b>Создано:</b> 04.12.2026", path.read_text(encoding="utf-8"))
+
+    def test_next_day_edit_switches_published_article_to_updated(self):
+        rel = "articles/G/art-1/art-1.md"
+        old_text = (
+            "# Статья\n\n"
+            "<table><tr><td><b>Время чтения:</b> 3 мин.</td><td><b>Создано:</b> 04.12.2026</td></tr></table>\n\n"
+            "Первый текст.\n"
+        )
+        path = self._write_article(rel, old_text + "\nДополнение на следующий день.\n")
+
+        with mock.patch.object(um, "head_version", return_value=old_text), \
+             mock.patch.object(um, "head_ids", return_value={("articles", "art-1")}):
+            um.apply(path, date(2026, 12, 5))
+
+        self.assertIn("<b>Обновлено:</b> 05.12.2026", path.read_text(encoding="utf-8"))
+
+    def test_unpublished_draft_keeps_created_label_across_days(self):
+        (self.root / ".unpublished").write_text("articles/G/draft-1\n", encoding="utf-8")
+        rel = "articles/G/draft-1/draft-1.md"
+        old_text = (
+            "# Черновик\n\n"
+            "<table><tr><td><b>Время чтения:</b> 3 мин.</td><td><b>Создано:</b> 03.12.2026</td></tr></table>\n\n"
+            "Первый текст.\n"
+        )
+        path = self._write_article(rel, old_text + "\nДоработка черновика.\n")
+
+        with mock.patch.object(um, "head_version", return_value=old_text), \
+             mock.patch.object(um, "head_ids", return_value={("articles", "draft-1")}):
+            um.apply(path, date(2026, 12, 4))
+
+        self.assertIn("<b>Создано:</b> 04.12.2026", path.read_text(encoding="utf-8"))
+
+    def test_transferred_unpublished_draft_stays_updated(self):
+        (self.root / ".unpublished").write_text("articles/G/draft-old\n", encoding="utf-8")
+        rel = "articles/G/draft-old/draft-old.md"
+        old_text = (
+            "# Перенос\n\n"
+            "<table><tr><td><b>Время чтения:</b> 3 мин.</td><td><b>Обновлено:</b> 10.09.2026</td></tr></table>\n\n"
+            "<sub>Источник: https://www.5systems.ru/help/draft-old</sub>\n\n"
+            "Текст.\n"
+        )
+        path = self._write_article(rel, old_text + "\nПравка.\n")
+
+        with mock.patch.object(um, "head_version", return_value=old_text), \
+             mock.patch.object(um, "head_ids", return_value={("articles", "draft-old")}):
+            um.apply(path, date(2026, 12, 4))
+
+        self.assertIn("<b>Обновлено:</b> 04.12.2026", path.read_text(encoding="utf-8"))
+
+    def test_from_git_same_day_commits_keep_created(self):
+        rel = "articles/G/art-1/art-1.md"
+        text = (
+            "# Статья\n\n"
+            "<table><tr><td><b>Время чтения:</b> 3 мин.</td><td><b>Обновлено:</b> 04.12.2026</td></tr></table>\n\n"
+            "Текст.\n"
+        )
+        path = self._write_article(rel, text)
+
+        with mock.patch.object(um, "head_version", return_value=text), \
+             mock.patch.object(um, "head_ids", return_value={("articles", "art-1")}), \
+             mock.patch.object(um, "content_history", return_value=[date(2026, 12, 4), date(2026, 12, 4)]):
+            um.apply(path, date(2026, 12, 4), from_git=True)
+
+        self.assertIn("<b>Создано:</b> 04.12.2026", path.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

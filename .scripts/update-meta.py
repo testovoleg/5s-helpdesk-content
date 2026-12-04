@@ -231,12 +231,25 @@ def existed_before(root: str, mid: str) -> bool:
     return bool(run_git("log", "-1", "--format=%H", "HEAD", "--", f":(glob){root}/**/{mid}.md"))
 
 
+def load_unpublished() -> set[str]:
+    """Папки черновиков из .unpublished: они ещё не выходили на сайт."""
+    path = ROOT / ".unpublished"
+    if not path.exists():
+        return set()
+    return {
+        line.strip().strip("/")
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.strip().startswith("#")
+    }
+
+
 def apply(
     path: Path,
     today: date,
     keep_dates: bool = False,
     from_git: bool = False,
     write: bool = True,
+    unpublished: set[str] | None = None,
 ) -> str | None:
     rel = path.relative_to(ROOT).as_posix()
     text = path.read_text(encoding="utf-8")
@@ -250,6 +263,14 @@ def apply(
     transferred = bool(RE_SOURCE_SITE.search(text))
 
     updated, label = current_date_and_label(text)
+    today_str = today.strftime("%d.%m.%Y")
+    if unpublished is None:
+        unpublished = load_unpublished()
+    is_draft = Path(rel).parent.as_posix() in unpublished
+    same_day_creation = label == LABEL_NEW and updated == today_str
+    if not updated and old is not None:
+        old_updated, old_label = current_date_and_label(old)
+        same_day_creation = old_label == LABEL_NEW and old_updated == today_str
 
     # первый коммит перенесенной статьи — не наша правка, а перенос:
     # дату оставляем сайтовую, ее проставили руками при переносе
@@ -269,20 +290,24 @@ def apply(
     if returned and not from_git:
         pass
     elif first_publish and not from_git:
-        updated = today.strftime("%d.%m.%Y")
+        updated = today_str
         label = LABEL_NEW
     elif from_git:
         history = content_history(rel)
         updated = (history[-1] if history else today).strftime("%d.%m.%Y")
-        label = LABEL_OLD if len(history) > 1 else LABEL_NEW
+        label = LABEL_NEW if is_draft or len(set(history)) <= 1 else LABEL_OLD
     elif changed and not (keep_dates and updated) and not first_transfer:
-        updated = today.strftime("%d.%m.%Y")
-        # текст поправили — значит материал уже не просто создан
-        label = LABEL_OLD if old is not None else LABEL_NEW
+        updated = today_str
+        # Если материал создан сегодня или остаётся черновиком в .unpublished,
+        # сохраняем «Создано» вместо «Обновлено»
+        if old is None or same_day_creation or is_draft:
+            label = LABEL_NEW
+        else:
+            label = LABEL_OLD
     elif not updated:
         history = content_history(rel)
         updated = (history[-1] if history else today).strftime("%d.%m.%Y")
-        label = LABEL_OLD if len(history) > 1 else LABEL_NEW
+        label = LABEL_NEW if is_draft or len(set(history)) <= 1 else LABEL_OLD
 
     label = LABEL_OLD if transferred else (label or LABEL_NEW)
 
@@ -358,6 +383,7 @@ def main() -> int:
     staged_only = "--staged" in sys.argv
 
     today = date.today()
+    unpublished = load_unpublished()
     touched = []
     if staged_only:
         candidates = staged_materials()
@@ -374,7 +400,7 @@ def main() -> int:
         # Обновлено» (тесты на проверку знаний; Катя, 14.09.2026)
         if any((parent / ".nometa").exists() for parent in path.parents):
             continue
-        line = apply(path, today, keep_dates, from_git, write=not check)
+        line = apply(path, today, keep_dates, from_git, write=not check, unpublished=unpublished)
         if line:
             touched.append(line)
     for line in touched:
