@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-04T15:10:38+03:00",
-  "count": 701,
+  "generated_at": "2026-12-04T15:26:16+03:00",
+  "count": 703,
   "sections": {
     "tips": [
       {
@@ -440,7 +440,7 @@
                 "path": "articles/5S AUTO/Приложение 5S LINK/Мобильное приложение 5S LINK v1",
                 "id": "mobilnoe-prilozhenie-5s-link-v1",
                 "uuid": "bb367d1c-f12c-457e-849b-4d53b79fd594",
-                "order": 5
+                "order": 7
               }
             ]
           },
@@ -503,7 +503,7 @@
                 "path": "articles/5S AUTO/Приложение 5S LINK/Мобильное приложение 5S LINK v1",
                 "id": "mobilnoe-prilozhenie-5s-link-v1",
                 "uuid": "bb367d1c-f12c-457e-849b-4d53b79fd594",
-                "order": 5
+                "order": 7
               }
             ]
           }
@@ -818,27 +818,61 @@
   },
   "materials": [
     {
-      "path": "articles/5S AUTO/Приложение 5S LINK/Описание возможностей 5S LINK v2",
-      "file": "opisanie-vozmozhnostey-5s-link-v2.md",
-      "id": "opisanie-vozmozhnostey-5s-link-v2",
-      "sha": "f0c462907d138187c0ba0c9c668fc6a270fa203a",
-      "title": "Описание возможностей 5S LINK v2",
+      "path": "articles/5S AUTO/Приложение 5S LINK/Запись на ремонт через 5S LINK v2",
+      "file": "zapis-na-remont-cherez-5s-link-v2.md",
+      "id": "zapis-na-remont-cherez-5s-link-v2",
+      "sha": "262b2da46dc27a0e8b7bfa04e64e5f3c41fffc08",
+      "title": "Запись на ремонт через 5S LINK v2",
+      "type": "articles",
+      "order": 2,
+      "updated_at": "2026-12-04",
+      "date_kind": "created",
+      "added_at": "2026-12-04T15:24:44+03:00",
+      "history": [
+        {
+          "date": "2026-12-04",
+          "kind": "created"
+        }
+      ],
+      "reading_time": 6
+    },
+    {
+      "path": "articles/5S AUTO/Приложение 5S LINK/Интерфейс 5S LINK v2",
+      "file": "interfeys-5s-link-v2.md",
+      "id": "interfeys-5s-link-v2",
+      "sha": "ce1e6176bc564b404499c1fe9c7ef98c3bfd94f1",
+      "title": "Интерфейс 5S LINK v2",
+      "type": "articles",
+      "order": 1,
+      "updated_at": "2026-12-04",
+      "date_kind": "created",
+      "added_at": "2026-12-04T15:24:44+03:00",
+      "history": [
+        {
+          "date": "2026-12-04",
+          "kind": "created"
+        }
+      ],
+      "reading_time": 9
+    },
+    {
+      "path": "articles/5S AUTO/Приложение 5S LINK/Регистрация и авторизация в 5S LINK v2",
+      "file": "registraciya-i-avtorizaciya-v-5s-link-v2.md",
+      "id": "registraciya-i-avtorizaciya-v-5s-link-v2",
+      "sha": "915d688302fbc063be201a28de56d294e209b976",
+      "title": "Регистрация и авторизация в 5S LINK v2",
       "type": "articles",
       "order": 0,
       "updated_at": "2026-12-04",
-      "date_kind": "updated",
-      "added_at": "2026-12-03T16:58:10+03:00",
+      "date_kind": "created",
+      "added_at": "2026-12-04T15:24:44+03:00",
       "history": [
         {
-          "date": "2026-12-03",
-          "kind": "created"
-        },
-        {
           "date": "2026-12-04",
-          "kind": "updated"
+          "kind": "created"
         }
       ],
-      "reading_time": 12
+      "reading_time": 7
     },
     {
       "path": "articles/5S AUTO/Отчеты/Какой отчет CRM выбрать",
@@ -6930,7 +6964,7 @@
       "sha": "b1e26a9d9d9e68708556a114898bcb9e898ac91a",
       "title": "Внешние пользователи",
       "type": "articles",
-      "order": 4,
+      "order": 6,
       "updated_at": "2025-03-27",
       "date_kind": "updated",
       "added_at": "2026-09-09T15:38:29+03:00",
@@ -7114,7 +7148,7 @@
       "sha": "d2ebcac31f2bf2a7cd94a915998bf67a78b549eb",
       "title": "Настройка каталога услуг",
       "type": "articles",
-      "order": 2,
+      "order": 4,
       "updated_at": "2025-02-19",
       "date_kind": "updated",
       "added_at": "2026-09-09T15:38:29+03:00",
@@ -7134,11 +7168,11 @@
       "path": "articles/5S AUTO/Приложение 5S LINK/Настройка приложения 5S LINK v2",
       "file": "nastroyka-prilozheniya-5s-link-v2.md",
       "id": "nastroyka-prilozheniya-5s-link-v2",
-      "sha": "e960437982f155d27de502fe7e3c0285f2039b07",
+      "sha": "3de874b3b838fa92c28b9b950fd2902315d3d6c7",
       "title": "Настройка приложения 5S LINK v2",
       "type": "articles",
-      "order": 1,
-      "updated_at": "2025-08-18",
+      "order": 3,
+      "updated_at": "2026-12-04",
       "date_kind": "updated",
       "added_at": "2026-09-09T15:38:29+03:00",
       "history": [
@@ -7148,6 +7182,10 @@
         },
         {
           "date": "2025-08-18",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-04",
           "kind": "updated"
         }
       ],
@@ -7160,7 +7198,7 @@
       "sha": "cbe498aa756bb3363c188efc575f1c922325ef8b",
       "title": "Настройка филиалов компании",
       "type": "articles",
-      "order": 3,
+      "order": 5,
       "updated_at": "2026-01-26",
       "date_kind": "updated",
       "added_at": "2026-09-09T15:38:29+03:00",
