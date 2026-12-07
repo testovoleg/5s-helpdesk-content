@@ -1,8 +1,8 @@
 # Отчет «Анализ продаж и торговой наценки»
 
-<table><tr><td><b>Время чтения:</b> 7 мин.</td><td><b>Создано:</b> 03.12.2026</td></tr></table>
+<table><tr><td><b>Время чтения:</b> 7 мин.</td><td><b>Создано:</b> 07.12.2026</td></tr></table>
 
-<sub>Черновик обновлен: 04.12.2026</sub>
+###### *Опубликовано 07.12.2026: [https://kb.5systems.ru/articles/5s-auto/otchety/otchet-analiz-prodazh-i-torgovoy-nacenki](https://kb.5systems.ru/articles/5s-auto/otchety/otchet-analiz-prodazh-i-torgovoy-nacenki)*
 
 > 🛠 Комментарий для черновика: *Сверить в 5S AUTO поведение процента наценки при нулевой себестоимости.*
 
