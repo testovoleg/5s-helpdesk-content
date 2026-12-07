@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T14:43:42+03:00",
+  "generated_at": "2026-12-07T15:05:56+03:00",
   "count": 696,
   "sections": {
     "tips": [
@@ -952,7 +952,7 @@
       "path": "articles/5S AUTO/Отчеты/Отчет Остатки и обороты партий товаров",
       "file": "otchet-ostatki-i-oboroty-partiy-tovarov.md",
       "id": "otchet-ostatki-i-oboroty-partiy-tovarov",
-      "sha": "f030eaa94c8a28fb67b6ab1528c26e6a642c2d3b",
+      "sha": "d203e444bc5c2457540e68c29f5eae2f475de92a",
       "title": "Отчет «Остатки и обороты партий товаров»",
       "type": "articles",
       "order": 15,
