@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T11:55:36+03:00",
+  "generated_at": "2026-12-07T13:02:26+03:00",
   "count": 696,
   "sections": {
     "tips": [
@@ -952,7 +952,7 @@
       "path": "articles/5S AUTO/Отчеты/Отчет Остатки и обороты партий товаров",
       "file": "otchet-ostatki-i-oboroty-partiy-tovarov.md",
       "id": "otchet-ostatki-i-oboroty-partiy-tovarov",
-      "sha": "c6cd0c6a916d7650529c763c21cc7ff0e726193f",
+      "sha": "7032e316b077857f7fc5b4feab5a196792eace67",
       "title": "Отчет «Остатки и обороты партий товаров»",
       "type": "articles",
       "order": 15,
@@ -2864,7 +2864,7 @@
       "title": "Тест по новому функционалу на 05.2025",
       "type": "lessons",
       "order": 6,
-      "updated_at": "2026-11-06T10:46:09+03:00",
+      "updated_at": "2026-12-07T09:59:20+03:00",
       "date_kind": "updated",
       "added_at": "2026-09-14T15:10:14+03:00",
       "history": [
@@ -2874,6 +2874,10 @@
         },
         {
           "date": "2026-11-06",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-07",
           "kind": "updated"
         }
       ],
