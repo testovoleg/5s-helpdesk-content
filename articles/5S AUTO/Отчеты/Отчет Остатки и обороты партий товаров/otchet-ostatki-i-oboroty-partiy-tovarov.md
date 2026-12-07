@@ -1,6 +1,6 @@
 # Отчет «Остатки и обороты партий товаров»
 
-<table><tr><td><b>Время чтения:</b> 3 мин.</td><td><b>Создано:</b> 07.12.2026</td></tr></table>
+<table><tr><td><b>Время чтения:</b> 5 мин.</td><td><b>Создано:</b> 07.12.2026</td></tr></table>
 
 ###### *Опубликовано 07.12.2026: [https://kb.5systems.ru/articles/5s-auto/otchety/otchet-ostatki-i-oboroty-partiy-tovarov](https://kb.5systems.ru/articles/5s-auto/otchety/otchet-ostatki-i-oboroty-partiy-tovarov)*
 
