@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T16:01:28+03:00",
+  "generated_at": "2026-12-07T16:11:05+03:00",
   "count": 696,
   "sections": {
     "tips": [
@@ -871,7 +871,7 @@
       "sha": "04732f168160d4631366238377308ec43b1f0270",
       "title": "Какой отчет CRM выбрать",
       "type": "articles",
-      "order": 15,
+      "order": 16,
       "updated_at": "2026-12-03",
       "date_kind": "created",
       "added_at": "2026-12-03T10:28:16+03:00",
@@ -952,16 +952,20 @@
       "path": "articles/5S AUTO/Отчеты/Отчет Остатки и обороты партий товаров",
       "file": "otchet-ostatki-i-oboroty-partiy-tovarov.md",
       "id": "otchet-ostatki-i-oboroty-partiy-tovarov",
-      "sha": "63f4209349e7ffbdf5bdf6011c856d2dce096bb6",
+      "sha": "8ad5d4addb9095712a01408be55398503ae34596",
       "title": "Отчет «Остатки и обороты партий товаров»",
       "type": "articles",
-      "order": 15,
-      "updated_at": "2026-12-03",
+      "order": 10,
+      "updated_at": "2026-12-07",
       "date_kind": "created",
       "added_at": "2026-12-03T10:28:16+03:00",
       "history": [
         {
           "date": "2026-12-03",
+          "kind": "created"
+        },
+        {
+          "date": "2026-12-07",
           "kind": "created"
         }
       ],
@@ -974,7 +978,7 @@
       "sha": "184b5fb630c779b4f7fc825c3533db52352469cd",
       "title": "Отчет «Сводная ведомость»",
       "type": "articles",
-      "order": 15,
+      "order": 16,
       "updated_at": "2026-12-03",
       "date_kind": "created",
       "added_at": "2026-12-03T10:28:16+03:00",
@@ -7633,7 +7637,7 @@
       "sha": "b356e6a04248ff8fba6b066328f7f4e03fa0627a",
       "title": "Отчет \"ROMI рекламных каналов\"",
       "type": "articles",
-      "order": 13,
+      "order": 14,
       "updated_at": "2025-06-05",
       "date_kind": "updated",
       "added_at": "2026-09-09T09:25:57+03:00",
@@ -7694,7 +7698,7 @@
       "sha": "62b1cda2bd18e8430bcacff869b9d1db3c0b1ebb",
       "title": "Отчет “Остатки и обороты активов”",
       "type": "articles",
-      "order": 12,
+      "order": 13,
       "updated_at": "2024-09-18",
       "date_kind": "updated",
       "added_at": "2026-09-09T09:25:57+03:00",
@@ -7713,7 +7717,7 @@
       "sha": "7bcee5e1a262c29e25743726760231c836911b00",
       "title": "Отчет \"Отбор по контрагентам\"",
       "type": "articles",
-      "order": 10,
+      "order": 11,
       "updated_at": "2022-06-28",
       "date_kind": "updated",
       "added_at": "2026-09-09T09:25:57+03:00",
@@ -7751,7 +7755,7 @@
       "sha": "40101039c4a3c6812395b3a8e7831ee5afe7654b",
       "title": "Отчет “Регистрация внешних пользователей”",
       "type": "articles",
-      "order": 14,
+      "order": 15,
       "updated_at": "2026-07-02",
       "date_kind": "updated",
       "added_at": "2026-09-09T09:25:57+03:00",
@@ -15036,7 +15040,7 @@
       "sha": "1a97d9845cac0cffa3b6871113c7cf10a76ad90d",
       "title": "Отчет “Обращения клиентов в автосервис”",
       "type": "articles",
-      "order": 11,
+      "order": 12,
       "updated_at": "2026-08-17",
       "date_kind": "updated",
       "added_at": "2026-07-29T15:46:44+03:00",

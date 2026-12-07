@@ -1,8 +1,8 @@
 # Отчет «Остатки и обороты партий товаров»
 
-<table><tr><td><b>Время чтения:</b> 3 мин.</td><td><b>Создано:</b> 03.12.2026</td></tr></table>
+<table><tr><td><b>Время чтения:</b> 3 мин.</td><td><b>Создано:</b> 07.12.2026</td></tr></table>
 
-<sub>Черновик обновлен: 07.12.2026</sub>
+###### *Опубликовано 07.12.2026: [https://kb.5systems.ru/articles/5s-auto/otchety/otchet-ostatki-i-oboroty-partiy-tovarov](https://kb.5systems.ru/articles/5s-auto/otchety/otchet-ostatki-i-oboroty-partiy-tovarov)*
 
 <sub>Тикеты: https://support.5systems.ru/ru/ticket/list/filter/id/96/ticket/22703 (AOI-13765), https://support.5systems.ru/ru/ticket/list/filter/id/96/ticket/23118 (TEG-65943)</sub>
 
