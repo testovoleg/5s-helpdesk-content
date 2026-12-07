@@ -6,8 +6,6 @@
 
 <sub>Тикеты: https://support.5systems.ru/ru/ticket/list/filter/id/96/ticket/22703 (AOI-13765), https://support.5systems.ru/ru/ticket/list/filter/id/96/ticket/23118 (TEG-65943)</sub>
 
-> 🛠 Комментарий для черновика: *В 5S AUTO сверить начальные отборы всех вариантов.*
-
 ## Содержание
 
 1. [Введение](#введение)
