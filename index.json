@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T09:43:53+03:00",
+  "generated_at": "2026-12-07T09:58:12+03:00",
   "count": 696,
   "sections": {
     "tips": [
@@ -479,17 +479,7 @@
         "path": "articles/5S LINK",
         "id": "5s-link",
         "uuid": "bfce8b87-6bd4-4add-986d-8371f8c5d16f",
-        "order": 1,
-        "sections": [
-          {
-            "name": "Приложение 5S LINK",
-            "path": "articles/5S AUTO/Приложение 5S LINK",
-            "id": "prilozhenie-5s-link",
-            "uuid": "cef9bef5-da94-4b95-b3d5-006387cbc866",
-            "order": 0,
-            "borrowed": true
-          }
-        ]
+        "order": 1
       },
       {
         "name": "5S Chat",
@@ -800,10 +790,10 @@
   },
   "materials": [
     {
-      "path": "articles/5S AUTO/Приложение 5S LINK/Запись на ремонт через 5S LINK v2",
+      "path": "articles/5S LINK/Запись на ремонт через 5S LINK v2",
       "file": "zapis-na-remont-cherez-5s-link-v2.md",
       "id": "zapis-na-remont-cherez-5s-link-v2",
-      "sha": "262b2da46dc27a0e8b7bfa04e64e5f3c41fffc08",
+      "sha": "a09e6b968b73b0d4cec3ece5d556d327c876f1b9",
       "title": "Запись на ремонт через 5S LINK v2",
       "type": "articles",
       "order": 2,
@@ -816,13 +806,19 @@
           "kind": "created"
         }
       ],
-      "reading_time": 6
+      "reading_time": 6,
+      "also_in": [
+        {
+          "path": "articles/5S AUTO/Приложение 5S LINK",
+          "order": 2
+        }
+      ]
     },
     {
-      "path": "articles/5S AUTO/Приложение 5S LINK/Интерфейс 5S LINK v2",
+      "path": "articles/5S LINK/Интерфейс 5S LINK v2",
       "file": "interfeys-5s-link-v2.md",
       "id": "interfeys-5s-link-v2",
-      "sha": "ce1e6176bc564b404499c1fe9c7ef98c3bfd94f1",
+      "sha": "05969265fef094e1b4b40ad149e437354c55e913",
       "title": "Интерфейс 5S LINK v2",
       "type": "articles",
       "order": 1,
@@ -835,13 +831,19 @@
           "kind": "created"
         }
       ],
-      "reading_time": 9
+      "reading_time": 9,
+      "also_in": [
+        {
+          "path": "articles/5S AUTO/Приложение 5S LINK",
+          "order": 1
+        }
+      ]
     },
     {
-      "path": "articles/5S AUTO/Приложение 5S LINK/Регистрация и авторизация в 5S LINK v2",
+      "path": "articles/5S LINK/Регистрация и авторизация в 5S LINK v2",
       "file": "registraciya-i-avtorizaciya-v-5s-link-v2.md",
       "id": "registraciya-i-avtorizaciya-v-5s-link-v2",
-      "sha": "915d688302fbc063be201a28de56d294e209b976",
+      "sha": "0ca45f9ae7ecc14b746b708ab955a8a62a92a6f2",
       "title": "Регистрация и авторизация в 5S LINK v2",
       "type": "articles",
       "order": 0,
@@ -854,7 +856,13 @@
           "kind": "created"
         }
       ],
-      "reading_time": 7
+      "reading_time": 7,
+      "also_in": [
+        {
+          "path": "articles/5S AUTO/Приложение 5S LINK",
+          "order": 0
+        }
+      ]
     },
     {
       "path": "articles/5S AUTO/Отчеты/Какой отчет CRM выбрать",
@@ -1889,7 +1897,7 @@
       "path": "articles/5S AUTO/История релизов/Новый релиз 2.8.1",
       "file": "novyy-reliz-281.md",
       "id": "novyy-reliz-281",
-      "sha": "b8e97259c66df4c62998680984bda2c418e9564d",
+      "sha": "71a9e746d5dfe2d8b2ecfabed321a2f7fd1ce979",
       "title": "Новый релиз 2.8.1",
       "type": "articles",
       "order": 4,
@@ -1908,7 +1916,7 @@
       "path": "articles/5S AUTO/История релизов/Новый релиз 2.8.2",
       "file": "novyy-reliz-282.md",
       "id": "novyy-reliz-282",
-      "sha": "621bdc897262f5f838c528a1de2239c897c1bd47",
+      "sha": "54efe612432a0d7db2b7ea489b1a4f5b7abc1d3a",
       "title": "Новый релиз 2.8.2",
       "type": "articles",
       "order": 3,
@@ -1946,7 +1954,7 @@
       "path": "articles/5S AUTO/История релизов/Новый релиз 2.8.4",
       "file": "novyy-reliz-284.md",
       "id": "novyy-reliz-284",
-      "sha": "4884f797901fed483b83884154bd5860854ea453",
+      "sha": "fee37dbaf176fcbb02541d15cca892b826f4e7cd",
       "title": "Новый релиз 2.8.4",
       "type": "articles",
       "order": 1,
@@ -2852,7 +2860,7 @@
       "path": "lessons/Тесты на проверку знаний/Тест по новому функционалу на 05.2025",
       "file": "test-po-novomu-funkcionalu-na-052025.md",
       "id": "test-po-novomu-funkcionalu-na-052025",
-      "sha": "eefc4fed0ec2f725229b5532cefebe25167d82df",
+      "sha": "f76a06f77be0e62b87dd6e983733fc1f8cdc2be9",
       "title": "Тест по новому функционалу на 05.2025",
       "type": "lessons",
       "order": 6,
@@ -5149,7 +5157,7 @@
       "path": "lessons/Урок 4. Запчасти и автоработы/Как работать со справочником «Автоработы»",
       "file": "avtoraboty.md",
       "id": "avtoraboty",
-      "sha": "43461b2752ebca6f24e276e3ba5c428b037fd53b",
+      "sha": "dd2a9904d1ed81809ac377d80b3c52145db71ee3",
       "title": "Как работать со справочником «Автоработы»",
       "type": "lessons",
       "order": 2,
@@ -6691,7 +6699,7 @@
       "path": "articles/5S AUTO/История релизов/Последние добавленные статьи",
       "file": "poslednie-dobavlennye-stati.md",
       "id": "poslednie-dobavlennye-stati",
-      "sha": "6fda9b334afb374cb38f913d63098471c17c0e1f",
+      "sha": "2513fa7936ff2c105e5d2b421f0a3d627c6f4be8",
       "title": "Последние добавленные статьи",
       "type": "articles",
       "order": 16,
@@ -6944,10 +6952,10 @@
       "reading_time": 8
     },
     {
-      "path": "articles/5S AUTO/Приложение 5S LINK/Внешние пользователи",
+      "path": "articles/5S LINK/Внешние пользователи",
       "file": "vneshnie-polzovateli.md",
       "id": "vneshnie-polzovateli",
-      "sha": "b1e26a9d9d9e68708556a114898bcb9e898ac91a",
+      "sha": "a720f496f9a333cb2d3f482122882e998ed3eee0",
       "title": "Внешние пользователи",
       "type": "articles",
       "order": 6,
@@ -6964,13 +6972,19 @@
           "kind": "updated"
         }
       ],
-      "reading_time": 3
+      "reading_time": 3,
+      "also_in": [
+        {
+          "path": "articles/5S AUTO/Приложение 5S LINK",
+          "order": 6
+        }
+      ]
     },
     {
-      "path": "articles/5S AUTO/Приложение 5S LINK/Настройка каталога услуг",
+      "path": "articles/5S LINK/Настройка каталога услуг",
       "file": "nastroyka-kataloga-uslug.md",
       "id": "nastroyka-kataloga-uslug",
-      "sha": "d2ebcac31f2bf2a7cd94a915998bf67a78b549eb",
+      "sha": "a03c4c3137f33df5fe37798c6328e066195375f1",
       "title": "Настройка каталога услуг",
       "type": "articles",
       "order": 4,
@@ -6987,13 +7001,19 @@
           "kind": "updated"
         }
       ],
-      "reading_time": 9
+      "reading_time": 9,
+      "also_in": [
+        {
+          "path": "articles/5S AUTO/Приложение 5S LINK",
+          "order": 4
+        }
+      ]
     },
     {
-      "path": "articles/5S AUTO/Приложение 5S LINK/Настройка приложения 5S LINK v2",
+      "path": "articles/5S LINK/Настройка приложения 5S LINK v2",
       "file": "nastroyka-prilozheniya-5s-link-v2.md",
       "id": "nastroyka-prilozheniya-5s-link-v2",
-      "sha": "3de874b3b838fa92c28b9b950fd2902315d3d6c7",
+      "sha": "22129d37eeb30a25def637b4b85d8ff954e70181",
       "title": "Настройка приложения 5S LINK v2",
       "type": "articles",
       "order": 3,
@@ -7014,13 +7034,19 @@
           "kind": "updated"
         }
       ],
-      "reading_time": 18
+      "reading_time": 18,
+      "also_in": [
+        {
+          "path": "articles/5S AUTO/Приложение 5S LINK",
+          "order": 3
+        }
+      ]
     },
     {
-      "path": "articles/5S AUTO/Приложение 5S LINK/Настройка филиалов компании",
+      "path": "articles/5S LINK/Настройка филиалов компании",
       "file": "nastroyka-filialov-kompanii.md",
       "id": "nastroyka-filialov-kompanii",
-      "sha": "cbe498aa756bb3363c188efc575f1c922325ef8b",
+      "sha": "b18484a45f7164f311902f6a44c8e74639b8b02a",
       "title": "Настройка филиалов компании",
       "type": "articles",
       "order": 5,
@@ -7037,7 +7063,13 @@
           "kind": "updated"
         }
       ],
-      "reading_time": 8
+      "reading_time": 8,
+      "also_in": [
+        {
+          "path": "articles/5S AUTO/Приложение 5S LINK",
+          "order": 5
+        }
+      ]
     },
     {
       "path": "tips/5S AUTO/Практики/Как вести учет выработки специалистов по запчастям в Заказ-нарядах",
@@ -7712,7 +7744,7 @@
       "path": "articles/5S AUTO/Отчеты/Отчет Регистрация внешних пользователей",
       "file": "otchet-registraciya-vneshnikh-polzovateley.md",
       "id": "otchet-registraciya-vneshnikh-polzovateley",
-      "sha": "ac1d59f746bd34eefe3565b3f908d938537c1de6",
+      "sha": "40101039c4a3c6812395b3a8e7831ee5afe7654b",
       "title": "Отчет “Регистрация внешних пользователей”",
       "type": "articles",
       "order": 14,
@@ -7895,7 +7927,7 @@
       "path": "articles/5S AUTO/Администрирование и настройка системы/API 5S AUTO",
       "file": "api-5s-auto.md",
       "id": "api-5s-auto",
-      "sha": "680ac4632597a5ddca1c61b4008c03e6421d53ad",
+      "sha": "5193e658b94c140ff21a98f5829d8c684094c43b",
       "title": "API 5S AUTO",
       "type": "articles",
       "order": 17,
@@ -8897,7 +8929,7 @@
       "path": "articles/5S AUTO/Касса/Настройка приложения 5S Pay",
       "file": "nastroyka-prilozheniya-5s-pay.md",
       "id": "nastroyka-prilozheniya-5s-pay",
-      "sha": "ce10928d8565c60e46029a6557f0810b6e1916a7",
+      "sha": "f4dc267f1026367dec956e044535e41c8800c7a3",
       "title": "Настройка приложения 5S Pay",
       "type": "articles",
       "order": 9,
@@ -9603,7 +9635,7 @@
       "path": "articles/5S AUTO/Бонусная система/Подтверждение списания бонусов",
       "file": "podtverzhdenie-spisaniya-bonusov.md",
       "id": "podtverzhdenie-spisaniya-bonusov",
-      "sha": "390fe2416f7c5a0ebf39ee336de910e6e0e5d137",
+      "sha": "d0f863d694fff411c9becd317d2fc0876abb3a70",
       "title": "Подтверждение списания бонусов",
       "type": "articles",
       "order": 1,
@@ -9649,7 +9681,7 @@
       "path": "articles/5S AUTO/Сообщения/Интеграция с Telegram",
       "file": "integraciya-s-telegram.md",
       "id": "integraciya-s-telegram",
-      "sha": "153307569ee686288e26539f7ff0b098a845ff89",
+      "sha": "952a99b076bec484dcf47f00bc9d271464c4ba80",
       "title": "Интеграция с Telegram",
       "type": "articles",
       "order": 9,
@@ -9686,7 +9718,7 @@
       "path": "articles/5S AUTO/Сообщения/Интеграция с мессенджером MAX",
       "file": "integraciya-s-messendzherom-max.md",
       "id": "integraciya-s-messendzherom-max",
-      "sha": "daea93cc3439c42b998050f20640c105ddf061f4",
+      "sha": "dedcf60c14c300bb526cf1e233111673dd278fb8",
       "title": "Интеграция с мессенджером MAX",
       "type": "articles",
       "order": 11,
@@ -9756,7 +9788,7 @@
       "path": "articles/5S AUTO/Сообщения/Интеграция с пользовательским MAX",
       "file": "integraciya-s-polzovatelskim-max.md",
       "id": "integraciya-s-polzovatelskim-max",
-      "sha": "217a38df59d6157a19a2990997e7034406c9775c",
+      "sha": "e8f2a9ea7b91f1bd4f1aafd39f1a01d80290d11a",
       "title": "Интеграция с пользовательским MAX",
       "type": "articles",
       "order": 12,
@@ -9793,7 +9825,7 @@
       "path": "articles/5S AUTO/Сообщения/Интеграция с сообществом ВКонтакте (VK)",
       "file": "integraciya-s-soobschestvom-vkontakte-vk.md",
       "id": "integraciya-s-soobschestvom-vkontakte-vk",
-      "sha": "84a2ea882a7c84266b638ec5f788be411e345b2d",
+      "sha": "67c037b48ee89d276370469fb79a569127c74ba8",
       "title": "Интеграция с сообществом ВКонтакте (VK)",
       "type": "articles",
       "order": 5,
@@ -9959,7 +9991,7 @@
       "path": "articles/5S AUTO/Сообщения/Создание приложения компании в VK",
       "file": "sozdanie-prilozheniya-kompanii-v-vk.md",
       "id": "sozdanie-prilozheniya-kompanii-v-vk",
-      "sha": "3f96552ed17f57c27e1e3245e9730e21b32ef15c",
+      "sha": "7fbe1600e8c81db5f10cc015b4fe74a8d8bece86",
       "title": "Создание приложения компании в VK",
       "type": "articles",
       "order": 6,
@@ -12571,7 +12603,7 @@
       "path": "articles/5S AUTO/Автосервис/Автоработы",
       "file": "avtoraboty.md",
       "id": "avtoraboty",
-      "sha": "f7c8db75190a3d39dfea49fe09ad5326c3969843",
+      "sha": "ddc1aacb136b8f6d01a67ced97d8099b62c1cdd2",
       "title": "Автоработы",
       "type": "articles",
       "order": 3,
@@ -14997,7 +15029,7 @@
       "path": "articles/5S AUTO/Отчеты/Отчет Обращение клиентов в автосервис",
       "file": "otchet-obrascheniya-klientov-v-avtoservis.md",
       "id": "otchet-obrascheniya-klientov-v-avtoservis",
-      "sha": "34a12dcf8b1d0ab245d4769e03eb9ed4209e0f47",
+      "sha": "1a97d9845cac0cffa3b6871113c7cf10a76ad90d",
       "title": "Отчет “Обращения клиентов в автосервис”",
       "type": "articles",
       "order": 11,

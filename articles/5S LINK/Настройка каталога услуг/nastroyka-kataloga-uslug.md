@@ -4,7 +4,7 @@
 
 <sub>Источник: https://www.5systems.ru/help/nastroyka-kataloga-uslug</sub>
 
-###### *Опубликовано 09.09.2026: [https://kb.5systems.ru/articles/5s-auto/prilozhenie-5s-link/nastroyka-kataloga-uslug](https://kb.5systems.ru/articles/5s-auto/prilozhenie-5s-link/nastroyka-kataloga-uslug)*
+###### *Опубликовано 09.09.2026: [https://kb.5systems.ru/articles/5s-link/nastroyka-kataloga-uslug](https://kb.5systems.ru/articles/5s-link/nastroyka-kataloga-uslug)*
 
 > *Актуально для 5S LINK версии* ***v2***.  *Доступно начиная с версии релиза 2.8.1.*
 
@@ -48,7 +48,7 @@
 
 ![5S LINK - Настройка каталога услуг - Связь с автоработами](attachments/03-5s-link-nastroyka-kataloga-uslug-svyaz-s-avtorabotami.png)
 
-Также можно установить данную связь в карточке работы во внутреннем справочнике *“[Автоработы](../../Автосервис/Автоработы/avtoraboty.md)”:*
+Также можно установить данную связь в карточке работы во внутреннем справочнике *“[Автоработы](../../5S%20AUTO/Автосервис/Автоработы/avtoraboty.md)”:*
 
 ![5S LINK - Настройка каталога услуг - Связь в карточке](attachments/04-5s-link-nastroyka-kataloga-uslug-svyaz-v-kartochke.png)
 
