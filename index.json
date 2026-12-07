@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-04T16:00:57+03:00",
-  "count": 682,
+  "generated_at": "2026-12-07T09:42:16+03:00",
+  "count": 683,
   "sections": {
     "tips": [
       {
@@ -799,6 +799,25 @@
     ]
   },
   "materials": [
+    {
+      "path": "articles/5S AUTO/Отчеты/Отчет Анализ продаж и торговой наценки",
+      "file": "otchet-analiz-prodazh-i-torgovoy-nacenki.md",
+      "id": "otchet-analiz-prodazh-i-torgovoy-nacenki",
+      "sha": "0cbd3f2c471529371dc54f32f17a93d9cc3ccdbe",
+      "title": "Отчет «Анализ продаж и торговой наценки»",
+      "type": "articles",
+      "order": 8,
+      "updated_at": "2026-12-07",
+      "date_kind": "created",
+      "added_at": "2026-12-07T09:42:14+03:00",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "kind": "created"
+        }
+      ],
+      "reading_time": 7
+    },
     {
       "path": "articles/5S AUTO/Отчеты/Отчет История по заказ-нарядам",
       "file": "otchet-istoriya-po-zakaz-naryadam.md",
@@ -7294,7 +7313,7 @@
       "sha": "fd5a8950d14f47c6d7415e00d5873fa65495d516",
       "title": "Отчет \"ROMI рекламных каналов\"",
       "type": "articles",
-      "order": 12,
+      "order": 13,
       "updated_at": "2025-06-05",
       "date_kind": "updated",
       "added_at": "2026-09-09T09:25:57+03:00",
@@ -7355,7 +7374,7 @@
       "sha": "cfe3bae3fb4bd19c33fce6b1ff3faba2f90ed042",
       "title": "Отчет “Остатки и обороты активов”",
       "type": "articles",
-      "order": 11,
+      "order": 12,
       "updated_at": "2024-09-18",
       "date_kind": "updated",
       "added_at": "2026-09-09T09:25:57+03:00",
@@ -7374,7 +7393,7 @@
       "sha": "ec8d055c2c566c2d52b1ef07cb50cf56b6a8ac68",
       "title": "Отчет \"Отбор по контрагентам\"",
       "type": "articles",
-      "order": 9,
+      "order": 10,
       "updated_at": "2022-06-28",
       "date_kind": "updated",
       "added_at": "2026-09-09T09:25:57+03:00",
@@ -7412,7 +7431,7 @@
       "sha": "7b1878ca7c4129c9e22741efede5916a8d5ac5e0",
       "title": "Отчет “Регистрация внешних пользователей”",
       "type": "articles",
-      "order": 13,
+      "order": 14,
       "updated_at": "2026-07-02",
       "date_kind": "updated",
       "added_at": "2026-09-09T09:25:57+03:00",
@@ -7469,7 +7488,7 @@
       "sha": "7396f42fc3020a8846c2f138a8fc2325ef9e407e",
       "title": "Отчеты по складскому учету",
       "type": "articles",
-      "order": 8,
+      "order": 9,
       "updated_at": "2022-06-28",
       "date_kind": "updated",
       "added_at": "2026-09-09T09:25:57+03:00",
@@ -14665,7 +14684,7 @@
       "sha": "73363a4d8836369e1069d3b9ae5dbff9b54f0fdd",
       "title": "Отчет “Обращения клиентов в автосервис”",
       "type": "articles",
-      "order": 10,
+      "order": 11,
       "updated_at": "2026-08-17",
       "date_kind": "updated",
       "added_at": "2026-07-29T15:46:44+03:00",
