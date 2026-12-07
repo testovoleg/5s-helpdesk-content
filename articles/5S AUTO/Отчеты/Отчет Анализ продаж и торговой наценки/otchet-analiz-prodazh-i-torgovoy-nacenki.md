@@ -4,6 +4,8 @@
 
 ###### *Опубликовано 07.12.2026: [https://kb.5systems.ru/articles/5s-auto/otchety/otchet-analiz-prodazh-i-torgovoy-nacenki](https://kb.5systems.ru/articles/5s-auto/otchety/otchet-analiz-prodazh-i-torgovoy-nacenki)*
 
+<sub>Тикет: https://support.5systems.ru/ru/ticket/list/filter/id/1/ticket/22700/</sub>
+
 > 🛠 Комментарий для черновика: *Сверить в 5S AUTO поведение процента наценки при нулевой себестоимости.*
 
 ## Содержание

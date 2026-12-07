@@ -4,6 +4,8 @@
 
 ###### *Опубликовано 10.08.2026: [https://kb.5systems.ru/tips/5s-auto/crm/kak-posmotret-prodazhi-za-period-po-proizvoditelyu](https://kb.5systems.ru/tips/5s-auto/crm/kak-posmotret-prodazhi-za-period-po-proizvoditelyu)*
 
+<sub>Тикет: https://support.5systems.ru/ru/ticket/list/filter/id/1/ticket/22700/</sub>
+
 ## Вопрос
 
 Как посмотреть продажи за определенный период по конкретному производителю?
