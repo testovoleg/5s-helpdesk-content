@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T09:37:34+03:00",
+  "generated_at": "2026-12-09T09:38:45+03:00",
   "count": 697,
   "sections": {
     "tips": [
@@ -1711,11 +1711,11 @@
       "path": "tips/5S AUTO/Маркировка/Не проходит проверка кода маркировки в разрешительном режиме",
       "file": "ne-prohodit-proverka-koda-markirovki-v-razreshitelnom-rezhime.md",
       "id": "ne-prohodit-proverka-koda-markirovki-v-razreshitelnom-rezhime",
-      "sha": "c25e5243316b1adba2d98bc5ad493aac3148185a",
+      "sha": "b0bef0055d6110e9fcd2c4739da9372cffca2c1f",
       "title": "Не проходит проверка кода маркировки в разрешительном режиме",
       "type": "tips",
       "order": 8,
-      "updated_at": "2026-11-16",
+      "updated_at": "2026-12-09",
       "date_kind": "updated",
       "added_at": "2026-10-21T12:54:05+03:00",
       "history": [
@@ -1725,6 +1725,10 @@
         },
         {
           "date": "2026-11-16",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-09",
           "kind": "updated"
         }
       ],
@@ -2895,7 +2899,7 @@
       "title": "Тест по новому функционалу на 05.2025",
       "type": "lessons",
       "order": 6,
-      "updated_at": "2026-11-06T10:46:09+03:00",
+      "updated_at": "2026-12-08T11:07:46+03:00",
       "date_kind": "updated",
       "added_at": "2026-09-14T15:10:14+03:00",
       "history": [
@@ -2905,6 +2909,10 @@
         },
         {
           "date": "2026-11-06",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-08",
           "kind": "updated"
         }
       ],
