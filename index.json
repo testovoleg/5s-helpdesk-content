@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-08T11:03:04+03:00",
-  "count": 696,
+  "generated_at": "2026-12-09T09:37:34+03:00",
+  "count": 697,
   "sections": {
     "tips": [
       {
@@ -798,6 +798,24 @@
     ]
   },
   "materials": [
+    {
+      "path": "tips/5S AUTO/Маркировка/При продаже масла на розлив списалась вся бочка",
+      "file": "pri-prodazhe-masla-na-rozliv-spisalas-vsya-bochka.md",
+      "id": "pri-prodazhe-masla-na-rozliv-spisalas-vsya-bochka",
+      "sha": "e9d979e37ebcb69edd897990d0009f625ba77761",
+      "title": "При продаже масла на розлив списалась вся бочка",
+      "type": "tips",
+      "order": 9,
+      "updated_at": "2026-12-09",
+      "date_kind": "created",
+      "added_at": "2026-12-09T09:18:45+03:00",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "kind": "created"
+        }
+      ]
+    },
     {
       "path": "articles/5S LINK/Запись на ремонт через 5S LINK v2",
       "file": "zapis-na-remont-cherez-5s-link-v2.md",
