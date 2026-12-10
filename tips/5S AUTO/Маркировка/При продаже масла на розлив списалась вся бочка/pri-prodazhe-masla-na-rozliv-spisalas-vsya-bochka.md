@@ -93,8 +93,8 @@
 
 ## См. также
 
-- «[Не проводится документ с маркированным товаром](https://kb.5systems.ru/tips/5s-auto/markirovka/ne-provoditsya-dokument-s-markirovannym-tovarom#reshenie)» — как по истории состояний найти документ, который вывел код из оборота в 5S AUTO.
-- «[Не проходит проверка кода маркировки в разрешительном режиме](https://kb.5systems.ru/tips/5s-auto/markirovka/ne-prohodit-proverka-koda-markirovki-v-razreshitelnom-rezhime#reshenie)» — что проверить, если касса выдаёт ошибку 22109 при продаже или возврате.
+- «[Не проводится документ с маркированным товаром](https://kb.5systems.ru/tips/5s-auto/markirovka/ne-provoditsya-dokument-s-markirovannym-tovarom)» — как по истории состояний найти документ, который вывел код из оборота в 5S AUTO.
+- «[Не проходит проверка кода маркировки в разрешительном режиме](https://kb.5systems.ru/tips/5s-auto/markirovka/ne-prohodit-proverka-koda-markirovki-v-razreshitelnom-rezhime)» — что проверить, если касса выдаёт ошибку 22109 при продаже или возврате.
 
 ## Материалы для изучения
 
