@@ -4,19 +4,17 @@
 Что проверяется:
   * относительные ссылки и якоря, картинки и вложения;
   * разделы «См. также» (только советы) и «Материалы для изучения» (только статьи и уроки, без пересечений);
-  * подходящие советы для «См. также» (предупреждения при отсутствии блока и режим --see-also);
   * цели строк в .order;
   * пути в .unpublished;
   * повторы id материалов;
   * адреса в строках «Опубликовано»;
   * актуальность index.json.
 
-Ошибки дают код возврата 1. Предупреждения (вложения без ссылок,
-абсолютные ссылки на kb.5systems.ru в тексте, пропущенные «См. также»)
-печатаются, но не мешают.
+Ошибки дают код возврата 1. Предупреждения, в том числе об отслеживаемых
+вложениях без ссылок, выводятся при каждом запуске.
 
     python3 .scripts/check-content.py                 # проверка
-    python3 .scripts/check-content.py --stats         # ещё и сводка по ссылкам
+    python3 .scripts/check-content.py --stats         # статистика ссылок и вложений, включая локальные
     python3 .scripts/check-content.py --see-also      # подбор советов для «См. также»
     python3 .scripts/check-content.py --see-also текст  # фильтр по пути или заголовку
 """
@@ -805,14 +803,6 @@ def main() -> int:
         check_published(index, errors)
         check_index(errors)
 
-    for tip_path, _, cands in find_see_also_candidates(materials, only_missing=True, min_score=8.0):
-        titles = ", ".join(f"«{title}»" for _, title, _ in cands)
-        warnings.append(f"{tip_path}: нет «{SEE_ALSO_SECTION}», подходят советы: {titles}")
-
-    for new_path, _, targets in find_reverse_see_also_for_new_tips(materials, index, min_score=7.5):
-        titles = ", ".join(f"«{title}»" for _, title, _, _ in targets)
-        warnings.append(f"{new_path}: новый совет подходит в «{SEE_ALSO_SECTION}» для: {titles}")
-
     unused = unused_attachments(referenced)
     tracked = set()
     listing = run_git("ls-files", "-z")
@@ -825,15 +815,10 @@ def main() -> int:
             warnings.append(f"вложение без ссылок: {rel}")
         else:
             untracked_unused.append(path)
-    if untracked_unused:
-        size = sum(p.stat().st_size for p in untracked_unused) / 1024 / 1024
-        warnings.append(
-            f"вложений без ссылок вне git: {len(untracked_unused)} ({size:.1f} МБ) — "
-            "локальные файлы, на репозиторий не влияют"
-        )
-
     if "--stats" in sys.argv:
         print_stats(index, stats, unused, callouts)
+        size = sum(p.stat().st_size for p in untracked_unused) / 1024 / 1024
+        print(f"  вложений без ссылок вне git: {len(untracked_unused)} ({size:.1f} МБ)")
         print()
 
     if "--see-also" in sys.argv:

@@ -9,6 +9,9 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from datetime import date
@@ -353,6 +356,48 @@ class TipSectionsTest(unittest.TestCase):
         self.assertEqual(len(rev), 1)
         targets = [title for _, title, _, _ in rev[0][2]]
         self.assertIn("Совет B", targets)
+
+
+class CheckContentModesTest(unittest.TestCase):
+    def test_reports_are_optional_and_broken_links_still_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scripts = root / ".scripts"
+            scripts.mkdir()
+            for name in ("check-content.py", "generate-index.py"):
+                shutil.copyfile(ROOT / ".scripts" / name, scripts / name)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            folder = root / "articles" / "example"
+            attachments = folder / "attachments"
+            attachments.mkdir(parents=True)
+            (folder / "example.md").write_text("# Example\n\n**Создано:** 01.12.2026\n", encoding="utf-8")
+            (attachments / "tracked.txt").touch()
+            (attachments / "local.txt").touch()
+            subprocess.run(["git", "add", "--", "articles/example/attachments/tracked.txt"],
+                           cwd=root, check=True)
+            subprocess.run([sys.executable, scripts / "generate-index.py"],
+                           cwd=root, check=True, capture_output=True)
+
+            def check(*flags):
+                return subprocess.run([sys.executable, scripts / "check-content.py", *flags],
+                                      cwd=root, capture_output=True, encoding="utf-8")
+
+            for flags in ((), ("--stats",), ("--see-also",), ("--stats", "--see-also")):
+                with self.subTest(flags=flags):
+                    result = check(*flags)
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertIn("вложение без ссылок: articles/example/attachments/tracked.txt", result.stdout)
+                    self.assertEqual("вложений без ссылок вне git: 1" in result.stdout, "--stats" in flags)
+                    self.assertEqual("Кандидаты для «См. также»" in result.stdout, "--see-also" in flags)
+                    self.assertIn("ошибок — 0, предупреждений — 1", result.stdout)
+
+            notes = root / "whats-new"
+            notes.mkdir()
+            (notes / "note.md").write_text("[Example](missing.md)\n", encoding="utf-8")
+            result = check()
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertIn("whats-new/note.md:1: ссылка ведёт в никуда: missing.md", result.stdout)
+            self.assertIn("ошибок — 1, предупреждений — 1", result.stdout)
 
 
 class UpdateMetaLabelTest(unittest.TestCase):
