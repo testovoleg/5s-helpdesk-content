@@ -339,7 +339,7 @@ def collect_borrowed() -> dict[str, list[dict]]:
     же правке."""
     borrowed: dict[str, list[dict]] = {}
     for root in CONTENT_ROOTS:
-        for order_file in (ROOT / root).rglob(".order"):
+        for order_file in sorted((ROOT / root).rglob(".order"), key=Path.as_posix):
             section = order_file.parent
             names = read_order(section)
             for pos, name in enumerate(names):
