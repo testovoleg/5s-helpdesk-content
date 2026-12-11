@@ -1,6 +1,6 @@
 # Настройка каталога услуг
 
-<table><tr><td><b>Время чтения:</b> 9 мин.</td><td><b>Обновлено:</b> 11.12.2026</td></tr></table>
+<table><tr><td><b>Время чтения:</b> 7 мин.</td><td><b>Обновлено:</b> 11.12.2026</td></tr></table>
 
 <sub>Источник: https://www.5systems.ru/help/nastroyka-kataloga-uslug</sub>
 

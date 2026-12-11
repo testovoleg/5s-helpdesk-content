@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T17:27:56+03:00",
+  "generated_at": "2026-12-11T17:34:41+03:00",
   "count": 697,
   "sections": {
     "tips": [
@@ -829,7 +829,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Запись на ремонт через 5S LINK v2",
       "file": "zapis-na-remont-cherez-5s-link-v2.md",
       "id": "zapis-na-remont-cherez-5s-link-v2",
-      "sha": "d6739789a774ab68608bb9ef8b83f1a01c29665d",
+      "sha": "1eb8d0683084ed8cc050657249a0258100ffe509",
       "title": "Запись на ремонт через 5S LINK v2",
       "type": "articles",
       "order": 1,
@@ -842,7 +842,7 @@
           "kind": "created"
         }
       ],
-      "reading_time": 6,
+      "reading_time": 7,
       "also_in": [
         {
           "path": "articles/5S AUTO/Приложение 5S LINK",
@@ -854,7 +854,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Интерфейс 5S LINK v2",
       "file": "interfeys-5s-link-v2.md",
       "id": "interfeys-5s-link-v2",
-      "sha": "8d7ca591e13009d1519bbe855c4ca2037138ba0c",
+      "sha": "44a833d463419836d4c4eafb439cce0900071048",
       "title": "Интерфейс 5S LINK v2",
       "type": "articles",
       "order": 0,
@@ -867,7 +867,7 @@
           "kind": "created"
         }
       ],
-      "reading_time": 9,
+      "reading_time": 18,
       "also_in": [
         {
           "path": "articles/5S AUTO/Приложение 5S LINK",
@@ -879,7 +879,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Регистрация и авторизация в 5S LINK v2",
       "file": "registraciya-i-avtorizaciya-v-5s-link-v2.md",
       "id": "registraciya-i-avtorizaciya-v-5s-link-v2",
-      "sha": "6ecf4ff9892ba44c1715d1631663c0455ae684a3",
+      "sha": "b69ae0fda36066db164c9b8fe7526f725a88f42e",
       "title": "Регистрация и авторизация в 5S LINK v2",
       "type": "articles",
       "order": 2,
@@ -892,7 +892,7 @@
           "kind": "created"
         }
       ],
-      "reading_time": 7,
+      "reading_time": 9,
       "also_in": [
         {
           "path": "articles/5S AUTO/Приложение 5S LINK",
@@ -7007,7 +7007,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Внешние пользователи",
       "file": "vneshnie-polzovateli.md",
       "id": "vneshnie-polzovateli",
-      "sha": "eed26b131c69e790265938fca62c1e5df9e50855",
+      "sha": "99543e2f352169d918a1b8f454b8b11267c0b713",
       "title": "Внешние пользователи",
       "type": "articles",
       "order": 6,
@@ -7028,7 +7028,7 @@
           "kind": "updated"
         }
       ],
-      "reading_time": 3,
+      "reading_time": 2,
       "also_in": [
         {
           "path": "articles/5S AUTO/Приложение 5S LINK",
@@ -7040,7 +7040,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Настройка каталога услуг",
       "file": "nastroyka-kataloga-uslug.md",
       "id": "nastroyka-kataloga-uslug",
-      "sha": "454b8d9aca4569d6e8c2a2f31c7b489fe35f5271",
+      "sha": "3230c82840a0c21966ed1ce446112c21e58410ab",
       "title": "Настройка каталога услуг",
       "type": "articles",
       "order": 4,
@@ -7061,7 +7061,7 @@
           "kind": "updated"
         }
       ],
-      "reading_time": 9,
+      "reading_time": 7,
       "also_in": [
         {
           "path": "articles/5S AUTO/Приложение 5S LINK",
@@ -7073,7 +7073,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Настройка приложения 5S LINK v2",
       "file": "nastroyka-prilozheniya-5s-link-v2.md",
       "id": "nastroyka-prilozheniya-5s-link-v2",
-      "sha": "b6751e055373f8ee150333b37c600a81fb981422",
+      "sha": "60e1560971ed9e5a5a38e37ca973461e3bcef151",
       "title": "Настройка приложения 5S LINK v2",
       "type": "articles",
       "order": 3,
@@ -7098,7 +7098,7 @@
           "kind": "updated"
         }
       ],
-      "reading_time": 18,
+      "reading_time": 20,
       "also_in": [
         {
           "path": "articles/5S AUTO/Приложение 5S LINK",
@@ -7110,7 +7110,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Настройка филиалов компании",
       "file": "nastroyka-filialov-kompanii.md",
       "id": "nastroyka-filialov-kompanii",
-      "sha": "fc62f4512cbb33693349b4b6033309417db1a8a8",
+      "sha": "0e5a5ca6dada174b22a46b6abdd7e0c2d255d6ae",
       "title": "Настройка филиалов компании",
       "type": "articles",
       "order": 5,
@@ -7131,7 +7131,7 @@
           "kind": "updated"
         }
       ],
-      "reading_time": 8,
+      "reading_time": 6,
       "also_in": [
         {
           "path": "articles/5S AUTO/Приложение 5S LINK",
