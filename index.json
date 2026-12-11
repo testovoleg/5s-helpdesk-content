@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T13:16:18+03:00",
+  "generated_at": "2026-12-11T14:23:15+03:00",
   "count": 685,
   "sections": {
     "tips": [
@@ -553,7 +553,16 @@
         "path": "articles/5S Remzona",
         "id": "5s-remzona",
         "uuid": "1948e374-d915-4cd7-b02d-55f2b12a0685",
-        "order": 6
+        "order": 6,
+        "sections": [
+          {
+            "name": "Приложение 5S Remzona",
+            "path": "articles/5S Remzona/Приложение 5S Remzona",
+            "id": "prilozhenie-5s-remzona",
+            "uuid": "45d07e48-ee07-4432-8c1d-a6cb5acd5774",
+            "order": 0
+          }
+        ]
       },
       {
         "name": "5S AI Agent",
@@ -2146,13 +2155,13 @@
       "reading_time": 15
     },
     {
-      "path": "articles/5S AUTO/Автосервис/Работа с приложением 5S Remzona",
+      "path": "articles/5S Remzona/Приложение 5S Remzona/Работа с приложением 5S Remzona",
       "file": "rabota-s-prilozheniem-5s-remzona.md",
       "id": "rabota-s-prilozheniem-5s-remzona",
-      "sha": "1f799aed8605871eeb8d8653a67e5ec2f899bfc4",
+      "sha": "15b1dda7033b68a15d2375782785924cb4d816a1",
       "title": "Работа с приложением 5S Remzona",
       "type": "articles",
-      "order": 17,
+      "order": 0,
       "updated_at": "2026-12-11",
       "date_kind": "updated",
       "added_at": "2026-09-28T16:28:09+03:00",
@@ -2173,8 +2182,8 @@
       "reading_time": 24,
       "also_in": [
         {
-          "path": "articles/5S Remzona",
-          "order": 0
+          "path": "articles/5S AUTO/Автосервис",
+          "order": 17
         }
       ]
     },
@@ -2182,7 +2191,7 @@
       "path": "articles/5S AUTO/История релизов/Релиз 2.8.5",
       "file": "reliz-5s-auto-2-8-5.md",
       "id": "reliz-5s-auto-2-8-5",
-      "sha": "986cb8fc48b2a13eb162a9dad5f238325f0b9d8b",
+      "sha": "16007ab73c815c49459716b5de35eb7182a6755e",
       "title": "Бета-релиз 2.8.5 (на тестировании)",
       "type": "articles",
       "order": 0,
