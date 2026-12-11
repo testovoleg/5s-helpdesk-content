@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T10:06:06+03:00",
-  "count": 684,
+  "generated_at": "2026-12-11T09:24:17+03:00",
+  "count": 685,
   "sections": {
     "tips": [
       {
@@ -798,6 +798,24 @@
     ]
   },
   "materials": [
+    {
+      "path": "tips/5S AUTO/Маркировка/При продаже масла на розлив списалась вся бочка",
+      "file": "pri-prodazhe-masla-na-rozliv-spisalas-vsya-bochka.md",
+      "id": "pri-prodazhe-masla-na-rozliv-spisalas-vsya-bochka",
+      "sha": "c944ddf0ccb3f1eb6020dc8e600c453a549ea42d",
+      "title": "При частичной продаже масла списалась вся бочка. Как вернуть код в оборот?",
+      "type": "tips",
+      "order": 9,
+      "updated_at": "2026-12-11",
+      "date_kind": "created",
+      "added_at": "2026-12-11T09:24:16+03:00",
+      "history": [
+        {
+          "date": "2026-12-11",
+          "kind": "created"
+        }
+      ]
+    },
     {
       "path": "articles/5S AUTO/Отчеты/Отчет Остатки и обороты партий товаров",
       "file": "otchet-ostatki-i-oboroty-partiy-tovarov.md",
@@ -9431,16 +9449,16 @@
       "reading_time": 25,
       "also_in": [
         {
-          "path": "articles/5S Chat/Telegram",
-          "order": 0
-        },
-        {
           "path": "articles/5S AUTO/Интеграция с внешними сервисами",
           "order": 9
         },
         {
           "path": "articles/5S AUTO/Сообщения/Настройка интеграции с мессенджерами для рассылки сообщений",
           "order": 3
+        },
+        {
+          "path": "articles/5S Chat/Telegram",
+          "order": 0
         }
       ]
     },
@@ -9468,15 +9486,15 @@
       "reading_time": 26,
       "also_in": [
         {
-          "path": "articles/5S Chat/MAX",
-          "order": 0
-        },
-        {
           "path": "articles/5S AUTO/Интеграция с внешними сервисами",
           "order": 11
         },
         {
           "path": "articles/5S AUTO/Сообщения/Настройка интеграции с мессенджерами для рассылки сообщений",
+          "order": 0
+        },
+        {
+          "path": "articles/5S Chat/MAX",
           "order": 0
         }
       ]
@@ -9505,12 +9523,12 @@
       "reading_time": 9,
       "also_in": [
         {
-          "path": "articles/5S Chat/Авито",
-          "order": 0
-        },
-        {
           "path": "articles/5S AUTO/Интеграция с внешними сервисами",
           "order": 14
+        },
+        {
+          "path": "articles/5S Chat/Авито",
+          "order": 0
         }
       ]
     },
@@ -9538,15 +9556,15 @@
       "reading_time": 11,
       "also_in": [
         {
-          "path": "articles/5S Chat/MAX",
-          "order": 1
-        },
-        {
           "path": "articles/5S AUTO/Интеграция с внешними сервисами",
           "order": 12
         },
         {
           "path": "articles/5S AUTO/Сообщения/Настройка интеграции с мессенджерами для рассылки сообщений",
+          "order": 1
+        },
+        {
+          "path": "articles/5S Chat/MAX",
           "order": 1
         }
       ]
@@ -9575,7 +9593,7 @@
       "reading_time": 25,
       "also_in": [
         {
-          "path": "articles/5S Chat/ВКонтакте",
+          "path": "articles/5S AUTO/Интеграция с внешними сервисами/Интеграция с соцсетью ВКонтакте",
           "order": 0
         },
         {
@@ -9583,7 +9601,7 @@
           "order": 2
         },
         {
-          "path": "articles/5S AUTO/Интеграция с внешними сервисами/Интеграция с соцсетью ВКонтакте",
+          "path": "articles/5S Chat/ВКонтакте",
           "order": 0
         }
       ]
@@ -9741,11 +9759,11 @@
       "reading_time": 14,
       "also_in": [
         {
-          "path": "articles/5S Chat/ВКонтакте",
+          "path": "articles/5S AUTO/Интеграция с внешними сервисами/Интеграция с соцсетью ВКонтакте",
           "order": 1
         },
         {
-          "path": "articles/5S AUTO/Интеграция с внешними сервисами/Интеграция с соцсетью ВКонтакте",
+          "path": "articles/5S Chat/ВКонтакте",
           "order": 1
         }
       ]
