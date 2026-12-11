@@ -2,9 +2,9 @@
 
 <table><tr><td><b>Создано:</b> 09.12.2026</td></tr></table>
 
-<sub>Черновик обновлен: 11.12.2026</sub>
-
 <sub>Тикет: https://support.5systems.ru/ru/ticket/list/filter/id/search/ticket/25114 (WSN-37989)</sub>
+
+###### *Опубликовано 11.12.2026: [https://kb.5systems.ru/tips/5s-auto/markirovka/pri-prodazhe-masla-na-rozliv-spisalas-vsya-bochka](https://kb.5systems.ru/tips/5s-auto/markirovka/pri-prodazhe-masla-na-rozliv-spisalas-vsya-bochka)*
 
 ## Проблема
 
