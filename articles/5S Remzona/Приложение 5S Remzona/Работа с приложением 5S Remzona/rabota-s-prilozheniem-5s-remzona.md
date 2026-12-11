@@ -2,7 +2,7 @@
 
 <table><tr><td><b>Время чтения:</b> 24 мин.</td><td><b>Обновлено:</b> 11.12.2026</td></tr></table>
 
-> 🛠 Комментарий для черновика: *Прежняя публикация от 16.10.2026 — [статья в разделе «Автосервис»](https://kb.5systems.ru/articles/5s-auto/avtoservis/rabota-s-prilozheniem-5s-remzona).*
+###### *Опубликовано 16.10.2026: [https://kb.5systems.ru/articles/5s-remzona/prilozhenie-5s-remzona/rabota-s-prilozheniem-5s-remzona](https://kb.5systems.ru/articles/5s-remzona/prilozhenie-5s-remzona/rabota-s-prilozheniem-5s-remzona)*
 
 > *Актуально начиная с версии релиза 5S AUTO **2.8.5**.*
 
