@@ -6,6 +6,8 @@
 
 ###### *Опубликовано 09.09.2026: [https://kb.5systems.ru/articles/5s-link/prilozhenie-5s-link/vneshnie-polzovateli](https://kb.5systems.ru/articles/5s-link/prilozhenie-5s-link/vneshnie-polzovateli)*
 
+> *статья редактируется*
+
 ## Содержание
 
 1. [Справочник](#справочник)
