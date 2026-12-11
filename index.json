@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T09:47:46+03:00",
+  "generated_at": "2026-12-11T10:19:43+03:00",
   "count": 697,
   "sections": {
     "tips": [
@@ -2382,12 +2382,12 @@
       "path": "articles/5S AUTO/Автосервис/Работа с приложением 5S Remzona",
       "file": "rabota-s-prilozheniem-5s-remzona.md",
       "id": "rabota-s-prilozheniem-5s-remzona",
-      "sha": "b01488b0fa559e79c254ead76fb312c3458d9ee2",
+      "sha": "515100ee469ed24819f4b4d4bb0dea24094afa7d",
       "title": "Работа с приложением 5S Remzona",
       "type": "articles",
       "order": 17,
-      "updated_at": "2026-10-16",
-      "date_kind": "created",
+      "updated_at": "2026-12-11",
+      "date_kind": "updated",
       "added_at": "2026-09-28T16:28:09+03:00",
       "history": [
         {
@@ -2397,6 +2397,10 @@
         {
           "date": "2026-10-16",
           "kind": "created"
+        },
+        {
+          "date": "2026-12-11",
+          "kind": "updated"
         }
       ],
       "reading_time": 24,
