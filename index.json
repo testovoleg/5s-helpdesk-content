@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T17:34:41+03:00",
+  "generated_at": "2026-12-14T11:26:09+03:00",
   "count": 697,
   "sections": {
     "tips": [
@@ -879,7 +879,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Регистрация и авторизация в 5S LINK v2",
       "file": "registraciya-i-avtorizaciya-v-5s-link-v2.md",
       "id": "registraciya-i-avtorizaciya-v-5s-link-v2",
-      "sha": "b69ae0fda36066db164c9b8fe7526f725a88f42e",
+      "sha": "29728bd2121a220e178fae9314e23f17e5be4bea",
       "title": "Регистрация и авторизация в 5S LINK v2",
       "type": "articles",
       "order": 2,
@@ -7073,7 +7073,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Настройка приложения 5S LINK v2",
       "file": "nastroyka-prilozheniya-5s-link-v2.md",
       "id": "nastroyka-prilozheniya-5s-link-v2",
-      "sha": "60e1560971ed9e5a5a38e37ca973461e3bcef151",
+      "sha": "6a1afc6da3dec1d59a132e7cf32c14849b93c721",
       "title": "Настройка приложения 5S LINK v2",
       "type": "articles",
       "order": 3,

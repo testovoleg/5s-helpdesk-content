@@ -108,9 +108,9 @@
 
 Подробнее о создании бота и настройке интеграции см. в статье [*Интеграция с Telegram*](../../../5S%20AUTO/Сообщения/Интеграция%20с%20Telegram/integraciya-s-telegram.md). После настройки клиент подтверждает в боте номер телефона и переходит в интерфейс 5S LINK по кнопке «Меню» (подробнее о входе см. в статье «[Регистрация и авторизация в 5S LINK v2 → Способы авторизации](../Регистрация%20и%20авторизация%20в%205S%20LINK%20v2/registraciya-i-avtorizaciya-v-5s-link-v2.md#способы-авторизации)»).
 
-При входе через Telegram в браузере появляется ссылка на бот компании. Откройте её до окончания срока действия.
+При входе через Telegram в браузере появляется ссылка на бот компании. Откройте её до окончания срока действия. В боте нажмите **«Согласиться и отправить мой телефон»**. Когда бот подтвердит номер телефона, вернитесь в 5S LINK.
 
-![Вход через Telegram по временной ссылке](attachments/06-5s-link-vhod-cherez-telegram-v-ramke.png) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ![Подтверждение номера телефона в Telegram-боте](attachments/06-5s-link-avtorizaciya-podtverzhdenie-telefona.png)
+![Вход через Telegram по временной ссылке](attachments/06-5s-link-vhod-cherez-telegram-v-ramke.png) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ![Отправка контакта и подтверждение номера в Telegram-боте](attachments/v2-telegram-podtverzhdenie-nomera-v-ramke.png)
 
 #### 2) SMS
 
