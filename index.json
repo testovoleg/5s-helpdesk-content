@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T09:33:24+03:00",
-  "count": 697,
+  "generated_at": "2026-12-15T09:34:23+03:00",
+  "count": 698,
   "sections": {
     "tips": [
       {
@@ -808,6 +808,31 @@
   },
   "materials": [
     {
+      "path": "articles/5S LINK/Приложение 5S LINK/Управление приложением 5S LINK v2",
+      "file": "upravlenie-prilozheniem-5s-link-v2.md",
+      "id": "upravlenie-prilozheniem-5s-link-v2",
+      "sha": "f48a5e2d0b0026c562be4547436f34ed1c053055",
+      "title": "Управление приложением 5S LINK v2",
+      "type": "articles",
+      "order": 4,
+      "updated_at": "2026-12-15",
+      "date_kind": "created",
+      "added_at": "2026-12-15T09:26:02+03:00",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "kind": "created"
+        }
+      ],
+      "reading_time": 7,
+      "also_in": [
+        {
+          "path": "articles/5S AUTO/Приложение 5S LINK",
+          "order": 4
+        }
+      ]
+    },
+    {
       "path": "tips/5S AUTO/Маркировка/При продаже масла на розлив списалась вся бочка",
       "file": "pri-prodazhe-masla-na-rozliv-spisalas-vsya-bochka.md",
       "id": "pri-prodazhe-masla-na-rozliv-spisalas-vsya-bochka",
@@ -833,7 +858,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Запись на ремонт через 5S LINK v2",
       "file": "zapis-na-remont-cherez-5s-link-v2.md",
       "id": "zapis-na-remont-cherez-5s-link-v2",
-      "sha": "1eb8d0683084ed8cc050657249a0258100ffe509",
+      "sha": "053d770758d721e85d0a7a29b241001a45d5defc",
       "title": "Запись на ремонт через 5S LINK v2",
       "type": "articles",
       "order": 1,
@@ -858,7 +883,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Интерфейс 5S LINK v2",
       "file": "interfeys-5s-link-v2.md",
       "id": "interfeys-5s-link-v2",
-      "sha": "44a833d463419836d4c4eafb439cce0900071048",
+      "sha": "6209187f3db0001f881bd750027413dc2fea2209",
       "title": "Интерфейс 5S LINK v2",
       "type": "articles",
       "order": 0,
@@ -871,7 +896,7 @@
           "kind": "created"
         }
       ],
-      "reading_time": 18,
+      "reading_time": 19,
       "also_in": [
         {
           "path": "articles/5S AUTO/Приложение 5S LINK",
@@ -883,7 +908,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Регистрация и авторизация в 5S LINK v2",
       "file": "registraciya-i-avtorizaciya-v-5s-link-v2.md",
       "id": "registraciya-i-avtorizaciya-v-5s-link-v2",
-      "sha": "29728bd2121a220e178fae9314e23f17e5be4bea",
+      "sha": "0e0bac8376fb896c37283da2405976ba2224bb46",
       "title": "Регистрация и авторизация в 5S LINK v2",
       "type": "articles",
       "order": 2,
@@ -896,7 +921,7 @@
           "kind": "created"
         }
       ],
-      "reading_time": 9,
+      "reading_time": 10,
       "also_in": [
         {
           "path": "articles/5S AUTO/Приложение 5S LINK",
@@ -2912,7 +2937,7 @@
       "path": "lessons/Тесты на проверку знаний/Тест по новому функционалу на 05.2025",
       "file": "test-po-novomu-funkcionalu-na-052025.md",
       "id": "test-po-novomu-funkcionalu-na-052025",
-      "sha": "e267b575b5af7c56cb0c91238dcc49a2d05a7ad7",
+      "sha": "c99535a457991289891cef47f0bb17b7b217e13d",
       "title": "Тест по новому функционалу на 05.2025",
       "type": "lessons",
       "order": 6,
@@ -6755,7 +6780,7 @@
       "path": "articles/5S AUTO/История релизов/Последние добавленные статьи",
       "file": "poslednie-dobavlennye-stati.md",
       "id": "poslednie-dobavlennye-stati",
-      "sha": "637b2f59424f7fae9e4e105890d3bf4a68fd69bd",
+      "sha": "48891583c729c2d8b5bd7d6c8ac900e33a93aa58",
       "title": "Последние добавленные статьи",
       "type": "articles",
       "order": 16,
@@ -7014,7 +7039,7 @@
       "sha": "99543e2f352169d918a1b8f454b8b11267c0b713",
       "title": "Внешние пользователи",
       "type": "articles",
-      "order": 6,
+      "order": 7,
       "updated_at": "2026-12-11",
       "date_kind": "updated",
       "added_at": "2026-09-09T15:38:29+03:00",
@@ -7036,7 +7061,7 @@
       "also_in": [
         {
           "path": "articles/5S AUTO/Приложение 5S LINK",
-          "order": 6
+          "order": 7
         }
       ]
     },
@@ -7044,10 +7069,10 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Настройка каталога услуг",
       "file": "nastroyka-kataloga-uslug.md",
       "id": "nastroyka-kataloga-uslug",
-      "sha": "3230c82840a0c21966ed1ce446112c21e58410ab",
+      "sha": "73b591bcea3869bc14b2118cd4e19fa9c7491a3a",
       "title": "Настройка каталога услуг",
       "type": "articles",
-      "order": 4,
+      "order": 5,
       "updated_at": "2026-12-11",
       "date_kind": "updated",
       "added_at": "2026-09-09T15:38:29+03:00",
@@ -7069,7 +7094,7 @@
       "also_in": [
         {
           "path": "articles/5S AUTO/Приложение 5S LINK",
-          "order": 4
+          "order": 5
         }
       ]
     },
@@ -7077,11 +7102,11 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Настройка приложения 5S LINK v2",
       "file": "nastroyka-prilozheniya-5s-link-v2.md",
       "id": "nastroyka-prilozheniya-5s-link-v2",
-      "sha": "3314594fcb85018575a3cd1df3ce9eb2359cce7d",
-      "title": "Настройка приложения 5S LINK v2",
+      "sha": "600ab0f3b4a0ba33f91f82658ee44b1a39df2662",
+      "title": "Настройка интеграции программы с 5S LINK v2",
       "type": "articles",
       "order": 3,
-      "updated_at": "2026-12-14",
+      "updated_at": "2026-12-15",
       "date_kind": "updated",
       "added_at": "2026-09-09T15:38:29+03:00",
       "history": [
@@ -7104,9 +7129,13 @@
         {
           "date": "2026-12-14",
           "kind": "updated"
+        },
+        {
+          "date": "2026-12-15",
+          "kind": "updated"
         }
       ],
-      "reading_time": 20,
+      "reading_time": 17,
       "also_in": [
         {
           "path": "articles/5S AUTO/Приложение 5S LINK",
@@ -7118,10 +7147,10 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Настройка филиалов компании",
       "file": "nastroyka-filialov-kompanii.md",
       "id": "nastroyka-filialov-kompanii",
-      "sha": "0e5a5ca6dada174b22a46b6abdd7e0c2d255d6ae",
+      "sha": "4ce1794ac88d8dee3babdfb77bd5a6d1505038f7",
       "title": "Настройка филиалов компании",
       "type": "articles",
-      "order": 5,
+      "order": 6,
       "updated_at": "2026-12-11",
       "date_kind": "updated",
       "added_at": "2026-09-09T15:38:29+03:00",
@@ -7143,7 +7172,7 @@
       "also_in": [
         {
           "path": "articles/5S AUTO/Приложение 5S LINK",
-          "order": 5
+          "order": 6
         }
       ]
     },
@@ -7820,7 +7849,7 @@
       "path": "articles/5S AUTO/Отчеты/Отчет Регистрация внешних пользователей",
       "file": "otchet-registraciya-vneshnikh-polzovateley.md",
       "id": "otchet-registraciya-vneshnikh-polzovateley",
-      "sha": "ba0369ae112b0c12fa3adb20111d0c0823b87497",
+      "sha": "db7db8764d545dda32dd9582f8a1d1526d80953a",
       "title": "Отчет “Регистрация внешних пользователей”",
       "type": "articles",
       "order": 15,
@@ -10067,7 +10096,7 @@
       "path": "articles/5S AUTO/Сообщения/Создание приложения компании в VK",
       "file": "sozdanie-prilozheniya-kompanii-v-vk.md",
       "id": "sozdanie-prilozheniya-kompanii-v-vk",
-      "sha": "7d6b5085e1aa6c951d9b6163a7cbdebc29e9e172",
+      "sha": "6ff65872f9409fc643e6a74833ba75373f263c20",
       "title": "Создание приложения компании в VK",
       "type": "articles",
       "order": 6,
