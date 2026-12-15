@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:07:53+03:00",
+  "generated_at": "2026-12-15T17:11:05+03:00",
   "count": 700,
   "sections": {
     "tips": [
@@ -811,7 +811,7 @@
       "path": "tips/5S AUTO/Маркировка/Не пробивается чек с маркированным товаром — ошибка «Несоответствие типов»",
       "file": "ne-probivaetsya-chek-nesootvetstvie-tipov.md",
       "id": "ne-probivaetsya-chek-nesootvetstvie-tipov",
-      "sha": "2fb0041675dd7b8a60cb9d2c2fa4d7e97ba0cb41",
+      "sha": "d2b283ebc90e1d85bf5cae7fc0ccb146aceb78aa",
       "title": "Не пробивается чек с маркированным товаром — ошибка «Несоответствие типов»",
       "type": "tips",
       "order": 7,
