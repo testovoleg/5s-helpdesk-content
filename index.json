@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T14:08:42+03:00",
+  "generated_at": "2026-12-15T14:12:46+03:00",
   "count": 699,
   "sections": {
     "tips": [
@@ -7596,7 +7596,7 @@
       "path": "articles/5S AUTO/Маркировка/Маркировка товаров",
       "file": "markirovka-tovarov.md",
       "id": "markirovka-tovarov",
-      "sha": "1695b9c06e128e10f1e935ffcf0db61ebb783209",
+      "sha": "c757afb037160a6a29fe44788d7260da5ca22f17",
       "title": "Маркировка товаров",
       "type": "articles",
       "order": 0,
@@ -7623,7 +7623,7 @@
       "path": "articles/5S AUTO/Маркировка/Настройка интеграции с Честным знаком",
       "file": "nastroyka-integracii-s-chestnym-znakom.md",
       "id": "nastroyka-integracii-s-chestnym-znakom",
-      "sha": "96a517d4311320c9754ee29c11fedb51816ac232",
+      "sha": "f1e4e09ac6af10949cbac1d7bdf6d5336adde7c5",
       "title": "Настройка интеграции с Честным знаком",
       "type": "articles",
       "order": 6,
@@ -7711,7 +7711,7 @@
       "path": "articles/5S AUTO/Маркировка/Частичное выбытие маркированного товара",
       "file": "chastichnoe-vybytie-markirovannogo-tovara.md",
       "id": "chastichnoe-vybytie-markirovannogo-tovara",
-      "sha": "9f76934ce17b87cc158eb80a9a80aa3eb56b81af",
+      "sha": "876be26e4cc0123238ea265b79949a9facead580",
       "title": "Частичное выбытие маркированного товара",
       "type": "articles",
       "order": 9,
@@ -15417,16 +15417,20 @@
       "path": "articles/5S AUTO/Маркировка/Вывод кодов маркировки из оборота",
       "file": "vyvod-kodov-markirovki-iz-oborota.md",
       "id": "vyvod-kodov-markirovki-iz-oborota",
-      "sha": "449e7a465256ffbffa04e5d4ba860fae34cd2c38",
+      "sha": "c05c2b395008394c12a6f830145ef018efad8bad",
       "title": "Вывод кодов маркировки из оборота",
       "type": "articles",
       "order": 3,
-      "updated_at": "2026-05-21",
+      "updated_at": "2026-12-15",
       "date_kind": "updated",
       "added_at": "2026-07-29T08:58:30+03:00",
       "history": [
         {
           "date": "2026-05-21",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-15",
           "kind": "updated"
         }
       ],
