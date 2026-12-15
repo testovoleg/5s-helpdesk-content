@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T10:20:59+03:00",
+  "generated_at": "2026-12-15T10:49:19+03:00",
   "count": 685,
   "sections": {
     "tips": [
@@ -1359,7 +1359,7 @@
       "path": "tips/5S AUTO/CRM/Где указать куратора контрагента",
       "file": "gde-ukazat-kuratora-kontragenta.md",
       "id": "gde-ukazat-kuratora-kontragenta",
-      "sha": "79b66ca2a65a683b1a8a1bb7f0ab93b4fc6d752d",
+      "sha": "7aa6521b848f4d731beb540b1a0ec04a18f780a6",
       "title": "Где указать куратора контрагента",
       "type": "tips",
       "order": 0,
@@ -13938,7 +13938,7 @@
       "path": "tips/Оборудование/Кассы ККМ/Как задать кассира по умолчанию для печати чеков",
       "file": "kak-zadat-kassira-po-umolchaniyu.md",
       "id": "kak-zadat-kassira-po-umolchaniyu",
-      "sha": "bb988351525ee46ec18735442e7d85000515f545",
+      "sha": "73f926f9d294f542a7163b5d9b3374d07fa8caa9",
       "title": "Как задать кассира по умолчанию для печати чеков",
       "type": "tips",
       "order": 0,
