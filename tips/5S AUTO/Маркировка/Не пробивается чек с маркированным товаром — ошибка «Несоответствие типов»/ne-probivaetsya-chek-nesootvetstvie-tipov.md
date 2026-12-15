@@ -4,6 +4,8 @@
 
 <sub>Тикет: https://support.5systems.ru/ru/ticket/list/filter/id/1/ticket/24258/ (BQT-25724)</sub>
 
+###### *Опубликовано 15.12.2026: [https://kb.5systems.ru/tips/5s-auto/markirovka/ne-probivaetsya-chek-nesootvetstvie-tipov](https://kb.5systems.ru/tips/5s-auto/markirovka/ne-probivaetsya-chek-nesootvetstvie-tipov)*
+
 ## Проблема
 
 При попытке пробить чек с маркированным товаром из документа «Реализация товаров» программа выдаёт одну из двух ошибок.
