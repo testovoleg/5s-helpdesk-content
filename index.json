@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T15:24:49+03:00",
+  "generated_at": "2026-12-15T16:18:28+03:00",
   "count": 699,
   "sections": {
     "tips": [
@@ -7596,7 +7596,7 @@
       "path": "articles/5S AUTO/Маркировка/Маркировка товаров",
       "file": "markirovka-tovarov.md",
       "id": "markirovka-tovarov",
-      "sha": "c757afb037160a6a29fe44788d7260da5ca22f17",
+      "sha": "90a4d1673936f3ee9b5ae17047d2f4e0402ad711",
       "title": "Маркировка товаров",
       "type": "articles",
       "order": 0,
@@ -7623,7 +7623,7 @@
       "path": "articles/5S AUTO/Маркировка/Настройка интеграции с Честным знаком",
       "file": "nastroyka-integracii-s-chestnym-znakom.md",
       "id": "nastroyka-integracii-s-chestnym-znakom",
-      "sha": "f1e4e09ac6af10949cbac1d7bdf6d5336adde7c5",
+      "sha": "6e92ec0741461081e4e56573bbce53df32889ee8",
       "title": "Настройка интеграции с Честным знаком",
       "type": "articles",
       "order": 6,
@@ -7646,11 +7646,11 @@
       "path": "articles/5S AUTO/Маркировка/Операции с кодами маркировки",
       "file": "operacii-s-kodami-markirovki.md",
       "id": "operacii-s-kodami-markirovki",
-      "sha": "215c1d09b9071ab0ab14de2fc35b5a4fc77121e7",
+      "sha": "6e7552ec39d1dab8c8e84fd6649e2986208ce0a3",
       "title": "Операции с кодами маркировки",
       "type": "articles",
       "order": 1,
-      "updated_at": "2026-07-29",
+      "updated_at": "2026-12-15",
       "date_kind": "updated",
       "added_at": "2026-09-09T10:36:12+03:00",
       "history": [
@@ -7660,6 +7660,10 @@
         },
         {
           "date": "2026-07-29",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-15",
           "kind": "updated"
         }
       ],
@@ -7711,7 +7715,7 @@
       "path": "articles/5S AUTO/Маркировка/Частичное выбытие маркированного товара",
       "file": "chastichnoe-vybytie-markirovannogo-tovara.md",
       "id": "chastichnoe-vybytie-markirovannogo-tovara",
-      "sha": "876be26e4cc0123238ea265b79949a9facead580",
+      "sha": "d81f7d6f2b30f3fa2be61a8101b55eec5c55f3e1",
       "title": "Частичное выбытие маркированного товара",
       "type": "articles",
       "order": 9,
@@ -14960,11 +14964,11 @@
       "path": "articles/5S AUTO/Маркировка/Интеграция с ТС ПИоТ/Настройка интеграции с ТС ПИоТ",
       "file": "nastroyka-integracii-s-ts-piot.md",
       "id": "nastroyka-integracii-s-ts-piot",
-      "sha": "b5a2f800f66cb14fcca944440b5b1f093da14594",
+      "sha": "4355c5b5e81aac9786e80c13476272eeda8e3776",
       "title": "Настройка интеграции с ТС ПИоТ",
       "type": "articles",
       "order": 0,
-      "updated_at": "2026-09-09",
+      "updated_at": "2026-12-15",
       "date_kind": "updated",
       "added_at": "2026-07-31T16:09:25+03:00",
       "history": [
@@ -14974,6 +14978,10 @@
         },
         {
           "date": "2026-09-09",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-15",
           "kind": "updated"
         }
       ],
@@ -15417,7 +15425,7 @@
       "path": "articles/5S AUTO/Маркировка/Вывод кодов маркировки из оборота",
       "file": "vyvod-kodov-markirovki-iz-oborota.md",
       "id": "vyvod-kodov-markirovki-iz-oborota",
-      "sha": "c05c2b395008394c12a6f830145ef018efad8bad",
+      "sha": "1fc3cae8d5220da2bfb6a9e4ed3783ef08669541",
       "title": "Вывод кодов маркировки из оборота",
       "type": "articles",
       "order": 3,
