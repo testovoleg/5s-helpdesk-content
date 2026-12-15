@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T16:46:55+03:00",
-  "count": 699,
+  "generated_at": "2026-12-15T16:43:41+03:00",
+  "count": 700,
   "sections": {
     "tips": [
       {
@@ -808,6 +808,24 @@
   },
   "materials": [
     {
+      "path": "tips/5S AUTO/Маркировка/Не пробивается чек с маркированным товаром — ошибка «Несоответствие типов»",
+      "file": "ne-probivaetsya-chek-nesootvetstvie-tipov.md",
+      "id": "ne-probivaetsya-chek-nesootvetstvie-tipov",
+      "sha": "79f51920e387f5fc7816ed5d8a71a84a541d8a81",
+      "title": "Не пробивается чек с маркированным товаром — ошибка «Несоответствие типов»",
+      "type": "tips",
+      "order": 7,
+      "updated_at": "2026-12-15",
+      "date_kind": "created",
+      "added_at": "2026-12-15T14:01:12+03:00",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "kind": "created"
+        }
+      ]
+    },
+    {
       "path": "tips/5S AUTO/Маркировка/Как продавать автолампы поштучно, если на упаковке один код маркировки",
       "file": "kak-prodavat-avtolampy-poshtuchno-esli-na-upakovke-odin-kod-markirovki.md",
       "id": "kak-prodavat-avtolampy-poshtuchno-esli-na-upakovke-odin-kod-markirovki",
@@ -857,7 +875,7 @@
       "sha": "6f903d395bfd4dc7ef2854c4b6af1bbc03dabe54",
       "title": "При частичной продаже масла списалась вся бочка. Как вернуть код в оборот?",
       "type": "tips",
-      "order": 10,
+      "order": 11,
       "updated_at": "2026-12-15",
       "date_kind": "updated",
       "added_at": "2026-12-09T09:18:45+03:00",
@@ -1770,7 +1788,7 @@
       "sha": "9bd7e69623aa1d890521e6ef00177ce6672be309",
       "title": "Не проходит проверка кода маркировки в разрешительном режиме",
       "type": "tips",
-      "order": 9,
+      "order": 10,
       "updated_at": "2026-12-15",
       "date_kind": "updated",
       "added_at": "2026-10-21T12:54:05+03:00",
@@ -2565,7 +2583,7 @@
       "sha": "809e48fa73143ce35847b41e28995fb1d2a347ad",
       "title": "Не проходит проверка кода маркировки",
       "type": "tips",
-      "order": 8,
+      "order": 9,
       "updated_at": "2026-09-24",
       "date_kind": "created",
       "added_at": "2026-09-24T15:39:36+03:00",
@@ -2687,7 +2705,7 @@
       "sha": "b306640a6461d7de9855c7a1bcb276db5c553016",
       "title": "Не проводится документ с маркированным товаром",
       "type": "tips",
-      "order": 7,
+      "order": 8,
       "updated_at": "2026-09-22",
       "date_kind": "created",
       "added_at": "2026-09-22T14:30:51+03:00",
