@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:06:15+03:00",
+  "generated_at": "2026-12-15T17:07:53+03:00",
   "count": 700,
   "sections": {
     "tips": [
@@ -1785,7 +1785,7 @@
       "path": "tips/5S AUTO/Маркировка/Не проходит проверка кода маркировки в разрешительном режиме",
       "file": "ne-prohodit-proverka-koda-markirovki-v-razreshitelnom-rezhime.md",
       "id": "ne-prohodit-proverka-koda-markirovki-v-razreshitelnom-rezhime",
-      "sha": "b0f5c1299be0b72beffca9721cb5378bfc20fb14",
+      "sha": "3bd464ac745346389af4773170142e1e41812c09",
       "title": "Не проходит проверка кода маркировки в разрешительном режиме",
       "type": "tips",
       "order": 10,
