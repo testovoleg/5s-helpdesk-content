@@ -2,8 +2,6 @@
 
 <table><tr><td><b>Создано:</b> 15.12.2026</td></tr></table>
 
-<sub>Источник: [Выбытие упаковок автоламп](https://docs.google.com/document/d/1wDXGLgqGx1Kicw6v21WPibuAtCP1J1n86g-plGFwyUE/edit?tab=t.0), [Выводить из оборота при поступлении](https://docs.google.com/document/d/1wDXGLgqGx1Kicw6v21WPibuAtCP1J1n86g-plGFwyUE/edit?tab=t.xp9z1w9wvhrt)</sub>
-
 <sub>Тикет: https://support.5systems.ru/ru/ticket/list/filter/id/89/ticket/24978 (DHV-04797)</sub>
 
 ## Вопрос
