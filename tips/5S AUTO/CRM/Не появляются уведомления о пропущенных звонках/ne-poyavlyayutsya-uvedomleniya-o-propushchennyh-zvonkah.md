@@ -27,7 +27,7 @@
 
 ## См. также
 
-- [Не открываются карточки лидов и сделок при поднятии трубки](https://kb.5systems.ru/tips/5s-auto/crm/ne-otkryvayutsya-kartochki-pri-podnyatii-trubki)
+- [Не открываются карточки лидов и сделок при поднятии трубки](../Не%20открываются%20карточки%20лидов%20и%20сделок%20при%20поднятии%20трубки/ne-otkryvayutsya-kartochki-pri-podnyatii-trubki.md)
 
 ## Материалы для изучения
 
