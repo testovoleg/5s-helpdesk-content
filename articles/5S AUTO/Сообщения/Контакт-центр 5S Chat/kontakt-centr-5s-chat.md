@@ -54,35 +54,33 @@
 
 ### 2. Установка приложения
 
-Приложение разработано на основе протокола [Matrix](https://matrix.org) – см. описание в разделе *[ниже](#технология-matrix).*
-
-Работа с контакт-центром 5S Chat осуществляется через любой совместимый клиент. Такими клиентами, например, являются:
-
-1. [Клиент для Android](https://play.google.com/store/apps/details?id=com.fivesystems.fluffychat) на базе [FluffyChat](https://fluffychat.im/);
-2. [Клиент для iOs](https://apps.apple.com/ru/app/element-messenger/id1083446067) на базе [Element.io](http://element.io);
-3. [Клиент для Web](https://element.5systems.ru/) на базе [Element.io](http://element.io).
-
-В случае работы с контакт-центром с телефона первым делом требуется установить приложение “5S Chat”.
-
-В случае работы с компьютерной версией 5S Chat через браузер установка приложения на устройство не требуется.
+Чтобы пользоваться 5S Chat на компьютере или мобильном устройстве, откройте в браузере [https://chat.5systems.ru/](https://chat.5systems.ru/). На компьютере веб-приложение работает без установки.
 
 #### 1) Для Android
 
-Для работы с контакт-центром со смартфона на Android скачать специальное приложение для клиентов компании 5SYSTEMS “5S Chat” можно с Google Play по [ссылке](https://play.google.com/store/apps/details?id=com.fivesystems.fluffychat).
+Откройте [5S Chat](https://chat.5systems.ru/) в браузере на устройстве Android. Предложение установить приложение появится автоматически. Примите его и подтвердите установку.
 
-После установки можно будет заходить в приложение через ярлык на рабочем столе устройства:
+#### 2) Для iOS
 
-![5S Chat - Установка](attachments/04-5s-chat-ustanovka.png) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ![5S Chat - Установлено](attachments/05-5s-chat-ustanovleno.png)
+1. На iPhone откройте [5S Chat](https://chat.5systems.ru/) в Safari.
 
-#### 2) Для iOs
+2. Нажмите на значок меню слева от адресной строки.
 
-Для работы с контакт-центром с iPhone скачать приложение 5S Chat на базе [Element.io](http://element.io) можно на App Store по ссылке: [https://apps.apple.com/ru/app/element-messenger/id1083446067](https://apps.apple.com/ru/app/element-messenger/id1083446067).
+   ![Кнопка меню слева от адресной строки Safari](attachments/04-1-5s-chat-ios-menyu-safari.png)
 
-При авторизации потребуется указать сервер *m.5systems.ru.*
+3. Выберите пункт *“Поделиться”*.
 
-#### 3) Для Web
+   ![Пункт «Поделиться» в меню Safari](attachments/04-2-5s-chat-ios-podelitsya.png)
 
-Открыть веб-приложение 5S Chat в браузере компьютера можно по [ссылке](https://element.5systems.ru/).
+4. Прокрутите список действий и выберите *“Добавить на экран «Домой»”*.
+
+   ![Пункт «Добавить на экран „Домой“» в списке действий](attachments/04-3-5s-chat-ios-dobavit-na-ekran-domoy.png)
+
+5. В окне подтверждения нажмите *“Добавить”*.
+
+6. На экране «Домой» появится значок 5S Chat. Нажмите на него, чтобы запустить приложение.
+
+   ![Значок 5S Chat на экране «Домой» iPhone](attachments/05-5s-chat-ustanovleno.png)
 
 ### 3. Вход в приложение
 
