@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T16:45:26+03:00",
+  "generated_at": "2026-12-16T17:03:08+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -811,7 +811,7 @@
       "path": "articles/5S AUTO/Внешние обработки/Работа с внешними обработками",
       "file": "rabota-s-vneshnimi-obrabotkami.md",
       "id": "rabota-s-vneshnimi-obrabotkami",
-      "sha": "72cbafa58b197876ad9af8604c3906c8aaa8d36c",
+      "sha": "34b22679d043356ebc99774d5b72cf9e5f3bcfe2",
       "title": "Работа с внешними обработками",
       "type": "articles",
       "order": 0,
@@ -836,8 +836,8 @@
       "path": "tips/5S AUTO/Администрирование/Как обновить внешнюю обработку",
       "file": "kak-obnovit-vneshnyuyu-obrabotku.md",
       "id": "kak-obnovit-vneshnyuyu-obrabotku",
-      "sha": "d63a17daff48b5c03afb75b79d248bb8991e655e",
-      "title": "Как обновить внешнюю обработку",
+      "sha": "ea4112e2b402f18733fd0fdbe362c5f7b72b9596",
+      "title": "Как обновить внешнюю обработку для ЭДО",
       "type": "tips",
       "order": 0,
       "updated_at": "2026-12-16",
@@ -9580,7 +9580,7 @@
       "path": "articles/5S AUTO/Интеграция с внешними сервисами/Интеграция с ЭДО",
       "file": "integraciya-s-edo.md",
       "id": "integraciya-s-edo",
-      "sha": "8f2670175f415e88f41380688b596c0624e530d7",
+      "sha": "ae3d7857ff62ccb92a7f938293d2ac6b4ede9ba2",
       "title": "Интеграция с ЭДО",
       "type": "articles",
       "order": 10,
