@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T14:58:06+03:00",
-  "count": 702,
+  "generated_at": "2026-12-16T16:11:42+03:00",
+  "count": 703,
   "sections": {
     "tips": [
       {
@@ -383,7 +383,7 @@
                 "path": "articles/5S AUTO/Маркировка/Интеграция с ТС ПИоТ",
                 "id": "integraciya-s-ts-piot",
                 "uuid": "3452de6a-d855-4b1c-97e4-e35ef245ca0a",
-                "order": 8
+                "order": 9
               }
             ]
           },
@@ -851,6 +851,25 @@
       ]
     },
     {
+      "path": "articles/5S AUTO/Маркировка/Поштучная продажа радиоэлектронной продукции из маркированной упаковки",
+      "file": "poshtuchnaya-prodazha-radioelektronnoy-produktsii-iz-markirovannoy-upakovki.md",
+      "id": "poshtuchnaya-prodazha-radioelektronnoy-produktsii-iz-markirovannoy-upakovki",
+      "sha": "972f324378b816a423e91b4b43fd4298eebb286a",
+      "title": "Поштучная продажа радиоэлектронной продукции из маркированной упаковки",
+      "type": "articles",
+      "order": 4,
+      "updated_at": "2026-12-16",
+      "date_kind": "created",
+      "added_at": "2026-12-16T14:47:24+03:00",
+      "history": [
+        {
+          "date": "2026-12-16",
+          "kind": "created"
+        }
+      ],
+      "reading_time": 7
+    },
+    {
       "path": "tips/5S AUTO/Маркировка/Не пробивается чек с маркированным товаром — ошибка «Несоответствие типов»",
       "file": "ne-probivaetsya-chek-nesootvetstvie-tipov.md",
       "id": "ne-probivaetsya-chek-nesootvetstvie-tipov",
@@ -872,8 +891,8 @@
       "path": "tips/5S AUTO/Маркировка/Как продавать автолампы поштучно, если на упаковке один код маркировки",
       "file": "kak-prodavat-avtolampy-poshtuchno-esli-na-upakovke-odin-kod-markirovki.md",
       "id": "kak-prodavat-avtolampy-poshtuchno-esli-na-upakovke-odin-kod-markirovki",
-      "sha": "7ad6a60472e2276ead8978b479f12b45e07d35f6",
-      "title": "Как продавать автолампы поштучно, если на упаковке один код маркировки",
+      "sha": "c5ff45fe0c4bed1341a834988d02bc17c68efb11",
+      "title": "Как продавать автолампы поштучно, если код маркировки один на всю коробку",
       "type": "tips",
       "order": 2,
       "updated_at": "2026-12-15",
@@ -7645,7 +7664,7 @@
       "sha": "b8f9912519eb4f1cdbaa4849a08691643f634a58",
       "title": "Инвентаризация кодов маркировки",
       "type": "articles",
-      "order": 4,
+      "order": 5,
       "updated_at": "2026-05-21",
       "date_kind": "updated",
       "added_at": "2026-09-09T10:36:12+03:00",
@@ -7691,7 +7710,7 @@
       "sha": "6e92ec0741461081e4e56573bbce53df32889ee8",
       "title": "Настройка интеграции с Честным знаком",
       "type": "articles",
-      "order": 6,
+      "order": 7,
       "updated_at": "2026-12-15",
       "date_kind": "updated",
       "added_at": "2026-09-09T10:36:12+03:00",
@@ -7741,7 +7760,7 @@
       "sha": "82ba6605f1680a8cfb1f09ce6bec890c41912838",
       "title": "Получение токена доступа к API Честного знака",
       "type": "articles",
-      "order": 7,
+      "order": 8,
       "updated_at": "2026-04-27",
       "date_kind": "updated",
       "added_at": "2026-09-09T10:36:12+03:00",
@@ -7760,7 +7779,7 @@
       "sha": "eba03bdbbaa1a6c3a7ca28d1ca2b5d80f55cc7cf",
       "title": "Регистрация в системе Честный знак",
       "type": "articles",
-      "order": 5,
+      "order": 6,
       "updated_at": "2026-04-30",
       "date_kind": "updated",
       "added_at": "2026-09-09T10:36:12+03:00",
@@ -7783,7 +7802,7 @@
       "sha": "d81f7d6f2b30f3fa2be61a8101b55eec5c55f3e1",
       "title": "Частичное выбытие маркированного товара",
       "type": "articles",
-      "order": 9,
+      "order": 10,
       "updated_at": "2026-12-15",
       "date_kind": "updated",
       "added_at": "2026-09-09T10:36:12+03:00",
@@ -11608,7 +11627,7 @@
       "also_in": [
         {
           "path": "articles/5S AUTO/Маркировка",
-          "order": 10
+          "order": 11
         },
         {
           "path": "articles/5S AUTO/Торговое оборудование",
