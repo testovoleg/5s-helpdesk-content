@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T12:59:13+03:00",
-  "count": 700,
+  "generated_at": "2026-12-16T14:58:06+03:00",
+  "count": 702,
   "sections": {
     "tips": [
       {
@@ -353,7 +353,7 @@
                 "path": "articles/5S AUTO/Администрирование и настройка системы/Исправление ошибок версий",
                 "id": "ispravlenie-oshibok-versiy",
                 "uuid": "c6388733-06cc-40fb-8edc-59e46bea9321",
-                "order": 27
+                "order": 28
               }
             ]
           },
@@ -808,6 +808,49 @@
   },
   "materials": [
     {
+      "path": "articles/5S AUTO/Внешние обработки/Работа с внешними обработками",
+      "file": "rabota-s-vneshnimi-obrabotkami.md",
+      "id": "rabota-s-vneshnimi-obrabotkami",
+      "sha": "c453c4b760d28866a5172cc73cd1fb36024e4300",
+      "title": "Работа с внешними обработками",
+      "type": "articles",
+      "order": 0,
+      "updated_at": "2026-12-16",
+      "date_kind": "created",
+      "added_at": "2026-12-16T14:58:05+03:00",
+      "history": [
+        {
+          "date": "2026-12-16",
+          "kind": "created"
+        }
+      ],
+      "reading_time": 4,
+      "also_in": [
+        {
+          "path": "articles/5S AUTO/Администрирование и настройка системы",
+          "order": 27
+        }
+      ]
+    },
+    {
+      "path": "tips/5S AUTO/Администрирование/Как обновить внешнюю обработку",
+      "file": "kak-obnovit-vneshnyuyu-obrabotku.md",
+      "id": "kak-obnovit-vneshnyuyu-obrabotku",
+      "sha": "bcca86fed3b0d16eee495b82693f08ca0d7b974b",
+      "title": "Как обновить внешнюю обработку",
+      "type": "tips",
+      "order": 0,
+      "updated_at": "2026-12-16",
+      "date_kind": "created",
+      "added_at": "2026-12-16T14:58:05+03:00",
+      "history": [
+        {
+          "date": "2026-12-16",
+          "kind": "created"
+        }
+      ]
+    },
+    {
       "path": "tips/5S AUTO/Маркировка/Не пробивается чек с маркированным товаром — ошибка «Несоответствие типов»",
       "file": "ne-probivaetsya-chek-nesootvetstvie-tipov.md",
       "id": "ne-probivaetsya-chek-nesootvetstvie-tipov",
@@ -1228,7 +1271,7 @@
       "sha": "0b895be2ecdba778fe75d4df8362a0a09877da84",
       "title": "Новое подразделение не отображается при настройке доступа по подразделениям",
       "type": "tips",
-      "order": 0,
+      "order": 1,
       "updated_at": "2026-11-30",
       "date_kind": "created",
       "added_at": "2026-11-30T11:33:14+03:00",
@@ -1344,7 +1387,7 @@
       "sha": "6525fbd9b1a13b0e74f1d275e82e09c006b78cee",
       "title": "Новые договоры создаются с флажком «Автоматическое закрытие сделок»",
       "type": "tips",
-      "order": 0,
+      "order": 1,
       "updated_at": "2026-11-23",
       "date_kind": "updated",
       "added_at": "2026-11-20T16:16:34+03:00",
@@ -1384,7 +1427,7 @@
       "sha": "2d92e3d535fc81aa4ccaaeeea4ccff97acba015f",
       "title": "Что требуется для переноса базы 5S AUTO на новый сервер",
       "type": "tips",
-      "order": 0,
+      "order": 1,
       "updated_at": "2026-11-19",
       "date_kind": "created",
       "added_at": "2026-11-19T14:00:24+03:00",
@@ -1438,7 +1481,7 @@
       "sha": "ca276807ede15b48f0513b7c71306d1923706c3c",
       "title": "Как сохранить документ в формате XML",
       "type": "tips",
-      "order": 0,
+      "order": 1,
       "updated_at": "2026-11-16",
       "date_kind": "created",
       "added_at": "2026-11-16T09:05:46+03:00",
@@ -1528,7 +1571,7 @@
       "sha": "adab559447da590b45e96b7d2cdf5e5591ec740e",
       "title": "Пропала панель окон внизу экрана",
       "type": "tips",
-      "order": 0,
+      "order": 1,
       "updated_at": "2026-11-05",
       "date_kind": "created",
       "added_at": "2026-11-05T13:41:31+03:00",
@@ -1678,7 +1721,7 @@
       "sha": "3c8ff98e03fd1e6535556e8d7d8e5cfd76813edf",
       "title": "Как скрыть лишнюю печатную форму в списке",
       "type": "tips",
-      "order": 0,
+      "order": 1,
       "updated_at": "2026-10-30",
       "date_kind": "created",
       "added_at": "2026-10-30T09:38:03+03:00",
@@ -1730,7 +1773,7 @@
       "sha": "e1c38ce847e0eb9ea72a38409fbe2e74f0bb4f31",
       "title": "Как передавать данные из облачной базы во внешнюю систему",
       "type": "tips",
-      "order": 0,
+      "order": 1,
       "updated_at": "2026-10-27",
       "date_kind": "created",
       "added_at": "2026-10-27T14:34:41+03:00",
@@ -1748,7 +1791,7 @@
       "sha": "12d1d4f6fae70f801526b3aec550ddf78f6efb37",
       "title": "Как объединить дублирующиеся карточки контрагентов",
       "type": "tips",
-      "order": 0,
+      "order": 1,
       "updated_at": "2026-10-29",
       "date_kind": "updated",
       "added_at": "2026-10-26T14:30:18+03:00",
@@ -2723,7 +2766,7 @@
       "sha": "dbb2f2a55326acb61dd78cd9836ae69baea1de3a",
       "title": "Как запретить сотрудникам редактировать отдельные автоработы",
       "type": "tips",
-      "order": 0,
+      "order": 1,
       "updated_at": "2026-09-21",
       "date_kind": "created",
       "added_at": "2026-09-21T08:50:29+03:00",
@@ -2741,7 +2784,7 @@
       "sha": "d8169ce33ebf28f4cf7eb7112e60b8f24968749a",
       "title": "Как ограничить редактирование цены, суммы и нормы времени авторабот в заказ-наряде",
       "type": "tips",
-      "order": 0,
+      "order": 1,
       "updated_at": "2026-09-21",
       "date_kind": "created",
       "added_at": "2026-09-21T08:50:29+03:00",
@@ -2831,7 +2874,7 @@
       "sha": "1b710658317220f61a4da122e25650efef2b3178",
       "title": "Как добавить обработку другим пользователям",
       "type": "tips",
-      "order": 0,
+      "order": 1,
       "updated_at": "2026-09-17",
       "date_kind": "created",
       "added_at": "2026-09-17T09:19:52+03:00",
@@ -9518,7 +9561,7 @@
       "path": "articles/5S AUTO/Интеграция с внешними сервисами/Интеграция с ЭДО",
       "file": "integraciya-s-edo.md",
       "id": "integraciya-s-edo",
-      "sha": "52030ccd529de809609706d4a8197ad37749d366",
+      "sha": "8f2670175f415e88f41380688b596c0624e530d7",
       "title": "Интеграция с ЭДО",
       "type": "articles",
       "order": 10,
