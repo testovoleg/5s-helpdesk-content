@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T16:26:50+03:00",
+  "generated_at": "2026-12-16T16:45:26+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -811,7 +811,7 @@
       "path": "articles/5S AUTO/Внешние обработки/Работа с внешними обработками",
       "file": "rabota-s-vneshnimi-obrabotkami.md",
       "id": "rabota-s-vneshnimi-obrabotkami",
-      "sha": "3b7c523dd461a247f25adee7045ca4ae8e162b42",
+      "sha": "72cbafa58b197876ad9af8604c3906c8aaa8d36c",
       "title": "Работа с внешними обработками",
       "type": "articles",
       "order": 0,
@@ -836,7 +836,7 @@
       "path": "tips/5S AUTO/Администрирование/Как обновить внешнюю обработку",
       "file": "kak-obnovit-vneshnyuyu-obrabotku.md",
       "id": "kak-obnovit-vneshnyuyu-obrabotku",
-      "sha": "0f4cf5b8c79eb3ea509be0c782a335f5a604740d",
+      "sha": "d63a17daff48b5c03afb75b79d248bb8991e655e",
       "title": "Как обновить внешнюю обработку",
       "type": "tips",
       "order": 0,
