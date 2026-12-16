@@ -9,6 +9,9 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from datetime import date
@@ -319,6 +322,51 @@ class TipSectionsTest(unittest.TestCase):
         self.assertIn("Совет B", titles)
         self.assertNotIn("Черновик", titles)
 
+    def test_exclusions_filter_only_the_reviewed_pair_before_ranking(self):
+        for name in ("tip-b", "tip-c"):
+            md = self.root / f"tips/G/{name}/{name}.md"
+            md.parent.mkdir(exist_ok=True)
+            md.write_text(f"# {name}\n\n## См. также\n\n- [A](../tip-a/tip-a.md)\n", encoding="utf-8")
+        materials = list(cc.material_dirs())
+        path = self.root / ".see-also-exclusions"
+
+        def candidates():
+            result = cc.find_see_also_candidates(materials, min_score=5.0, limit=1)
+            return [title for _, _, group in result for _, title, _ in group]
+
+        self.assertEqual(candidates(), ["tip-b"])
+        path.write_text("# причина\n\ntip-b | tip-a # проверено\n", encoding="utf-8-sig")
+        self.assertEqual(candidates(), ["tip-c"])
+        for name in ("tip-a", "tip-b"):
+            # При нулевом пороге видны все пары, кроме уже связанных и исключённых.
+            direct = cc.find_see_also_candidates(
+                materials, only_missing=False, target_filter=name, min_score=0,
+            )
+            reverse = cc.find_reverse_see_also_for_new_tips(
+                materials, target_filter=name, min_score=0,
+            )
+            self.assertEqual([title for _, title, _ in direct[0][2]], ["tip-c"])
+            expected = [] if name == "tip-a" else ["tip-c"]
+            self.assertEqual([r[1] for _, _, group in reverse for r in group], expected)
+        reverse = cc.find_reverse_see_also_for_new_tips(
+            materials, new_tip_paths={self.root / "tips/G/tip-b/tip-b.md"}, min_score=5.0,
+        )
+        self.assertEqual(reverse, [])
+        path.write_text("# tip-b | tip-a\n", encoding="utf-8")
+        self.assertEqual(candidates(), ["tip-b"])
+
+    def test_exclusions_report_bad_lines_and_keep_valid_pairs(self):
+        (self.root / ".see-also-exclusions").write_text(
+            "tip-a | tip-b\ntip-b | tip-a\ntip-a | tip-a\ntip-a | art-1\ntip-a |\ntip-a tip-b\n",
+            encoding="utf-8",
+        )
+        warnings = []
+        pairs = cc.load_see_also_exclusions(list(cc.material_dirs()), warnings)
+        a, b = [(self.root / f"tips/G/{name}/{name}.md").resolve() for name in ("tip-a", "tip-b")]
+        self.assertEqual(pairs, {(a, b), (b, a)})
+        self.assertEqual([w.split(":")[1] for w in warnings], ["2", "3", "4", "5", "6"])
+        self.assertIn("art-1", warnings[2])
+
     def test_reverse_see_also_checks_existing_tips_even_with_see_also(self):
         art = self.root / "articles/G/art-rare/art-rare.md"
         art.parent.mkdir(parents=True, exist_ok=True)
@@ -353,6 +401,48 @@ class TipSectionsTest(unittest.TestCase):
         self.assertEqual(len(rev), 1)
         targets = [title for _, title, _, _ in rev[0][2]]
         self.assertIn("Совет B", targets)
+
+
+class CheckContentModesTest(unittest.TestCase):
+    def test_reports_are_optional_and_broken_links_still_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scripts = root / ".scripts"
+            scripts.mkdir()
+            for name in ("check-content.py", "generate-index.py"):
+                shutil.copyfile(ROOT / ".scripts" / name, scripts / name)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            folder = root / "articles" / "example"
+            attachments = folder / "attachments"
+            attachments.mkdir(parents=True)
+            (folder / "example.md").write_text("# Example\n\n**Создано:** 01.12.2026\n", encoding="utf-8")
+            (attachments / "tracked.txt").touch()
+            (attachments / "local.txt").touch()
+            subprocess.run(["git", "add", "--", "articles/example/attachments/tracked.txt"],
+                           cwd=root, check=True)
+            subprocess.run([sys.executable, scripts / "generate-index.py"],
+                           cwd=root, check=True, capture_output=True)
+
+            def check(*flags):
+                return subprocess.run([sys.executable, scripts / "check-content.py", *flags],
+                                      cwd=root, capture_output=True, encoding="utf-8")
+
+            for flags in ((), ("--stats",), ("--see-also",), ("--stats", "--see-also")):
+                with self.subTest(flags=flags):
+                    result = check(*flags)
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertIn("вложение без ссылок: articles/example/attachments/tracked.txt", result.stdout)
+                    self.assertEqual("вложений без ссылок вне git: 1" in result.stdout, "--stats" in flags)
+                    self.assertEqual("Кандидаты для «См. также»" in result.stdout, "--see-also" in flags)
+                    self.assertIn("ошибок — 0, предупреждений — 1", result.stdout)
+
+            notes = root / "whats-new"
+            notes.mkdir()
+            (notes / "note.md").write_text("[Example](missing.md)\n", encoding="utf-8")
+            result = check()
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertIn("whats-new/note.md:1: ссылка ведёт в никуда: missing.md", result.stdout)
+            self.assertIn("ошибок — 1, предупреждений — 1", result.stdout)
 
 
 class UpdateMetaLabelTest(unittest.TestCase):

@@ -4,19 +4,17 @@
 Что проверяется:
   * относительные ссылки и якоря, картинки и вложения;
   * разделы «См. также» (только советы) и «Материалы для изучения» (только статьи и уроки, без пересечений);
-  * подходящие советы для «См. также» (предупреждения при отсутствии блока и режим --see-also);
   * цели строк в .order;
   * пути в .unpublished;
   * повторы id материалов;
   * адреса в строках «Опубликовано»;
   * актуальность index.json.
 
-Ошибки дают код возврата 1. Предупреждения (вложения без ссылок,
-абсолютные ссылки на kb.5systems.ru в тексте, пропущенные «См. также»)
-печатаются, но не мешают.
+Ошибки дают код возврата 1. Предупреждения, в том числе об отслеживаемых
+вложениях без ссылок, выводятся при каждом запуске.
 
     python3 .scripts/check-content.py                 # проверка
-    python3 .scripts/check-content.py --stats         # ещё и сводка по ссылкам
+    python3 .scripts/check-content.py --stats         # статистика ссылок и вложений, включая локальные
     python3 .scripts/check-content.py --see-also      # подбор советов для «См. также»
     python3 .scripts/check-content.py --see-also текст  # фильтр по пути или заголовку
 """
@@ -393,6 +391,47 @@ def load_unpublished_dirs() -> set[Path]:
     return dirs
 
 
+def load_see_also_exclusions(
+    materials: list[tuple[Path, list[str]]], warnings: list[str],
+) -> set[tuple[Path, Path]]:
+    """Развернуть каждую проверенную пару в два направления подбора."""
+    path = ROOT / ".see-also-exclusions"
+    try:
+        lines = path.read_text(encoding="utf-8-sig").splitlines()
+    except FileNotFoundError:
+        return set()
+    except (OSError, UnicodeError) as exc:
+        warnings.append(f"{path.name}: не удалось прочитать исключения: {exc}")
+        return set()
+
+    tips = {}
+    for folder, mds in materials:
+        if folder.relative_to(ROOT).parts[0] == "tips":
+            main = "ARTICLE.md" if "ARTICLE.md" in mds else min(mds)
+            tips[Path(main).stem] = folder / main
+
+    pairs: set[tuple[Path, Path]] = set()
+    for num, raw in enumerate(lines, 1):
+        line = raw.partition("#")[0].strip()
+        if not line:
+            continue
+        ids = [part.strip() for part in line.split("|")]
+        where = f"{path.name}:{num}"
+        if len(ids) != 2 or not all(ids) or ids[0] == ids[1]:
+            warnings.append(f"{where}: укажите два разных id советов через |")
+            continue
+        missing = [tip_id for tip_id in ids if tip_id not in tips]
+        if missing:
+            warnings.append(f"{where}: неизвестные id советов: {', '.join(missing)}")
+            continue
+        a, b = (tips[tip_id].resolve() for tip_id in ids)
+        if (a, b) in pairs:
+            warnings.append(f"{where}: пара уже есть в списке исключений")
+            continue
+        pairs.update(((a, b), (b, a)))
+    return pairs
+
+
 def _collect_tip_graph(
     materials: list[tuple[Path, list[str]]],
 ) -> tuple[dict[Path, dict], Counter[Path], Counter[str]]:
@@ -477,12 +516,15 @@ def _score_tip_pair(
 def find_see_also_candidates(
     materials: list[tuple[Path, list[str]]],
     *,
+    exclusions: set[tuple[Path, Path]] | None = None,
     only_missing: bool = True,
     min_score: float = 8.0,
     target_filter: str | None = None,
     limit: int = 3,
 ) -> list[tuple[str, str, list[tuple[float, str, list[str]]]]]:
     """Подобрать подходящие советы для «См. также» по обратным ссылкам, общим статьям и тегам."""
+    if exclusions is None:
+        exclusions = load_see_also_exclusions(materials, [])
     tips, ref_df, tag_df = _collect_tip_graph(materials)
     total = len(tips)
     if total < 2:
@@ -500,6 +542,8 @@ def find_see_also_candidates(
         scored: list[tuple[float, str, list[str]]] = []
         for other_path, other in tips.items():
             if md_path == other_path or other_path in info["see"]:
+                continue
+            if (md_path, other_path) in exclusions:
                 continue
             if not info["is_unpublished"] and other["is_unpublished"]:
                 continue
@@ -560,12 +604,15 @@ def find_reverse_see_also_for_new_tips(
     materials: list[tuple[Path, list[str]]],
     index: dict | None = None,
     *,
+    exclusions: set[tuple[Path, Path]] | None = None,
     new_tip_paths: set[Path] | None = None,
     target_filter: str | None = None,
     min_score: float = 7.5,
     limit: int = 5,
 ) -> list[tuple[str, str, list[tuple[float, str, str, list[str]]]]]:
     """Проверить, не подходят ли новые (или выбранные) советы в «См. также» уже существующих."""
+    if exclusions is None:
+        exclusions = load_see_also_exclusions(materials, [])
     tips, ref_df, tag_df = _collect_tip_graph(materials)
     total = len(tips)
     if total < 2:
@@ -592,6 +639,8 @@ def find_reverse_see_also_for_new_tips(
         targets: list[tuple[float, str, str, list[str]]] = []
         for existing_path, existing_info in tips.items():
             if existing_path == new_path or new_path in existing_info["see"]:
+                continue
+            if (existing_path, new_path) in exclusions:
                 continue
             if existing_info["is_unpublished"] and not new_info["is_unpublished"]:
                 continue
@@ -805,14 +854,6 @@ def main() -> int:
         check_published(index, errors)
         check_index(errors)
 
-    for tip_path, _, cands in find_see_also_candidates(materials, only_missing=True, min_score=8.0):
-        titles = ", ".join(f"«{title}»" for _, title, _ in cands)
-        warnings.append(f"{tip_path}: нет «{SEE_ALSO_SECTION}», подходят советы: {titles}")
-
-    for new_path, _, targets in find_reverse_see_also_for_new_tips(materials, index, min_score=7.5):
-        titles = ", ".join(f"«{title}»" for _, title, _, _ in targets)
-        warnings.append(f"{new_path}: новый совет подходит в «{SEE_ALSO_SECTION}» для: {titles}")
-
     unused = unused_attachments(referenced)
     tracked = set()
     listing = run_git("ls-files", "-z")
@@ -825,18 +866,14 @@ def main() -> int:
             warnings.append(f"вложение без ссылок: {rel}")
         else:
             untracked_unused.append(path)
-    if untracked_unused:
-        size = sum(p.stat().st_size for p in untracked_unused) / 1024 / 1024
-        warnings.append(
-            f"вложений без ссылок вне git: {len(untracked_unused)} ({size:.1f} МБ) — "
-            "локальные файлы, на репозиторий не влияют"
-        )
-
     if "--stats" in sys.argv:
         print_stats(index, stats, unused, callouts)
+        size = sum(p.stat().st_size for p in untracked_unused) / 1024 / 1024
+        print(f"  вложений без ссылок вне git: {len(untracked_unused)} ({size:.1f} МБ)")
         print()
 
     if "--see-also" in sys.argv:
+        exclusions = load_see_also_exclusions(materials, warnings)
         idx = sys.argv.index("--see-also")
         target_filter = (
             sys.argv[idx + 1]
@@ -844,7 +881,8 @@ def main() -> int:
             else None
         )
         suggestions = find_see_also_candidates(
-            materials, only_missing=False, min_score=5.5, target_filter=target_filter, limit=5
+            materials, exclusions=exclusions, only_missing=False, min_score=5.5,
+            target_filter=target_filter, limit=5,
         )
         print("Кандидаты для «См. также»:")
         if not suggestions:
@@ -854,7 +892,7 @@ def main() -> int:
             for score, cand_title, reasons in cands:
                 print(f"    - {cand_title} [{score:.1f}: {', '.join(reasons[:3])}]")
         reverse = find_reverse_see_also_for_new_tips(
-            materials, index, target_filter=target_filter, min_score=5.5, limit=5
+            materials, index, exclusions=exclusions, target_filter=target_filter, min_score=5.5, limit=5
         )
         if reverse:
             print("Подходят в «См. также» других советов:")
