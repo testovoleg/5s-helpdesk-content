@@ -322,6 +322,51 @@ class TipSectionsTest(unittest.TestCase):
         self.assertIn("Совет B", titles)
         self.assertNotIn("Черновик", titles)
 
+    def test_exclusions_filter_only_the_reviewed_pair_before_ranking(self):
+        for name in ("tip-b", "tip-c"):
+            md = self.root / f"tips/G/{name}/{name}.md"
+            md.parent.mkdir(exist_ok=True)
+            md.write_text(f"# {name}\n\n## См. также\n\n- [A](../tip-a/tip-a.md)\n", encoding="utf-8")
+        materials = list(cc.material_dirs())
+        path = self.root / ".see-also-exclusions"
+
+        def candidates():
+            result = cc.find_see_also_candidates(materials, min_score=5.0, limit=1)
+            return [title for _, _, group in result for _, title, _ in group]
+
+        self.assertEqual(candidates(), ["tip-b"])
+        path.write_text("# причина\n\ntip-b | tip-a # проверено\n", encoding="utf-8-sig")
+        self.assertEqual(candidates(), ["tip-c"])
+        for name in ("tip-a", "tip-b"):
+            # При нулевом пороге видны все пары, кроме уже связанных и исключённых.
+            direct = cc.find_see_also_candidates(
+                materials, only_missing=False, target_filter=name, min_score=0,
+            )
+            reverse = cc.find_reverse_see_also_for_new_tips(
+                materials, target_filter=name, min_score=0,
+            )
+            self.assertEqual([title for _, title, _ in direct[0][2]], ["tip-c"])
+            expected = [] if name == "tip-a" else ["tip-c"]
+            self.assertEqual([r[1] for _, _, group in reverse for r in group], expected)
+        reverse = cc.find_reverse_see_also_for_new_tips(
+            materials, new_tip_paths={self.root / "tips/G/tip-b/tip-b.md"}, min_score=5.0,
+        )
+        self.assertEqual(reverse, [])
+        path.write_text("# tip-b | tip-a\n", encoding="utf-8")
+        self.assertEqual(candidates(), ["tip-b"])
+
+    def test_exclusions_report_bad_lines_and_keep_valid_pairs(self):
+        (self.root / ".see-also-exclusions").write_text(
+            "tip-a | tip-b\ntip-b | tip-a\ntip-a | tip-a\ntip-a | art-1\ntip-a |\ntip-a tip-b\n",
+            encoding="utf-8",
+        )
+        warnings = []
+        pairs = cc.load_see_also_exclusions(list(cc.material_dirs()), warnings)
+        a, b = [(self.root / f"tips/G/{name}/{name}.md").resolve() for name in ("tip-a", "tip-b")]
+        self.assertEqual(pairs, {(a, b), (b, a)})
+        self.assertEqual([w.split(":")[1] for w in warnings], ["2", "3", "4", "5", "6"])
+        self.assertIn("art-1", warnings[2])
+
     def test_reverse_see_also_checks_existing_tips_even_with_see_also(self):
         art = self.root / "articles/G/art-rare/art-rare.md"
         art.parent.mkdir(parents=True, exist_ok=True)
