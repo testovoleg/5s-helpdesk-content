@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T10:32:30+03:00",
+  "generated_at": "2026-12-16T10:47:26+03:00",
   "count": 700,
   "sections": {
     "tips": [
@@ -919,7 +919,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Интерфейс 5S LINK v2",
       "file": "interfeys-5s-link-v2.md",
       "id": "interfeys-5s-link-v2",
-      "sha": "58a2dd47c7547a563501b24bda1714cb657551af",
+      "sha": "8078d9451ca619e3337044f99dfe39f5e6348d57",
       "title": "Интерфейс 5S LINK v2",
       "type": "articles",
       "order": 0,
