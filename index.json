@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:22:34+03:00",
+  "generated_at": "2026-12-16T08:52:01+03:00",
   "count": 700,
   "sections": {
     "tips": [
@@ -1785,7 +1785,7 @@
       "path": "tips/5S AUTO/Маркировка/Не проходит проверка кода маркировки в разрешительном режиме",
       "file": "ne-prohodit-proverka-koda-markirovki-v-razreshitelnom-rezhime.md",
       "id": "ne-prohodit-proverka-koda-markirovki-v-razreshitelnom-rezhime",
-      "sha": "3bd464ac745346389af4773170142e1e41812c09",
+      "sha": "24cb8a033e7891a3c463782b229f49af5db6d0e4",
       "title": "Не проходит проверка кода маркировки в разрешительном режиме",
       "type": "tips",
       "order": 10,
@@ -15393,7 +15393,7 @@
       "path": "tips/Оборудование/Кассы ККМ/Ошибка при печати чека с маркировкой",
       "file": "oshibka-pri-pechati-cheka-s-markirovkoy.md",
       "id": "oshibka-pri-pechati-cheka-s-markirovkoy",
-      "sha": "7a663790ebdaef048f747ee00ffacd7aa1be3462",
+      "sha": "96d0169bb51fb2815a58aa47340d57a6ba0d0894",
       "title": "Ошибка при печати чека с маркировкой",
       "type": "tips",
       "order": 0,
