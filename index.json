@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T09:10:50+03:00",
+  "generated_at": "2026-12-17T09:24:12+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -811,7 +811,7 @@
       "path": "articles/5S AUTO/Внешние обработки/Работа с внешними обработками",
       "file": "rabota-s-vneshnimi-obrabotkami.md",
       "id": "rabota-s-vneshnimi-obrabotkami",
-      "sha": "34b22679d043356ebc99774d5b72cf9e5f3bcfe2",
+      "sha": "7d3bd153150200669fcfaa59409d9e72553a09f7",
       "title": "Работа с внешними обработками",
       "type": "articles",
       "order": 0,
@@ -836,7 +836,7 @@
       "path": "tips/5S AUTO/Администрирование/Как обновить внешнюю обработку",
       "file": "kak-obnovit-vneshnyuyu-obrabotku.md",
       "id": "kak-obnovit-vneshnyuyu-obrabotku",
-      "sha": "0bed0575695c968d59d160d5e1a725faef65a698",
+      "sha": "8de36c06d773305649c8b1f4016bb9c8f0b7ad2d",
       "title": "Как обновить внешнюю обработку для ЭДО",
       "type": "tips",
       "order": 0,
