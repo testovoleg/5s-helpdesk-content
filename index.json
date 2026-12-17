@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T10:18:08+03:00",
+  "generated_at": "2026-12-17T10:31:28+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -836,7 +836,7 @@
       "path": "tips/5S AUTO/Администрирование/Как обновить внешнюю обработку",
       "file": "kak-obnovit-vneshnyuyu-obrabotku.md",
       "id": "kak-obnovit-vneshnyuyu-obrabotku",
-      "sha": "81e294b1cf151d7310b37a1765615c9e9b1e51e8",
+      "sha": "dd1bf4621d30ce596efffdace162288dfa4f6a97",
       "title": "Как обновить внешнюю обработку для ЭДО",
       "type": "tips",
       "order": 0,
@@ -2890,7 +2890,7 @@
       "path": "tips/5S AUTO/Администрирование/Как добавить обработку другим пользователям",
       "file": "kak-dobavit-obrabotku-drugim-polzovatelyam.md",
       "id": "kak-dobavit-obrabotku-drugim-polzovatelyam",
-      "sha": "1b710658317220f61a4da122e25650efef2b3178",
+      "sha": "a95475a2307de119cec1282a85553f3669139042",
       "title": "Как добавить обработку другим пользователям",
       "type": "tips",
       "order": 1,
