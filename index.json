@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T10:32:21+03:00",
+  "generated_at": "2026-12-17T10:44:56+03:00",
   "count": 687,
   "sections": {
     "tips": [
@@ -811,7 +811,7 @@
       "path": "tips/5S AUTO/Администрирование/Как обновить внешнюю обработку",
       "file": "kak-obnovit-vneshnyuyu-obrabotku.md",
       "id": "kak-obnovit-vneshnyuyu-obrabotku",
-      "sha": "80168042b795ade7c75ebe461fedac1e5d8a4306",
+      "sha": "c90938d02246f5367eec803edca4c27c5e240941",
       "title": "Как обновить внешнюю обработку для ЭДО",
       "type": "tips",
       "order": 0,
