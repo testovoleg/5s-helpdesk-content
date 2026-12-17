@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T10:44:56+03:00",
-  "count": 687,
+  "generated_at": "2026-12-17T18:06:12+03:00",
+  "count": 688,
   "sections": {
     "tips": [
       {
@@ -353,7 +353,7 @@
                 "path": "articles/5S AUTO/Администрирование и настройка системы/Исправление ошибок версий",
                 "id": "ispravlenie-oshibok-versiy",
                 "uuid": "c6388733-06cc-40fb-8edc-59e46bea9321",
-                "order": 26
+                "order": 27
               }
             ]
           },
@@ -808,10 +808,35 @@
   },
   "materials": [
     {
+      "path": "articles/5S AUTO/Внешние обработки/Работа с внешними обработками",
+      "file": "rabota-s-vneshnimi-obrabotkami.md",
+      "id": "rabota-s-vneshnimi-obrabotkami",
+      "sha": "4758d0996942a288dea06799ddef8ab8e1b5cb31",
+      "title": "Подключение и обновление внешних обработок",
+      "type": "articles",
+      "order": 0,
+      "updated_at": "2026-12-17",
+      "date_kind": "created",
+      "added_at": "2026-12-17T18:06:09+03:00",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "kind": "created"
+        }
+      ],
+      "reading_time": 8,
+      "also_in": [
+        {
+          "path": "articles/5S AUTO/Администрирование и настройка системы",
+          "order": 26
+        }
+      ]
+    },
+    {
       "path": "tips/5S AUTO/Администрирование/Как обновить внешнюю обработку",
       "file": "kak-obnovit-vneshnyuyu-obrabotku.md",
       "id": "kak-obnovit-vneshnyuyu-obrabotku",
-      "sha": "c90938d02246f5367eec803edca4c27c5e240941",
+      "sha": "38c72df8a2c717e8d445ebe06a7e6c490ec6973e",
       "title": "Как обновить внешнюю обработку для ЭДО",
       "type": "tips",
       "order": 0,
