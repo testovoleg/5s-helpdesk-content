@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T14:18:24+03:00",
+  "generated_at": "2026-12-17T14:49:46+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -811,7 +811,7 @@
       "path": "articles/5S AUTO/Внешние обработки/Работа с внешними обработками",
       "file": "rabota-s-vneshnimi-obrabotkami.md",
       "id": "rabota-s-vneshnimi-obrabotkami",
-      "sha": "6cd48e7f821ef680e4986a10d7f56c3ff4db69b7",
+      "sha": "611429503f623ab546b302780ace556a0a3f6b24",
       "title": "Работа с внешними обработками",
       "type": "articles",
       "order": 0,
@@ -824,7 +824,7 @@
           "kind": "created"
         }
       ],
-      "reading_time": 7,
+      "reading_time": 8,
       "also_in": [
         {
           "path": "articles/5S AUTO/Администрирование и настройка системы",
