@@ -4,6 +4,8 @@
 
 <sub>Тикет: https://support.5systems.ru/ru/ticket/list/filter/id/1/ticket/22998/ (UYN-46938)</sub>
 
+###### *Опубликовано 16.12.2026: [https://kb.5systems.ru/tips/5s-auto/administrirovanie/kak-obnovit-vneshnyuyu-obrabotku](https://kb.5systems.ru/tips/5s-auto/administrirovanie/kak-obnovit-vneshnyuyu-obrabotku)*
+
 ## Вопрос
 
 Как обновить обработку Контур.Диадок или СБИС (Saby) в 5S AUTO?
