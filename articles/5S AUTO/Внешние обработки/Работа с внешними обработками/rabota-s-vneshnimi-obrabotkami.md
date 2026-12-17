@@ -1,6 +1,8 @@
 # Подключение и обновление внешних обработок
 
-<table><tr><td><b>Время чтения:</b> 8 мин.</td><td><b>Создано:</b> 16.12.2026</td></tr></table>
+<table><tr><td><b>Время чтения:</b> 8 мин.</td><td><b>Создано:</b> 17.12.2026</td></tr></table>
+
+###### *Опубликовано 17.12.2026: [https://kb.5systems.ru/articles/5s-auto/vneshnie-obrabotki/rabota-s-vneshnimi-obrabotkami](https://kb.5systems.ru/articles/5s-auto/vneshnie-obrabotki/rabota-s-vneshnimi-obrabotkami)*
 
 <sub>Тикет: https://support.5systems.ru/ru/ticket/list/filter/id/1/ticket/22998/ (UYN-46938)</sub>
 
