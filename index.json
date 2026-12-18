@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T16:59:29+03:00",
-  "count": 689,
+  "generated_at": "2026-12-18T17:14:21+03:00",
+  "count": 690,
   "sections": {
     "tips": [
       {
@@ -808,6 +808,24 @@
   },
   "materials": [
     {
+      "path": "tips/5S AUTO/Маркировка/Как продавать автолампы поштучно, если на упаковке один код маркировки",
+      "file": "kak-prodavat-avtolampy-poshtuchno-esli-na-upakovke-odin-kod-markirovki.md",
+      "id": "kak-prodavat-avtolampy-poshtuchno-esli-na-upakovke-odin-kod-markirovki",
+      "sha": "555dfd592e7a40d5e46461b81dccf713e509073b",
+      "title": "Как продавать автолампы поштучно, если код маркировки один на всю коробку",
+      "type": "tips",
+      "order": 2,
+      "updated_at": "2026-12-18",
+      "date_kind": "created",
+      "added_at": "2026-12-18T17:14:18+03:00",
+      "history": [
+        {
+          "date": "2026-12-18",
+          "kind": "created"
+        }
+      ]
+    },
+    {
       "path": "articles/5S AUTO/Администрирование и настройка системы/Подключение внешних печатных форм/Настройка внешних печатных форм",
       "file": "nastroyka-vneshnikh-pechatnykh-form.md",
       "id": "nastroyka-vneshnikh-pechatnykh-form",
@@ -876,7 +894,7 @@
       "sha": "6c84b01ffeeb27178e03a3f787e8304e8aefe338",
       "title": "Не пробивается чек с маркированным товаром — ошибка «Несоответствие типов»",
       "type": "tips",
-      "order": 6,
+      "order": 7,
       "updated_at": "2026-12-15",
       "date_kind": "created",
       "added_at": "2026-12-15T17:18:38+03:00",
@@ -894,7 +912,7 @@
       "sha": "0a62eb01005569bd65928b74e8623c00e7891d33",
       "title": "При частичной продаже масла списалась вся бочка. Как вернуть код в оборот?",
       "type": "tips",
-      "order": 10,
+      "order": 11,
       "updated_at": "2026-12-15",
       "date_kind": "updated",
       "added_at": "2026-12-11T09:24:16+03:00",
@@ -1214,7 +1232,7 @@
       "sha": "172ad7243511145bf78958a97763a90654c5e6d8",
       "title": "Не обновляется токен Честного знака после переезда на другой сервер",
       "type": "tips",
-      "order": 4,
+      "order": 5,
       "updated_at": "2026-11-19",
       "date_kind": "created",
       "added_at": "2026-11-19T15:47:28+03:00",
@@ -1325,7 +1343,7 @@
       "also_in": [
         {
           "path": "tips/5S AUTO/Маркировка",
-          "order": 2
+          "order": 3
         }
       ]
     },
@@ -1376,7 +1394,7 @@
       "sha": "66a10209532a01210fd00f43693122b6a10bc00d",
       "title": "Не обнаружено доступных интеграций для работы с Честным знаком",
       "type": "tips",
-      "order": 3,
+      "order": 4,
       "updated_at": "2026-11-05",
       "date_kind": "created",
       "added_at": "2026-11-05T10:07:16+03:00",
@@ -1416,7 +1434,7 @@
       "sha": "cc7a16c1e07c43e98e09f977dc5200a7fdc6114d",
       "title": "Не подписывается токен Честного знака (сертификат не найден в личном хранилище)",
       "type": "tips",
-      "order": 5,
+      "order": 6,
       "updated_at": "2026-11-05",
       "date_kind": "updated",
       "added_at": "2026-11-02T16:54:35+03:00",
@@ -1600,7 +1618,7 @@
       "sha": "222dcdfacd15275ca447eb8da021b83bb222f152",
       "title": "Не проходит проверка кода маркировки в разрешительном режиме",
       "type": "tips",
-      "order": 9,
+      "order": 10,
       "updated_at": "2026-12-15",
       "date_kind": "updated",
       "added_at": "2026-10-21T12:54:05+03:00",
@@ -2373,7 +2391,7 @@
       "sha": "be2bc13d4036973b65b8e1ebf65d3cb8fbac1888",
       "title": "Не проходит проверка кода маркировки",
       "type": "tips",
-      "order": 8,
+      "order": 9,
       "updated_at": "2026-09-24",
       "date_kind": "created",
       "added_at": "2026-09-24T15:39:36+03:00",
@@ -2472,7 +2490,7 @@
       "sha": "741d75abe6c2c905a6f8729f5d589dfde17bd7f8",
       "title": "Не проводится документ с маркированным товаром",
       "type": "tips",
-      "order": 7,
+      "order": 8,
       "updated_at": "2026-09-22",
       "date_kind": "created",
       "added_at": "2026-09-22T14:30:51+03:00",
