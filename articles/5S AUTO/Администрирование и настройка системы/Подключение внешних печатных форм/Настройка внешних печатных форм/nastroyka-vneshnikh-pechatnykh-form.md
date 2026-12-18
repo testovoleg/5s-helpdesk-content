@@ -1,6 +1,8 @@
 # Настройка внешних печатных форм
 
-<table><tr><td><b>Время чтения:</b> 8 мин.</td><td><b>Создано:</b> 03.12.2026</td></tr></table>
+<table><tr><td><b>Время чтения:</b> 8 мин.</td><td><b>Создано:</b> 18.12.2026</td></tr></table>
+
+###### *Опубликовано 18.12.2026: [https://kb.5systems.ru/articles/5s-auto/administrirovanie-i-nastroyka-sistemy/nastroyka-vneshnikh-pechatnykh-form](https://kb.5systems.ru/articles/5s-auto/administrirovanie-i-nastroyka-sistemy/nastroyka-vneshnikh-pechatnykh-form)*
 
 ## Содержание
 
