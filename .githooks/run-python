@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Не читать список отправляемых ссылок из stdin при выборе Python.
+for candidate in "${GIT_HOOK_PYTHON:-}" "$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe" python3 python py; do
+  [[ -n "$candidate" ]] || continue
+  if "$candidate" -c 'import sys; sys.exit(sys.version_info < (3, 10))' </dev/null >/dev/null 2>&1; then
+    exec "$candidate" -X utf8 .scripts/git-hooks.py "$1"
+  fi
+done
+echo "$1: нужен Python 3.10 или новее. Задайте путь к нему в GIT_HOOK_PYTHON." >&2
+exit 1

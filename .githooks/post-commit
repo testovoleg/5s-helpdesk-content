@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+[[ -f "$(git rev-parse --absolute-git-dir)/5s-generated.json" ]] || exit 0
+exec bash .githooks/run-python post-commit
