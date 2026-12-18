@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T09:16:35+03:00",
-  "count": 688,
+  "generated_at": "2026-12-18T14:19:59+03:00",
+  "count": 689,
   "sections": {
     "tips": [
       {
@@ -808,10 +808,29 @@
   },
   "materials": [
     {
+      "path": "articles/5S AUTO/Администрирование и настройка системы/Подключение внешних печатных форм/Настройка внешних печатных форм",
+      "file": "nastroyka-vneshnikh-pechatnykh-form.md",
+      "id": "nastroyka-vneshnikh-pechatnykh-form",
+      "sha": "12ff3588368d4160cb33a0cb7796fe5a44cbe77f",
+      "title": "Настройка внешних печатных форм",
+      "type": "articles",
+      "order": 0,
+      "updated_at": "2026-12-18",
+      "date_kind": "created",
+      "added_at": "2026-12-18T14:19:56+03:00",
+      "history": [
+        {
+          "date": "2026-12-18",
+          "kind": "created"
+        }
+      ],
+      "reading_time": 8
+    },
+    {
       "path": "articles/5S AUTO/Внешние обработки/Работа с внешними обработками",
       "file": "rabota-s-vneshnimi-obrabotkami.md",
       "id": "rabota-s-vneshnimi-obrabotkami",
-      "sha": "4c699bdd9ff8c34912a7145fb9d6417ccb7eac5a",
+      "sha": "3a55f280fec363ee4c612a1760cf37b1b1bf7a60",
       "title": "Подключение и обновление внешних обработок",
       "type": "articles",
       "order": 0,
@@ -1486,7 +1505,7 @@
       "path": "tips/5S AUTO/Администрирование/Как скрыть лишнюю печатную форму в списке",
       "file": "kak-skryt-lishnyuyu-pechatnuyu-formu-v-spiske.md",
       "id": "kak-skryt-lishnyuyu-pechatnuyu-formu-v-spiske",
-      "sha": "288b81f06ad9097c3b91fcbd7db9a4af086a07c0",
+      "sha": "0a962bbac68bedddf0b967f524d4a61c82d59a8c",
       "title": "Как скрыть лишнюю печатную форму в списке",
       "type": "tips",
       "order": 1,
@@ -8094,10 +8113,10 @@
       "path": "articles/5S AUTO/Администрирование и настройка системы/Подключение внешних печатных форм/Печать диагностической анкеты",
       "file": "podklyuchenie-vneshney-pechatnoy-formy-pechat-diagnosticheskoy-ankety.md",
       "id": "podklyuchenie-vneshney-pechatnoy-formy-pechat-diagnosticheskoy-ankety",
-      "sha": "73462e30d02d7b09d1017384c14f43ec5773559f",
+      "sha": "20a46efca152cbaa3252210b1be23eccbb5cbb16",
       "title": "Подключение внешней печатной формы \"Печать диагностической анкеты\"",
       "type": "articles",
-      "order": 1,
+      "order": 2,
       "updated_at": "2022-07-11",
       "date_kind": "updated",
       "added_at": "2026-09-08T11:38:17+03:00",
@@ -8113,10 +8132,10 @@
       "path": "articles/5S AUTO/Администрирование и настройка системы/Подключение внешних печатных форм/Печать корзины",
       "file": "podklyuchenie-vneshney-pechatnoy-formy-pechat-korziny.md",
       "id": "podklyuchenie-vneshney-pechatnoy-formy-pechat-korziny",
-      "sha": "2bb46f36d85176461287165ad6a19a6f1c51659a",
+      "sha": "72808cd18ccf592561bb3926eba38033d52bc378",
       "title": "Подключение внешней печатной формы \"Печать корзины\"",
       "type": "articles",
-      "order": 0,
+      "order": 1,
       "updated_at": "2022-07-11",
       "date_kind": "updated",
       "added_at": "2026-09-08T11:38:17+03:00",
@@ -12378,7 +12397,7 @@
       "path": "articles/5S AUTO/Автосервис/Подключение внешней печатной формы Печать рекомендаций",
       "file": "podklyuchenie-vneshney-pechatnoy-formy-pechat-rekomendaciy.md",
       "id": "podklyuchenie-vneshney-pechatnoy-formy-pechat-rekomendaciy",
-      "sha": "eb38e6489487980bc8f22ac093580fc0db6fe07f",
+      "sha": "504bd5469202795e7d060f1ffbcbeaa1eb43584e",
       "title": "Подключение внешней печатной формы «Печать рекомендаций»",
       "type": "articles",
       "order": 6,
@@ -12399,7 +12418,7 @@
       "also_in": [
         {
           "path": "articles/5S AUTO/Администрирование и настройка системы/Подключение внешних печатных форм",
-          "order": 2
+          "order": 3
         }
       ]
     },
