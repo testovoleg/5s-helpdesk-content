@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T13:23:56+03:00",
+  "generated_at": "2026-12-18T13:53:26+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -1180,7 +1180,7 @@
       "path": "articles/5S AUTO/Администрирование и настройка системы/Подключение внешних печатных форм/Настройка внешних печатных форм",
       "file": "nastroyka-vneshnikh-pechatnykh-form.md",
       "id": "nastroyka-vneshnikh-pechatnykh-form",
-      "sha": "8c814c93774389bad2bdd056be7f01256839ba90",
+      "sha": "3a51ca9a3f79f4acbfd84ceb3acd1a98893e8285",
       "title": "Настройка внешних печатных форм",
       "type": "articles",
       "order": 3,
