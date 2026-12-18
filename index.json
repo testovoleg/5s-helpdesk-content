@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T09:10:27+03:00",
+  "generated_at": "2026-12-18T09:13:12+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -811,7 +811,7 @@
       "path": "articles/5S AUTO/Внешние обработки/Работа с внешними обработками",
       "file": "rabota-s-vneshnimi-obrabotkami.md",
       "id": "rabota-s-vneshnimi-obrabotkami",
-      "sha": "7e00fff6480ec20fb1073e88b7f48a03bc3668d1",
+      "sha": "1683478ab7e92d2f7ffae65b0e5b0a48bf260be0",
       "title": "Подключение и обновление внешних обработок",
       "type": "articles",
       "order": 0,
