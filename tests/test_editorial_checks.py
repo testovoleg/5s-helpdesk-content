@@ -1,0 +1,87 @@
+"""Парные примеры для замечаний аудита и ошибок, которые нельзя скрывать."""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".scripts"))
+from hook_checks import layout, publication
+from review import audit
+
+
+def notes(text):
+    return audit(text + "\n\n**Теги:** тест")[1]
+
+
+class EditorialChecks(unittest.TestCase):
+    def test_release_and_internal(self):
+        release = "🛠️ Также в релиз вошел ряд небольших усовершенствований."
+        for line, blocked in [(release, False), ("🛠 Обновили справочник", False),
+                              ("> 🛠️ Комментарий для черновика: проверить", True),
+                              ("Комментарий для черновика: сверить", True),
+                              ("🛠 Проверить настройки", True),
+                              ("<!-- TODO: заменить -->", True),
+                              ("<!-- Для редакции. Нужен новый снимок. -->", True),
+                              ("<sub>Источник: пример</sub>", True),
+                              ("<sub>Тикет: пример</sub>", True),
+                              ("[Тема](https://kb.5systems.ru/tips/a)", True),
+                              ("```\n🛠 Комментарий для черновика\n```", False)]:
+            with self.subTest(line=line):
+                text = line + "\n\n**Теги:** тест"
+                self.assertEqual(bool(audit(text, publish=True)[0]), blocked)
+                self.assertEqual(bool(list(publication(text, "a.md", set()))), blocked)
+
+    def test_legend_and_action(self):
+        legend = "Значок показывает направление: зеленый плюс – поступление, красный минус – списание."
+        self.assertFalse(notes(legend))
+        for action in ("Нажмите зелёный плюс.", "Нажмите на зеленый плюс.", "Дата ведения ведения учета."):
+            self.assertTrue(notes(legend + " " + action))
+
+    def test_auxiliary_cell(self):
+        one = '<table border="0"><tr><td>\n\n```\nhttps://example.org/a\n```\n\n</td></tr></table>'
+        self.assertFalse(notes(one))
+        self.assertTrue(notes(one.replace("</table>", "")))
+        self.assertTrue(notes(one.replace("https://example.org/a", "Значение")))
+        self.assertTrue(notes(one.replace("</td>", "</td><td>Значение</td>")))
+        more = one + "\n<table><tr><th>А</th><td>1</td></tr></table>"
+        self.assertTrue(notes(more))
+        self.assertTrue(list(layout(more)))
+
+    def test_real_table_after_header(self):
+        t = "# Текст\n\n<table><tr><td>Создано: вчера</td></tr></table>\n\n|А|Б|\n|---|---|\n|1|2|"
+        self.assertEqual(len(list(layout(t))), 1)
+        self.assertEqual(len(notes(t)), 1)
+
+    def test_visible_caption_keeps_punctuation_and_link_destination(self):
+        text = "## Содержание\n- [1\\) Ввод\u00a0данных](#1-ввод-данных)\n## 1) Ввод данных"
+        self.assertFalse(notes(text))
+        self.assertFalse(list(layout(text)))
+        for altered in ("1. Ввод данных", "1) ввод данных", "1) Ввод сведений"):
+            wrong = text.replace("1\\) Ввод\u00a0данных", altered)
+            self.assertTrue(notes(wrong))
+            self.assertTrue(list(layout(wrong)))
+        self.assertTrue(notes(text.replace("#1-ввод", "#другой-ввод")))
+
+    def test_nonstandard_list_and_wrong_child(self):
+        text = "## Содержание\n[Раздел](#раздел)\n- 1\\. [Шаг](#шаг)\n## Раздел\n### Шаг"
+        self.assertFalse(notes(text))
+        self.assertTrue(notes(text.replace("[Шаг]", "[Ошибка]")))
+        self.assertTrue(notes(text.replace("### Шаг", "#### Шаг")))
+
+    def test_explicit_anchor_and_typo(self):
+        t = '## Содержание\n- [Тема](#тема)\n  - [Поле](#field)\n## Тема\n<a id="field"></a>\nПоле'
+        self.assertFalse(notes(t))
+        self.assertTrue(notes(t.replace("#field", "#other")))
+        self.assertTrue(notes(t.replace("[Тема]", "[Другое]")))
+
+    def test_missing_nested_and_duplicate(self):
+        t = "## Содержание\n- [А](#а)\n## А\n### Б\n#### В"
+        self.assertTrue(any("H3" in x for x in notes(t)))
+        self.assertTrue(any("Охват" in x and "H4" in x for x in notes(t)))
+        self.assertTrue(notes(t.replace("## А", "- [А](#а)\n## А")))
+        self.assertTrue(any("якорь" in s for s in notes("# А\n" + t)))
+
+    def test_shifted_levels(self):
+        t = "## Содержание\n- [А](#а)\n   - [Б](#б)\n#### А\n##### Б"
+        self.assertEqual(len(notes(t)), 1)
+        self.assertTrue(list(layout(t)))
+        self.assertTrue(any("вложенность" in x for x in notes(t.replace("##### Б", "#### Б"))))
