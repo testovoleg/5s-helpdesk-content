@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T13:53:26+03:00",
+  "generated_at": "2026-12-18T13:57:49+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -811,7 +811,7 @@
       "path": "articles/5S AUTO/Внешние обработки/Работа с внешними обработками",
       "file": "rabota-s-vneshnimi-obrabotkami.md",
       "id": "rabota-s-vneshnimi-obrabotkami",
-      "sha": "1683478ab7e92d2f7ffae65b0e5b0a48bf260be0",
+      "sha": "d5fbbe3737a3e4cb9be7e45d51665238f0d5fbcf",
       "title": "Подключение и обновление внешних обработок",
       "type": "articles",
       "order": 0,
@@ -1180,7 +1180,7 @@
       "path": "articles/5S AUTO/Администрирование и настройка системы/Подключение внешних печатных форм/Настройка внешних печатных форм",
       "file": "nastroyka-vneshnikh-pechatnykh-form.md",
       "id": "nastroyka-vneshnikh-pechatnykh-form",
-      "sha": "3a51ca9a3f79f4acbfd84ceb3acd1a98893e8285",
+      "sha": "2efd667841863c93946c3edafe2cd526e46481d4",
       "title": "Настройка внешних печатных форм",
       "type": "articles",
       "order": 3,
