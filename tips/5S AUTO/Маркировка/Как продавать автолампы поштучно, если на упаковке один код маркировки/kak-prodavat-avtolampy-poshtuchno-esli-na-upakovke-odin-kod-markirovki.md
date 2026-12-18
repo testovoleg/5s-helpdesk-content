@@ -2,9 +2,9 @@
 
 <table><tr><td><b>Создано:</b> 15.12.2026</td></tr></table>
 
-<sub>Черновик обновлен: 18.12.2026</sub>
-
 <sub>Тикет: https://support.5systems.ru/ru/ticket/list/filter/id/89/ticket/24978 (DHV-04797)</sub>
+
+###### *Опубликовано 18.12.2026: [https://kb.5systems.ru/tips/5s-auto/markirovka/kak-prodavat-avtolampy-poshtuchno-esli-na-upakovke-odin-kod-markirovki](https://kb.5systems.ru/tips/5s-auto/markirovka/kak-prodavat-avtolampy-poshtuchno-esli-na-upakovke-odin-kod-markirovki)*
 
 ## Вопрос
 

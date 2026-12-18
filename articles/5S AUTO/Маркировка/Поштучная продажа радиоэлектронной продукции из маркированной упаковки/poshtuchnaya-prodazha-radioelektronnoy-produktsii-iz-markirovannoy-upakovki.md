@@ -26,6 +26,8 @@
 
 В [примере «Честного знака»](https://markirovka.ru/community/markirovka-radioelektronnoy-produktsii/markirovka-radioelektroniki-otvety-na-glavnye-voprosy) магазин принял коробку из 10 ламп с одним кодом. После «Фасовки» на складе остаются все 10 ламп. Уже первую продают без кода коробки.
 
+Порядок действий в 5S AUTO показан в [совете об автолампах](https://kb.5systems.ru/tips/5s-auto/markirovka/kak-prodavat-avtolampy-poshtuchno-esli-na-upakovke-odin-kod-markirovki).
+
 > [!IMPORTANT]
 > «Фасовка» подходит для товаров из [раздела I перечня радиоэлектронной продукции](https://www.consultant.ru/document/cons_doc_LAW_520196/90c8fb9b9f132fd761cd66409a24c565d9b19e2a/) с переменной характеристикой **«Количество»** в карточке товара в «Честном знаке».
 

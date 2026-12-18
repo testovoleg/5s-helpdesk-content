@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T17:08:40+03:00",
+  "generated_at": "2026-12-18T17:20:55+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -858,7 +858,7 @@
       "path": "articles/5S AUTO/Маркировка/Поштучная продажа радиоэлектронной продукции из маркированной упаковки",
       "file": "poshtuchnaya-prodazha-radioelektronnoy-produktsii-iz-markirovannoy-upakovki.md",
       "id": "poshtuchnaya-prodazha-radioelektronnoy-produktsii-iz-markirovannoy-upakovki",
-      "sha": "db6c5b2d3f3bbc4e8d6d42a817ea72848940a9a4",
+      "sha": "733e1f6f6ec6e9abd40ce7becec88b9e698a5655",
       "title": "Поштучная продажа радиоэлектронной продукции из маркированной упаковки",
       "type": "articles",
       "order": 4,
@@ -895,7 +895,7 @@
       "path": "tips/5S AUTO/Маркировка/Как продавать автолампы поштучно, если на упаковке один код маркировки",
       "file": "kak-prodavat-avtolampy-poshtuchno-esli-na-upakovke-odin-kod-markirovki.md",
       "id": "kak-prodavat-avtolampy-poshtuchno-esli-na-upakovke-odin-kod-markirovki",
-      "sha": "e2194ff21279aa4a9a65f524b3230b327b4fa1a1",
+      "sha": "8f6d514988cb35fab9268e0b9976b512619130ad",
       "title": "Как продавать автолампы поштучно, если код маркировки один на всю коробку",
       "type": "tips",
       "order": 2,
