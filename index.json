@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T15:44:53+03:00",
+  "generated_at": "2026-12-18T16:59:29+03:00",
   "count": 689,
   "sections": {
     "tips": [
@@ -1505,17 +1505,21 @@
       "path": "tips/5S AUTO/Администрирование/Как скрыть лишнюю печатную форму в списке",
       "file": "kak-skryt-lishnyuyu-pechatnuyu-formu-v-spiske.md",
       "id": "kak-skryt-lishnyuyu-pechatnuyu-formu-v-spiske",
-      "sha": "0a962bbac68bedddf0b967f524d4a61c82d59a8c",
+      "sha": "06029fcf64123363a276936422a182c1485b0864",
       "title": "Как скрыть лишнюю печатную форму в списке",
       "type": "tips",
       "order": 1,
-      "updated_at": "2026-10-30",
-      "date_kind": "created",
+      "updated_at": "2026-12-18",
+      "date_kind": "updated",
       "added_at": "2026-10-30T09:38:03+03:00",
       "history": [
         {
           "date": "2026-10-30",
           "kind": "created"
+        },
+        {
+          "date": "2026-12-18",
+          "kind": "updated"
         }
       ]
     },
