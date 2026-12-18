@@ -430,6 +430,9 @@ def cached_updated() -> dict:
             res[m["path"]] = m["updated_at"]
             if m.get("type") and m.get("id"):
                 res[(m["type"], m["id"])] = m["updated_at"]
+                # Дата технического коммита может отличаться от даты материала.
+                # Сохраняем её для той же версии теста даже без KEEP_DATES.
+                res[(m["type"], m["id"], m.get("sha"))] = m["updated_at"]
     return res
 
 
@@ -467,8 +470,11 @@ def collect_materials() -> list[dict]:
             # Дату берем из строки "**Обновлено:**" в самой статье: ее ведет
             # .scripts/update-meta.py и не поднимает на служебных правках,
             # тогда как git любую правку файла считает изменением
+            sha = blob_sha(md_path)
             updated_at = meta.get("updated_at")
-            if not updated_at and keep_dates:
+            if not updated_at and (keep_dates or (
+                    any((parent / ".nometa").exists() for parent in md_path.parents)
+                    and prev_updated.get((root, main_file[:-3], sha)))):
                 # мелкая правка материала без даты в шапке – дату не двигаем
                 updated_at = prev_updated.get(rel) or prev_updated.get((root, main_file[:-3]))
             if not updated_at:
@@ -493,7 +499,7 @@ def collect_materials() -> list[dict]:
                 # Идентификатор материала для адреса — имя файла без .md;
                 # у разделов он лежит в .order строкой "# id: …"
                 "id": main_file[:-3],
-                "sha": blob_sha(md_path),
+                "sha": sha,
                 "title": title,
                 "type": root,
                 "order": order,

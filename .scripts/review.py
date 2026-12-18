@@ -13,7 +13,8 @@ from editorial import ROOT, checks, meta, material, status, pictures, fingerprin
 
 def audit(text, tip=False, publish=False):
     errors, notes = [], []
-    masked = checks.mask_code(text)
+    masked = re.sub(r"<!--.*?-->", lambda m: re.sub(r"[^\n]", " ", m[0]),
+                    checks.mask_code(text), flags=re.S)
     sections = checks.split_h2_sections(masked)
     headings = []
     seen = Counter()
@@ -28,11 +29,18 @@ def audit(text, tip=False, publish=False):
         names = [name for level, name, _ in headings if level == 2]
         base = ["Вопрос", "Ответ"] if "Вопрос" in names else ["Проблема", "Причина", "Решение"]
         tail = ["См. также", "Материалы для изучения", "Похожие вопросы"]
-        expected = base + [x for x in tail if x in names] + ["Теги"]
+        expected = (["Содержание"] if "Содержание" in names else []) + base + [
+            x for x in tail if x in names] + ["Теги"]
         if names != expected:
-            errors.append("Ожидаемый порядок H2 — " + " → ".join(expected))
+            for missing in (Counter(expected) - Counter(names)).elements():
+                errors.append(f"Добавьте H2 «{missing}»")
+            for extra in (Counter(names) - Counter(expected)).elements():
+                errors.append(f"Лишний H2 «{extra}»")
+            present = [x for x in expected if x in names]
+            if sorted(present, key=names.index) != present:
+                errors.append("Проверьте порядок H2 — " + " → ".join(present))
         for name in names:
-            if not sections.get(name, (0, ""))[1].strip():
+            if not sections.get(name, (0, ""))[1].strip(" \r\n\t-*"):
                 errors.append(f"Пустой раздел «{name}»")
         questions = checks.split_h2_sections(text).get("Похожие вопросы", (0, ""))[1]
         items = re.findall(r"^\s*(?:[-*+]|\d+\.)\s+(.+)", questions, re.M)

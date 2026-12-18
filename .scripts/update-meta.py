@@ -416,6 +416,13 @@ def main() -> int:
     check = "--check" in sys.argv
     # Хук: правим только файлы текущего коммита, а не все материалы
     staged_only = "--staged" in sys.argv
+    if staged_only and check and (ROOT / ".scripts" / "git_snapshot.py").exists():
+        from git_snapshot import check_staged
+        try:
+            check_staged()
+        except subprocess.CalledProcessError as exc:
+            return exc.returncode
+        return 0
 
     today = date.today()
     unpublished = load_unpublished()
