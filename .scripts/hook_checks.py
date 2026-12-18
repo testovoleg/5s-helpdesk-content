@@ -7,12 +7,9 @@ from urllib.parse import unquote, urlsplit
 from editorial import checks, meta
 from git_snapshot import article, git, paths
 from review import audit
+from editorial_checks import INTERNAL, SITE, layout_findings, mask
 
 RASTER = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".tiff", ".tif"}
-INTERNAL = re.compile(
-    r"🛠|комментарий для черновика|<sub>\s*(?:тикеты?|источник|черновик обновл[её]н)\s*:"
-    r"|^\s*\*\*(?:источник|тикеты?):\*\*|^######\s+\*?опубликовано"
-    r"|<!--.*(?:TODO|проверить|уточнить|заменить|служебный)|support\.5systems\.ru/[^\s]*ticket/", re.I)
 
 
 def image(name):
@@ -63,7 +60,7 @@ def publication(text, name, pending):
     for n, line in enumerate(lines, 1):
         if INTERNAL.search(line):
             yield n, "Уберите служебную пометку из версии для сайта", line.strip()
-        elif re.search(r"https?://kb\.5systems\.ru/", line, re.I):
+        elif SITE.search(line):
             yield n, "Замените внутренний URL относительной ссылкой для сайта", line.strip()
     for n, url, img in checks.iter_links(masked):
         if img:
@@ -76,50 +73,10 @@ def publication(text, name, pending):
 
 
 def layout(text):
-    """Строгая проверка простых таблиц и однозначно сопоставимых оглавлений."""
-    masked = checks.mask_code(text)
-    masked = re.sub(r"<!--.*?-->", lambda m: re.sub(r"[^\n]", " ", m[0]), masked, flags=re.S)
-    lines = masked.splitlines()
-    depth = 0
-    for i, line in enumerate(lines):
-        if re.search(r"<div\b", line, re.I):
-            depth += 1
-        if not depth and i and "|" in lines[i-1] and re.fullmatch(
-                r"\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*", line):
-            yield i, "Добавьте обёртку div вокруг таблицы", lines[i-1].strip()
-        if not depth and re.match(r"^\s*<table\b", line, re.I) and i > 2:
-            block = "\n".join(lines[i:]).split("</table>", 1)[0]
-            if "<th" in block.lower() and not re.search("Время чтения|Время прохождения", block):
-                yield i+1, "Добавьте обёртку div вокруг таблицы", line.strip()
-        if "</div>" in line:
-            depth = max(depth-1, 0)
-    sections = checks.split_h2_sections(masked)
-    if "Содержание" not in sections:
-        return
-    start, body = sections["Содержание"]
-    links = []
-    for n, line in enumerate(body.splitlines(), start):
-        if not line.strip():
-            continue
-        match = re.fullmatch(r"( *)(?:[-*+]|\d+\.) +\[([^\]]+)\]\(#([^)]+)\)\s*", line)
-        if not match:
-            return
-        links.append((n, len(match[1]), match[2], unquote(match[3])))
-    headings = [(len(h), name.strip()) for h, name in re.findall(r"^(#{2,5})[ \t]+(.+)$", masked, re.M)
-                if name.strip() != "Содержание"]
-    anchors = [checks.slug(title) for _, title in headings]
-    if (not links or len(anchors) != len(set(anchors)) or
-            Counter(anchors) != Counter(link[3] for link in links)):
-        return
-    levels = sorted({link[1] for link in links})
-    for i, (n, indent, label, anchor) in enumerate(links):
-        level, title = headings[anchors.index(anchor)]
-        if label != title:
-            yield n, f"Содержание — скопируйте заголовок «{title}»", anchor
-        if anchors[i] != anchor:
-            yield n, "Содержание — восстановите порядок разделов", anchor
-        if levels.index(indent) + 2 != level:
-            yield n, "Содержание — проверьте вложенность", anchor
+    """Блокировать только однозначные нарушения."""
+    for row, message, key, strict in layout_findings(text, mask(text)):
+        if strict:
+            yield row, message, key
 
 
 def check_materials(folder, base, changed, target=None):
@@ -140,7 +97,9 @@ def check_materials(folder, base, changed, target=None):
             tip = name.startswith("tips/")
             findings, notes = audit(text, tip)
             prior_layout = Counter((msg, key) for _, msg, key in layout(previous))
+            blocking = set()
             for n, msg, key in layout(text):
+                blocking.add(f"{n} · {msg}")
                 if prior_layout[msg, key]:
                     prior_layout[msg, key] -= 1
                     print(f"РАНЕЕ {name}:{n}: {msg}")
@@ -159,7 +118,7 @@ def check_materials(folder, base, changed, target=None):
                     errors.append(detail)
             if target is None:
                 for note in notes:
-                    if not re.search(r"Проверьте термин|🛠|Комментарий для черновика|<sub>Тикет", note):
+                    if note not in blocking and not INTERNAL.search(note) and "Проверьте термин" not in note:
                         print(f"СВЕРИТЬ {name}:{note}")
                 minutes = meta.current_reading(text)
                 estimate = meta.estimate_minutes(text)
