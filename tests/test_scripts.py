@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import json
 import shutil
 import subprocess
 import sys
@@ -230,6 +231,115 @@ class IndexContentTest(unittest.TestCase):
 
     def test_non_dict_is_not_equal(self):
         self.assertFalse(gi.same_content([], {"count": 1}))
+
+    def test_borrowed_order_is_independent_of_directory_traversal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            (root / "tips/Main/Tip").mkdir(parents=True)
+            files = []
+            for section, prefix in [("Z", "First\n"), ("A", "")]:
+                order = root / "tips" / section / ".order"
+                order.parent.mkdir()
+                order.write_text(prefix + "../Main/Tip\n", encoding="utf-8")
+                files.append(order)
+            with mock.patch.multiple(gi, ROOT=root, CONTENT_ROOTS=("tips",)), \
+                    mock.patch.object(Path, "rglob", return_value=files):
+                self.assertEqual(gi.collect_borrowed(), {"tips/Main/Tip": [
+                    {"path": "tips/A", "order": 0}, {"path": "tips/Z", "order": 1},
+                ]})
+
+
+class IndexStructureTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.index = self.root / "index.json"
+        scripts = self.root / ".scripts"
+        scripts.mkdir()
+        for name in ("generate-index.py", "check-content.py"):
+            shutil.copyfile(ROOT / ".scripts" / name, scripts / name)
+
+    def run_script(self, script, *flags, code=0):
+        result = subprocess.run([sys.executable, "-X", "utf8", ".scripts/" + script, *flags],
+                                cwd=self.root, capture_output=True, encoding="utf-8")
+        output = result.stdout + result.stderr
+        self.assertNotIn("Traceback", output)
+        self.assertEqual(result.returncode, code, output)
+        return output
+
+    def test_invalid_index_is_reported_without_overwriting_it(self):
+        for raw in ("[", "[]", "null", "{}", '{"materials": null}', '{"materials": [42]}'):
+            with self.subTest(raw=raw):
+                self.index.write_text(raw, encoding="utf-8")
+                for flags in (("--check",), ()):
+                    output = self.run_script("generate-index.py", *flags, code=1)
+                    self.assertIn("index.json", output)
+                    self.assertEqual(self.index.read_text(encoding="utf-8"), raw)
+
+    def test_invalid_nested_fields_are_identified(self):
+        self.run_script("generate-index.py")
+        index = json.loads(self.index.read_text(encoding="utf-8"))
+        item = dict(path="tips/A", file="a.md", type="tips", id="a", sha="abc", title="A",
+                    order=0, added_at="2026-12-01", updated_at="2026-12-02")
+        section = dict(path="tips/G", name="G", order=0)
+        for changes, field in [
+            ({"materials": [{}]}, "materials[0].path"),
+            ({"materials": [dict(item, sha=[])]}, "materials[0].sha"),
+            ({"materials": [dict(item, updated_at="2026-02-30")]}, "materials[0].updated_at"),
+            ({"materials": [dict(item, history=[None])]}, "materials[0].history[0]"),
+            ({"materials": [dict(item, history=[{"date": []}])]}, "history[0].date"),
+            ({"materials": [dict(item, history=[{"date": "2026-12-01"}])]}, "history[0].kind"),
+            ({"materials": [dict(item, also_in=[{}])]}, "also_in[0].path"),
+            ({"sections": {"tips": [dict(section, sections=1)]}}, "sections.tips[0].sections"),
+            ({"redirects": [{"from": "a"}]}, "redirects[0].to"),
+            ({"count": False}, "count"),
+            ({"count": 1}, "count"),
+        ]:
+            with self.subTest(field=field):
+                if "materials" in changes:
+                    changes["count"] = len(changes["materials"])
+                self.index.write_text(json.dumps({**index, **changes}), encoding="utf-8")
+                self.assertIn(field, self.run_script("generate-index.py", "--check", code=1))
+
+    def test_content_check_reports_bad_sections_without_traceback(self):
+        self.run_script("generate-index.py")
+        index = json.loads(self.index.read_text(encoding="utf-8"))
+        index["sections"]["tips"] = [None]
+        self.index.write_text(json.dumps(index), encoding="utf-8")
+        output = self.run_script("check-content.py", "--stats", "--see-also", code=1)
+        self.assertIn("sections.tips[0]", output)
+
+    def test_missing_then_current_then_stale(self):
+        self.run_script("generate-index.py", "--check", code=1)
+        self.assertFalse(self.index.exists())
+        self.run_script("generate-index.py")
+        original = self.index.read_bytes()
+        self.run_script("generate-index.py", "--check")
+        self.run_script("generate-index.py")
+        self.assertEqual(self.index.read_bytes(), original)
+        (self.root / "tips/New").mkdir(parents=True)
+        self.assertIn("устарел", self.run_script("generate-index.py", "--check", code=1))
+        self.assertEqual(self.index.read_bytes(), original)
+        self.run_script("generate-index.py")
+        self.run_script("generate-index.py", "--check")
+
+    def test_rebuild_keeps_history_and_rejects_invalid_dates(self):
+        doc = self.root / "articles/A/a.md"
+        doc.parent.mkdir(parents=True)
+        doc.write_text("# A\n**Создано:** 01.12.2026\n", encoding="utf-8")
+        self.run_script("generate-index.py")
+        first = json.loads(self.index.read_text(encoding="utf-8"))["materials"][0]
+        doc.write_text("# A\n**Обновлено:** 02.12.2026\n", encoding="utf-8")
+        self.run_script("generate-index.py")
+        saved = self.index.read_bytes()
+        item = json.loads(saved)["materials"][0]
+        self.assertEqual(item["added_at"], first["added_at"])
+        self.assertEqual(item["history"], [{"date": "2026-12-01", "kind": "created"},
+                                          {"date": "2026-12-02", "kind": "updated"}])
+        doc.write_text("# A\n**Обновлено:** 32.12.2026\n", encoding="utf-8")
+        self.assertIn("updated_at", self.run_script("generate-index.py", code=1))
+        self.assertEqual(self.index.read_bytes(), saved)
 
 
 class TipSectionsTest(unittest.TestCase):

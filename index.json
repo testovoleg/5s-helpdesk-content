@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T16:36:50+03:00",
+  "generated_at": "2026-12-21T17:17:10+03:00",
   "count": 690,
   "sections": {
     "tips": [
@@ -8836,12 +8836,12 @@
       "reading_time": 18,
       "also_in": [
         {
-          "path": "articles/5S Pay",
-          "order": 0
-        },
-        {
           "path": "articles/5S AUTO/Торговое оборудование",
           "order": 4
+        },
+        {
+          "path": "articles/5S Pay",
+          "order": 0
         }
       ]
     },
@@ -11290,16 +11290,16 @@
       "reading_time": 20,
       "also_in": [
         {
-          "path": "articles/5S TSD",
-          "order": 0
-        },
-        {
           "path": "articles/5S AUTO/Маркировка",
           "order": 10
         },
         {
           "path": "articles/5S AUTO/Торговое оборудование",
           "order": 9
+        },
+        {
+          "path": "articles/5S TSD",
+          "order": 0
         }
       ]
     },

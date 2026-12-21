@@ -9,7 +9,7 @@ import os
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -339,7 +339,7 @@ def collect_borrowed() -> dict[str, list[dict]]:
     же правке."""
     borrowed: dict[str, list[dict]] = {}
     for root in CONTENT_ROOTS:
-        for order_file in (ROOT / root).rglob(".order"):
+        for order_file in sorted((ROOT / root).rglob(".order"), key=Path.as_posix):
             section = order_file.parent
             names = read_order(section)
             for pos, name in enumerate(names):
@@ -356,7 +356,73 @@ def collect_borrowed() -> dict[str, list[dict]]:
     return borrowed
 
 
-def cached_added_dates() -> dict:
+def validate_index(index: dict) -> None:
+    """Проверяем структуру до чтения дат, истории и путей из прежнего индекса."""
+    def objects(value, path):
+        if not isinstance(value, list):
+            raise ValueError(f"{path} — нужен список")
+        for i, item in enumerate(value):
+            if not isinstance(item, dict):
+                raise ValueError(f"{path}[{i}] — нужен объект")
+            yield item, f"{path}[{i}]"
+
+    def strings(item, path, *keys):
+        for key in keys:
+            if not isinstance(item.get(key), str) or not item[key].strip():
+                raise ValueError(f"{path}.{key} — нужна непустая строка")
+
+    def check_order(item, path):
+        if type(item.get("order")) is not int or item["order"] < 0:
+            raise ValueError(f"{path}.order — нужно неотрицательное целое число")
+
+    def check_date(item, path, key, parser):
+        strings(item, path, key)
+        try:
+            parser(item[key])
+        except ValueError as exc:
+            raise ValueError(f"{path}.{key} — неверная дата") from exc
+
+    def sections(nodes, path):
+        for node, location in objects(nodes, path):
+            strings(node, location, "path", "name")
+            check_order(node, location)
+            for key in ("id", "uuid"):
+                if node.get(key) is not None:
+                    strings(node, location, key)
+            if "sections" in node:
+                sections(node["sections"], location + ".sections")
+
+    if not isinstance(index, dict):
+        raise ValueError("в корне нужен объект JSON")
+    for item, path in objects(index.get("materials"), "materials"):
+        strings(item, path, "path", "file", "type", "id", "sha", "title")
+        check_order(item, path)
+        for key in ("added_at", "updated_at"):
+            check_date(item, path, key, datetime.fromisoformat)
+        for entry, location in objects(item.get("history", []), path + ".history"):
+            check_date(entry, location, "date", date.fromisoformat)
+            if entry.get("kind") not in ("created", "updated"):
+                raise ValueError(f"{location}.kind — ожидается created или updated")
+        for link, location in objects(item.get("also_in", []), path + ".also_in"):
+            strings(link, location, "path")
+            check_order(link, location)
+    if type(index.get("count")) is not int or index["count"] != len(index["materials"]):
+        raise ValueError("count — должно совпадать с количеством материалов")
+    if not isinstance(index.get("sections"), dict):
+        raise ValueError("sections — нужен объект")
+    for root, nodes in index["sections"].items():
+        sections(nodes, f"sections.{root}")
+    for redirect, path in objects(index.get("redirects", []), "redirects"):
+        strings(redirect, path, "from", "to")
+
+
+def read_index() -> dict:
+    index = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
+    validate_index(index)
+    return index
+
+
+def cached_added_dates(materials: list[dict]) -> dict:
     """Даты появления материалов из прежнего index.json.
 
     Дата появления у пути не меняется, а git log --follow по каждому из
@@ -365,12 +431,8 @@ def cached_added_dates() -> dict:
     для материала, который добавляется текущим коммитом, — текущее время
     (см. «or now_iso()» ниже). Старые даты-заглушки вида ГГГГ-ММ-ДД
     пересчитываются."""
-    try:
-        old = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
     dates = {}
-    for m in old.get("materials", []):
+    for m in materials:
         if isinstance(m.get("added_at"), str) and "T" in m["added_at"]:
             dates[m["path"]] = m["added_at"]
             # Запасной ключ — id в своем корне (он уникален, см. проверку
@@ -382,19 +444,15 @@ def cached_added_dates() -> dict:
     return dates
 
 
-def cached_histories() -> dict:
+def cached_histories(materials: list[dict]) -> dict:
     """История дат материалов из прежнего index.json (поле history).
 
     Для «Что нового» сайту нужна не только последняя дата из шапки, но и
     прежние: материал, обновленный 27.10 и 29.10, должен остаться и в ленте
     за 27.10 (Катя, 29.10.2026). Историю копим от генерации к генерации, как
     и added_at; начальное заполнение — .scripts/backfill-history.py по git."""
-    try:
-        old = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
     hist = {}
-    for m in old.get("materials", []):
+    for m in materials:
         if isinstance(m.get("history"), list):
             hist[m["path"]] = m["history"]
             if m.get("type") and m.get("id"):
@@ -415,17 +473,13 @@ def merge_history(old: list[dict] | None, date: str, kind: str) -> list[dict]:
     return [{"date": d, "kind": entries[d]} for d in sorted(entries)]
 
 
-def cached_updated() -> dict:
+def cached_updated(materials: list[dict]) -> dict:
     """updated_at материалов из прежнего index.json – для материалов без даты
     в шапке (тесты с .nometa): при KEEP_DATES=1 их дата не должна сдвигаться
     от служебной правки (Катя, 06.11.2026: тесты попали в «Что нового»
     после замены WhatsApp на MAX)."""
-    try:
-        old = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
     res = {}
-    for m in old.get("materials", []):
+    for m in materials:
         if m.get("updated_at"):
             res[m["path"]] = m["updated_at"]
             if m.get("type") and m.get("id"):
@@ -436,11 +490,11 @@ def cached_updated() -> dict:
     return res
 
 
-def collect_materials() -> list[dict]:
+def collect_materials(previous: list[dict]) -> list[dict]:
     borrowed = collect_borrowed()
-    cached = cached_added_dates()
-    histories = cached_histories()
-    prev_updated = cached_updated()
+    cached = cached_added_dates(previous)
+    histories = cached_histories(previous)
+    prev_updated = cached_updated(previous)
     keep_dates = os.environ.get("KEEP_DATES") == "1"
     materials: list[dict] = []
 
@@ -591,23 +645,12 @@ def read_redirects(materials: list[dict]) -> list[dict]:
     return result
 
 
-def check_index(index: dict) -> int:
+def check_index(index: dict, old: dict) -> int:
     """Сверка собранного индекса с файлом — без записи.
 
     `generated_at` исключаем: он меняется при каждом запуске и к содержимому
     отношения не имеет."""
-    try:
-        old = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        print(
-            f"{INDEX_PATH.name} не читается — запустите .scripts/generate-index.py",
-            file=sys.stderr,
-        )
-        return 1
-
-    expected = dict(index)
-    expected["generated_at"] = old.get("generated_at")
-    if old == expected:
+    if same_content(old, index):
         print(f"{INDEX_PATH.name} актуален ({index['count']} материалов)")
         return 0
 
@@ -633,6 +676,8 @@ def check_index(index: dict) -> int:
 
 def same_content(old: dict, new: dict) -> bool:
     """Совпадает ли содержимое индекса — без учёта времени сборки."""
+    if not isinstance(old, dict) or not isinstance(new, dict):
+        return False
     left = dict(old)
     right = dict(new)
     left.pop("generated_at", None)
@@ -641,7 +686,18 @@ def same_content(old: dict, new: dict) -> bool:
 
 
 def main() -> int:
-    materials = collect_materials()
+    try:
+        old = read_index()
+    except FileNotFoundError:
+        if "--check" in sys.argv:
+            print(f"{INDEX_PATH.name} отсутствует — запустите .scripts/generate-index.py", file=sys.stderr)
+            return 1
+        old = None
+    except (OSError, ValueError, RecursionError) as exc:
+        print(f"{INDEX_PATH.name} не читается ({exc}). Исправьте файл или восстановите его из Git.",
+              file=sys.stderr)
+        return 1
+    materials = collect_materials(old["materials"] if old is not None else [])
     duplicates = find_duplicate_ids(materials)
     if duplicates:
         print("Повторяются id материалов (имена md-файлов):", file=sys.stderr)
@@ -657,12 +713,13 @@ def main() -> int:
         # (README-site.md, п. 6); источник — redirects.txt
         "redirects": read_redirects(materials),
     }
-    if "--check" in sys.argv:
-        return check_index(index)
     try:
-        old = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        old = None
+        validate_index(index)
+    except ValueError as exc:
+        print(f"Не удалось собрать {INDEX_PATH.name} ({exc}).", file=sys.stderr)
+        return 1
+    if "--check" in sys.argv:
+        return check_index(index, old)
     if old is not None and same_content(old, index):
         # Только время сборки и отличалось — файл не переписываем,
         # чтобы не создавать пустой дифф на каждом запуске

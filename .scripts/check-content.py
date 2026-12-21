@@ -21,10 +21,10 @@
 
 from __future__ import annotations
 
-import json
 import math
 import os
 import re
+import runpy
 import subprocess
 import sys
 from collections import Counter
@@ -34,7 +34,6 @@ from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT_ROOTS = ("articles", "tips", "lessons")
-INDEX_PATH = ROOT / "index.json"
 
 SKIP_PREFIXES = ("http://", "https://", "//", "mailto:", "tel:", "data:", "ftp://")
 CALLOUTS = {"note", "tip", "important", "warning", "caution"}
@@ -847,9 +846,11 @@ def main() -> int:
 
     index: dict = {}
     try:
-        index = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        errors.append("index.json не читается")
+        # Проверяем структуру тем же кодом, что и генератор, до обхода дерева разделов.
+        generator = runpy.run_path(str(ROOT / ".scripts" / "generate-index.py"))
+        index = generator["read_index"]()
+    except (OSError, ValueError, RecursionError) as exc:
+        errors.append(f"index.json не читается ({exc})")
     else:
         check_published(index, errors)
         check_index(errors)
