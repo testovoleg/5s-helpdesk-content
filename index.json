@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T15:54:08+03:00",
+  "generated_at": "2026-12-21T16:08:07+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -15719,6 +15719,10 @@
     {
       "from": "articles/vneshnie-pechatnye-formy-diagnosticheskoy-ankety-i-korziny",
       "to": "articles/arkhiv-obnovleniy-2021-2022"
+    },
+    {
+      "from": "tips/5s-auto/praktiki/novye-dogovory-s-flagom-avtomaticheskogo-zakrytiya-sdelok",
+      "to": "tips/novye-dogovory-s-flagom-avtomaticheskogo-zakrytiya-sdelok"
     }
   ]
 }
