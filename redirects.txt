@@ -55,3 +55,6 @@ articles/uproschena-nastroyka-prav-polzovateley -> articles/arkhiv-obnovleniy-20
 articles/uproschenie-nastroyki-sistemy-nalogooblozheniya -> articles/arkhiv-obnovleniy-2021-2022
 articles/uvedomlenie-o-sozdanii-sdelki-bez-otvetstvennogo -> articles/arkhiv-obnovleniy-2021-2022
 articles/vneshnie-pechatnye-formy-diagnosticheskoy-ankety-i-korziny -> articles/arkhiv-obnovleniy-2021-2022
+
+# 21.12.2026 — проверка полного старого пути после переноса совета в «Администрирование»
+tips/5s-auto/praktiki/novye-dogovory-s-flagom-avtomaticheskogo-zakrytiya-sdelok -> tips/novye-dogovory-s-flagom-avtomaticheskogo-zakrytiya-sdelok
