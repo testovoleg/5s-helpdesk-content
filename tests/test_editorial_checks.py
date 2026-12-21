@@ -80,6 +80,26 @@ class EditorialChecks(unittest.TestCase):
         self.assertTrue(notes(t.replace("## А", "- [А](#а)\n## А")))
         self.assertTrue(any("якорь" in s for s in notes("# А\n" + t)))
 
+    def test_tip_tags_are_required_but_their_toc_link_is_optional(self):
+        text = ("## Содержание\n- [Вопрос](#вопрос)\n- [Ответ](#ответ)\n"
+                "## Вопрос\nЧто выбрать?\n## Ответ\nОтчет.\n## Теги\nотчеты")
+        self.assertEqual(audit(text, tip=True), ([], []))
+        self.assertFalse(list(layout(text)))
+        self.assertTrue(list(layout(text.replace("[Ответ]", "[Ошибка]"))))
+        self.assertTrue(audit(text.split("## Теги")[0], tip=True)[0])
+        self.assertTrue(audit(text.removesuffix("отчеты"), tip=True)[0])
+
+        linked = text.replace("## Вопрос", "- [Теги](#теги)\n## Вопрос")
+        self.assertEqual(audit(linked, tip=True), ([], []))
+        self.assertTrue(list(layout(linked.replace("[Теги]", "[Ошибка]"))))
+        self.assertTrue(audit(linked.replace("#теги", "#ошибка"), tip=True)[1])
+
+    def test_optional_tags_do_not_hide_other_missing_toc_links(self):
+        text = ("## Содержание\n- [Ответ](#ответ)\n## Ответ\n### Теги\n"
+                "## См. также\n## Материалы для изучения\n## Теги\nтест")
+        self.assertEqual([msg.split("нет ссылки на ")[-1] for msg in notes(text)],
+                         ["H3 «Теги»", "H2 «См. также»", "H2 «Материалы для изучения»"])
+
     def test_shifted_levels(self):
         t = "## Содержание\n- [А](#а)\n   - [Б](#б)\n#### А\n##### Б"
         self.assertEqual(len(notes(t)), 1)

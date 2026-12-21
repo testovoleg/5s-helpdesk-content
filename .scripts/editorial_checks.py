@@ -78,6 +78,9 @@ def toc(text, masked):
     parent = links[0][4] and not any(x[4] for x in links[1:])
     indents = sorted({v[1] for v in links})
     anchors = [x[3] for x in links]
+    # Служебный раздел «Теги» в оглавлении необязателен. Явную ссылку проверяем как обычно.
+    headings = {anchor: heading for anchor, heading in headings.items()
+                if heading[1:] != (2, "Теги") or anchor in anchors}
     strict = complete and Counter(anchors) == Counter(headings.keys()) and not explicit.intersection(anchors)
     first_level = min((h[1] for h in headings.values()), default=2)
     if first_level > 2:
