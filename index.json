@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T17:14:21+03:00",
+  "generated_at": "2026-12-21T15:13:32+03:00",
   "count": 690,
   "sections": {
     "tips": [
@@ -1247,8 +1247,8 @@
       "path": "tips/5S AUTO/CRM/Как посмотреть несостоявшиеся сделки и причины отказов клиентов",
       "file": "kak-posmotret-nesostoyavshiesya-sdelki-i-prichiny-otkazov-klientov.md",
       "id": "kak-posmotret-nesostoyavshiesya-sdelki-i-prichiny-otkazov-klientov",
-      "sha": "7b2a49975bbc624147a17c0eeb41748d7987781f",
-      "title": "Как посмотреть несостоявшиеся сделки и причины отказов клиентов",
+      "sha": "5baf29fa93c8644f5457c11050e5fed85641adaf",
+      "title": "В каком отчете посмотреть несостоявшиеся сделки и причины отказов клиентов",
       "type": "tips",
       "order": 4,
       "updated_at": "2026-11-16",
@@ -2681,7 +2681,7 @@
       "path": "tips/5S AUTO/Практики/Как посмотреть статистику обращений клиентов в автосервис",
       "file": "kak-posmotret-statistiku-obrascheniy-klientov-v-avtoservis.md",
       "id": "kak-posmotret-statistiku-obrascheniy-klientov-v-avtoservis",
-      "sha": "8e378730905965258c83da151d4a78d1961db333",
+      "sha": "6c48e251f784e7fee09c93629449edd191ea1b44",
       "title": "Как посмотреть статистику обращений клиентов в автосервис",
       "type": "tips",
       "order": 9,
@@ -14771,7 +14771,7 @@
       "path": "tips/5S AUTO/CRM/Как посмотреть количество уникальных клиентов, обратившихся за период",
       "file": "kak-posmotret-kolichestvo-unikalnyh-klientov.md",
       "id": "kak-posmotret-kolichestvo-unikalnyh-klientov",
-      "sha": "45fbbb54df3f0b48a5608d689b4d99197dc7fd22",
+      "sha": "16d10037cadcd8e345b2968f85b037494c993a26",
       "title": "Как посмотреть количество уникальных клиентов, обратившихся за период",
       "type": "tips",
       "order": 3,
