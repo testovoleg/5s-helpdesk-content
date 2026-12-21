@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T15:13:32+03:00",
+  "generated_at": "2026-12-21T15:38:49+03:00",
   "count": 690,
   "sections": {
     "tips": [
@@ -1247,7 +1247,7 @@
       "path": "tips/5S AUTO/CRM/Как посмотреть несостоявшиеся сделки и причины отказов клиентов",
       "file": "kak-posmotret-nesostoyavshiesya-sdelki-i-prichiny-otkazov-klientov.md",
       "id": "kak-posmotret-nesostoyavshiesya-sdelki-i-prichiny-otkazov-klientov",
-      "sha": "5baf29fa93c8644f5457c11050e5fed85641adaf",
+      "sha": "073819c0d1d1eccf66b482c52714931a69bb8b6d",
       "title": "В каком отчете посмотреть несостоявшиеся сделки и причины отказов клиентов",
       "type": "tips",
       "order": 4,
@@ -14771,7 +14771,7 @@
       "path": "tips/5S AUTO/CRM/Как посмотреть количество уникальных клиентов, обратившихся за период",
       "file": "kak-posmotret-kolichestvo-unikalnyh-klientov.md",
       "id": "kak-posmotret-kolichestvo-unikalnyh-klientov",
-      "sha": "16d10037cadcd8e345b2968f85b037494c993a26",
+      "sha": "4d873c213351a7bdd4bdbc5b84c39efbb0b5e6e3",
       "title": "Как посмотреть количество уникальных клиентов, обратившихся за период",
       "type": "tips",
       "order": 3,
