@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T15:38:49+03:00",
+  "generated_at": "2026-12-21T15:49:27+03:00",
   "count": 690,
   "sections": {
     "tips": [
@@ -1095,8 +1095,8 @@
       "path": "tips/5S AUTO/Администрирование/Новое подразделение не отображается при настройке доступа по подразделениям",
       "file": "novoe-podrazdelenie-ne-otobrazhaetsya-v-dostupe-po-podrazdeleniyam.md",
       "id": "novoe-podrazdelenie-ne-otobrazhaetsya-v-dostupe-po-podrazdeleniyam",
-      "sha": "3e62ffc6e6fa459ef1ce626be23c3b50d2510608",
-      "title": "Новое подразделение не отображается при настройке доступа по подразделениям",
+      "sha": "2ecf145c2f91fab5b97e95aae9b51f3bd1c72362",
+      "title": "Не удаётся выбрать новое подразделение при настройке доступа пользователя RLS",
       "type": "tips",
       "order": 1,
       "updated_at": "2026-11-30",
@@ -1113,7 +1113,7 @@
       "path": "tips/5S AUTO/CRM/Фильтр сделок по подразделению показывает сделки другого подразделения",
       "file": "filtr-sdelok-pokazyvaet-drugie-podrazdeleniya.md",
       "id": "filtr-sdelok-pokazyvaet-drugie-podrazdeleniya",
-      "sha": "a5b9cabc02d96c7a727b3e229be041f9b7a9deaf",
+      "sha": "992d3c3d8c78d7b37b0886854902cdb621a5d642",
       "title": "Фильтр сделок по подразделению показывает сделки другого подразделения",
       "type": "tips",
       "order": 16,
@@ -2699,7 +2699,7 @@
       "path": "tips/5S AUTO/Практики/Как настроить права для компании с несколькими подразделениями",
       "file": "osobennosti-nastroyki-dlya-kompaniy-s-neskolkimi-podrazdeleniyami.md",
       "id": "osobennosti-nastroyki-dlya-kompaniy-s-neskolkimi-podrazdeleniyami",
-      "sha": "7637f13c2f8254778ef08861de0e4fde55fc286b",
+      "sha": "42f3f79f44274afdf53a5f598aa0a5da61ea86b5",
       "title": "Как настроить права для компании с несколькими подразделениями",
       "type": "tips",
       "order": 7,
