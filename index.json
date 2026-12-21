@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T15:10:39+03:00",
+  "generated_at": "2026-12-21T15:38:28+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -15143,7 +15143,7 @@
       "path": "tips/5S AUTO/CRM/Как посмотреть количество уникальных клиентов, обратившихся за период",
       "file": "kak-posmotret-kolichestvo-unikalnyh-klientov.md",
       "id": "kak-posmotret-kolichestvo-unikalnyh-klientov",
-      "sha": "c400c1d25b0948933c5fbafafab2cfc7f8e6b7e1",
+      "sha": "de331a70c3fbe1937a43bba741d6cf7cb7fa71ed",
       "title": "Как посмотреть количество уникальных клиентов, обратившихся за период",
       "type": "tips",
       "order": 3,
