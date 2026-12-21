@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Недельный отчёт для 5S Portal</title>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+  body { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; }
+  article { margin-top: 1.5rem; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+  button { padding: .55rem .9rem; font: inherit; cursor: pointer; }
+</style>
+<button type="button" id="copy">Скопировать для 5S Portal</button>
+<span id="status" role="status" aria-live="polite"></span>
+<article id="report"><!--REPORT--></article>
+<script>
+  const report = document.getElementById('report');
+  const status = document.getElementById('status');
+
+  function serialize(node, portal) {
+    if (node.nodeType === Node.TEXT_NODE) return node.textContent;
+    const text = Array.from(node.childNodes, child => serialize(child, portal)).join('');
+    if (node.tagName === 'STRONG' && portal) return '**' + text + '**';
+    if (node.tagName === 'A') {
+      const url = node.getAttribute('href');
+      return portal ? '[' + text + '](' + url + ')' : text + ' (' + url + ')';
+    }
+    return text;
+  }
+
+  function copyReport(event) {
+    if (!event.clipboardData) return;
+    event.clipboardData.setData('application/x-portal-text', serialize(report, true));
+    event.clipboardData.setData('text/plain', serialize(report, false));
+    event.clipboardData.setData('text/html', '<div style="white-space:pre-wrap">' + report.innerHTML + '</div>');
+    event.preventDefault();
+  }
+
+  document.getElementById('copy').addEventListener('click', () => {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(report);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    let handled = false;
+    const listener = event => { copyReport(event); handled = event.defaultPrevented; };
+    document.addEventListener('copy', listener);
+    let copied = false;
+    try { copied = document.execCommand('copy') && handled; }
+    catch { copied = false; }
+    finally { document.removeEventListener('copy', listener); }
+    if (copied) {
+      selection.removeAllRanges();
+      status.textContent = 'Отчёт скопирован';
+    } else {
+      report.addEventListener('copy', copyReport, {once: true});
+      status.textContent = 'Отчёт выделен. Нажмите Ctrl+C.';
+    }
+  });
+</script>
+</html>
