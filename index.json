@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T12:59:33+03:00",
+  "generated_at": "2026-12-22T13:24:04+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -9445,7 +9445,7 @@
       "path": "articles/5S AUTO/Учет взаиморасчетов/Корректировка остатков взаиморасчетов",
       "file": "korrektirovka-ostatkov-vzaimoraschetov.md",
       "id": "korrektirovka-ostatkov-vzaimoraschetov",
-      "sha": "2cd122c9df9a906bd9b32975e3fe6b8132dfc004",
+      "sha": "7a679728112bbeed53134ff0fa80f95f9856ca8a",
       "title": "Корректировка остатков взаиморасчетов",
       "type": "articles",
       "order": 5,
@@ -9466,7 +9466,7 @@
           "kind": "updated"
         }
       ],
-      "reading_time": 10
+      "reading_time": 6
     },
     {
       "path": "articles/5S AUTO/Учет взаиморасчетов/Отчет Взаиморасчеты с контрагентами",
