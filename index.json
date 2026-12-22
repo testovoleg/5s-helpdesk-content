@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T09:29:05+03:00",
+  "generated_at": "2026-12-22T10:03:27+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -9322,7 +9322,7 @@
       "path": "articles/5S AUTO/Учет взаиморасчетов/Автозакрытие сделок и ручная привязка",
       "file": "avtozakrytie-sdelok-i-ruchnaya-privyazka.md",
       "id": "avtozakrytie-sdelok-i-ruchnaya-privyazka",
-      "sha": "c4f3fe489f15dcfd0323676e9042b505586743ec",
+      "sha": "c25f5c5954f201d469c8375dabf6e518172fe3f0",
       "title": "Автозакрытие сделок и ручная привязка",
       "type": "articles",
       "order": 2,
@@ -9347,7 +9347,7 @@
           "kind": "updated"
         }
       ],
-      "reading_time": 14
+      "reading_time": 10
     },
     {
       "path": "articles/5S AUTO/Учет взаиморасчетов/Акт сверки взаиморасчетов",
