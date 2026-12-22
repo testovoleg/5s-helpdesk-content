@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T14:33:07+03:00",
+  "generated_at": "2026-12-22T14:45:02+03:00",
   "count": 690,
   "sections": {
     "tips": [
@@ -1207,7 +1207,7 @@
       "path": "tips/5S AUTO/Администрирование/Новые договоры создаются с флажком «Автоматическое закрытие сделок»",
       "file": "novye-dogovory-s-flagom-avtomaticheskogo-zakrytiya-sdelok.md",
       "id": "novye-dogovory-s-flagom-avtomaticheskogo-zakrytiya-sdelok",
-      "sha": "b516afc5f14d4c2006c28b5a25f3218bd7250026",
+      "sha": "60f6b4d614ceb4e56eb0c06cb83771364208a6d0",
       "title": "Новые договоры создаются с флажком «Автоматическое закрытие сделок»",
       "type": "tips",
       "order": 1,
