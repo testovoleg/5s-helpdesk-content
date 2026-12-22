@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T11:02:13+03:00",
+  "generated_at": "2026-12-22T11:48:51+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -9376,11 +9376,11 @@
       "path": "articles/5S AUTO/Учет взаиморасчетов/Взаиморасчеты с контрагентами",
       "file": "vzaimoraschety-s-kontragentami.md",
       "id": "vzaimoraschety-s-kontragentami",
-      "sha": "fe66fda440b219eae2a6b9a8bf82e996cb5bf639",
+      "sha": "3a621345ecbcfd0f8d00ecb70fac33a97c052c87",
       "title": "Взаиморасчеты с контрагентами",
       "type": "articles",
       "order": 0,
-      "updated_at": "2026-11-23",
+      "updated_at": "2026-12-22",
       "date_kind": "updated",
       "added_at": "2026-09-07T10:25:19+03:00",
       "history": [
@@ -9394,6 +9394,10 @@
         },
         {
           "date": "2026-11-23",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-22",
           "kind": "updated"
         }
       ],
