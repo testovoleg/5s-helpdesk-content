@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T11:21:38+03:00",
+  "generated_at": "2026-12-22T12:02:44+03:00",
   "count": 690,
   "sections": {
     "tips": [
@@ -9028,11 +9028,11 @@
       "path": "articles/5S AUTO/Учет взаиморасчетов/Взаиморасчеты с контрагентами",
       "file": "vzaimoraschety-s-kontragentami.md",
       "id": "vzaimoraschety-s-kontragentami",
-      "sha": "e91613146da7780f451c207a94313f57c2f2a1f1",
+      "sha": "b61d8d887565cd4ca7e79eea06026655f4326701",
       "title": "Взаиморасчеты с контрагентами",
       "type": "articles",
       "order": 0,
-      "updated_at": "2026-11-23",
+      "updated_at": "2026-12-22",
       "date_kind": "updated",
       "added_at": "2026-09-07T10:25:19+03:00",
       "history": [
@@ -9047,9 +9047,13 @@
         {
           "date": "2026-11-23",
           "kind": "updated"
+        },
+        {
+          "date": "2026-12-22",
+          "kind": "updated"
         }
       ],
-      "reading_time": 21
+      "reading_time": 13
     },
     {
       "path": "articles/5S AUTO/Учет взаиморасчетов/Запрет отгрузки без оплаты",
