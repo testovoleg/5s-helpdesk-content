@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T15:22:56+03:00",
+  "generated_at": "2026-12-23T09:30:04+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -1509,11 +1509,11 @@
       "path": "tips/5S AUTO/Администрирование/Как сохранить документ в формате XML",
       "file": "kak-sohranit-dokument-v-formate-xml.md",
       "id": "kak-sohranit-dokument-v-formate-xml",
-      "sha": "7218accd79f69e93cc7a7e8cb159237e0af3ebd0",
+      "sha": "98fdac11bfca8ddcbd4a98dbcebf778ec9d56931",
       "title": "Как сохранить документ в формате XML",
       "type": "tips",
       "order": 1,
-      "updated_at": "2026-12-22",
+      "updated_at": "2026-12-23",
       "date_kind": "updated",
       "added_at": "2026-11-16T09:05:46+03:00",
       "history": [
@@ -1523,6 +1523,10 @@
         },
         {
           "date": "2026-12-22",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-23",
           "kind": "updated"
         }
       ]
