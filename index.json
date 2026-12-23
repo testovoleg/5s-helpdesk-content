@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T12:08:24+03:00",
+  "generated_at": "2026-12-23T16:14:04+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -877,7 +877,7 @@
       "path": "tips/5S AUTO/Маркировка/Не пробивается чек с маркированным товаром — ошибка «Несоответствие типов»",
       "file": "ne-probivaetsya-chek-nesootvetstvie-tipov.md",
       "id": "ne-probivaetsya-chek-nesootvetstvie-tipov",
-      "sha": "4712b1c0e8d47e768d8f87ecb640b9be0f63aa17",
+      "sha": "63d8573411a31e91dd43694092b9bd8b306c8da6",
       "title": "Не пробивается чек с маркированным товаром — ошибка «Несоответствие типов»",
       "type": "tips",
       "order": 7,
@@ -938,7 +938,7 @@
       "path": "tips/5S AUTO/Маркировка/При продаже масла на розлив списалась вся бочка",
       "file": "pri-prodazhe-masla-na-rozliv-spisalas-vsya-bochka.md",
       "id": "pri-prodazhe-masla-na-rozliv-spisalas-vsya-bochka",
-      "sha": "21969a90a3349ff739198dab4d666611bcbe3700",
+      "sha": "420f2afbdf918641101764e7c370468701a8988a",
       "title": "При частичной продаже масла списалась вся бочка. Как вернуть код в оборот?",
       "type": "tips",
       "order": 11,
