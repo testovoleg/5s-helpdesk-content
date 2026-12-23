@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T17:24:25+03:00",
+  "generated_at": "2026-12-23T17:49:31+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -938,7 +938,7 @@
       "path": "tips/5S AUTO/Маркировка/При продаже масла на розлив списалась вся бочка",
       "file": "pri-prodazhe-masla-na-rozliv-spisalas-vsya-bochka.md",
       "id": "pri-prodazhe-masla-na-rozliv-spisalas-vsya-bochka",
-      "sha": "ccf6c6681dece1310b67416f996c05ad827eaaf5",
+      "sha": "8008ad8f0d5f5edf0ba1c04a449f9ccedeeed705",
       "title": "При частичной продаже масла списалась вся бочка. Как вернуть код в оборот?",
       "type": "tips",
       "order": 11,
@@ -7708,7 +7708,7 @@
       "path": "articles/5S AUTO/Маркировка/Маркировка товаров",
       "file": "markirovka-tovarov.md",
       "id": "markirovka-tovarov",
-      "sha": "2db430bd4f54f4b023b65a0efabbd40e7a086691",
+      "sha": "2dd32b46889ec6cd588df9a4b16f63d61b00c31e",
       "title": "Маркировка товаров",
       "type": "articles",
       "order": 0,
