@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T17:49:31+03:00",
+  "generated_at": "2026-12-24T09:08:13+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -938,11 +938,11 @@
       "path": "tips/5S AUTO/Маркировка/При продаже масла на розлив списалась вся бочка",
       "file": "pri-prodazhe-masla-na-rozliv-spisalas-vsya-bochka.md",
       "id": "pri-prodazhe-masla-na-rozliv-spisalas-vsya-bochka",
-      "sha": "8008ad8f0d5f5edf0ba1c04a449f9ccedeeed705",
+      "sha": "1d20bd7f3bde3d4d72b90efb22b80271d6e54492",
       "title": "При частичной продаже масла списалась вся бочка. Как вернуть код в оборот?",
       "type": "tips",
       "order": 11,
-      "updated_at": "2026-12-23",
+      "updated_at": "2026-12-24",
       "date_kind": "updated",
       "added_at": "2026-12-09T09:18:45+03:00",
       "history": [
@@ -956,6 +956,10 @@
         },
         {
           "date": "2026-12-23",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-24",
           "kind": "updated"
         }
       ]
@@ -1875,7 +1879,7 @@
       "path": "tips/5S AUTO/Маркировка/Не проходит проверка кода маркировки в разрешительном режиме",
       "file": "ne-prohodit-proverka-koda-markirovki-v-razreshitelnom-rezhime.md",
       "id": "ne-prohodit-proverka-koda-markirovki-v-razreshitelnom-rezhime",
-      "sha": "57c89e3634425bb17f833e28dc034dfe721361f3",
+      "sha": "070ce6203bcb0b204315219ea924f7742251ec47",
       "title": "Не проходит проверка кода маркировки в разрешительном режиме",
       "type": "tips",
       "order": 10,
@@ -2792,7 +2796,7 @@
       "path": "tips/5S AUTO/Маркировка/Не проводится документ с маркированным товаром",
       "file": "ne-provoditsya-dokument-s-markirovannym-tovarom.md",
       "id": "ne-provoditsya-dokument-s-markirovannym-tovarom",
-      "sha": "b306640a6461d7de9855c7a1bcb276db5c553016",
+      "sha": "5b35a9aba6d68ff3fd944e88f8fef6a6de85c972",
       "title": "Не проводится документ с маркированным товаром",
       "type": "tips",
       "order": 8,
