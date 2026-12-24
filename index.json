@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T09:36:01+03:00",
+  "generated_at": "2026-12-24T10:14:50+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -7712,11 +7712,11 @@
       "path": "articles/5S AUTO/Маркировка/Маркировка товаров",
       "file": "markirovka-tovarov.md",
       "id": "markirovka-tovarov",
-      "sha": "2dd32b46889ec6cd588df9a4b16f63d61b00c31e",
+      "sha": "9ffc9554e7ca5940dc284c9369d90f4a7e2a0b62",
       "title": "Маркировка товаров",
       "type": "articles",
       "order": 0,
-      "updated_at": "2026-12-23",
+      "updated_at": "2026-12-24",
       "date_kind": "updated",
       "added_at": "2026-09-09T10:36:12+03:00",
       "history": [
@@ -7734,6 +7734,10 @@
         },
         {
           "date": "2026-12-23",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-24",
           "kind": "updated"
         }
       ],
