@@ -2,6 +2,8 @@
 
 <table><tr><td><b>Время чтения:</b> 5 мин.</td><td><b>Создано:</b> 25.12.2026</td></tr></table>
 
+###### *Опубликовано 25.12.2026: [https://kb.5systems.ru/articles/5s-auto/avtoservis/otchet-po-zapchastyam-zakaz-naryada](https://kb.5systems.ru/articles/5s-auto/avtoservis/otchet-po-zapchastyam-zakaz-naryada)*
+
 Отчет показывает, сколько деталей заказано и зарезервировано под заказ-наряд и каким документом их передали в производство.
 
 ## Как открыть отчет
