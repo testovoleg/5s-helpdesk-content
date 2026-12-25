@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T10:22:46+03:00",
-  "count": 690,
+  "generated_at": "2026-12-25T17:20:06+03:00",
+  "count": 691,
   "sections": {
     "tips": [
       {
@@ -808,6 +808,25 @@
   },
   "materials": [
     {
+      "path": "articles/5S AUTO/Автосервис/Работа с Заказ-нарядами/Отчет по запчастям заказ-наряда",
+      "file": "otchet-po-zapchastyam-zakaz-naryada.md",
+      "id": "otchet-po-zapchastyam-zakaz-naryada",
+      "sha": "40307a58456b8c810efa04ac1a354c48c9dd68e8",
+      "title": "Отчет по запчастям заказ-наряда",
+      "type": "articles",
+      "order": 1,
+      "updated_at": "2026-12-25",
+      "date_kind": "created",
+      "added_at": "2026-12-25T17:20:06+03:00",
+      "history": [
+        {
+          "date": "2026-12-25",
+          "kind": "created"
+        }
+      ],
+      "reading_time": 5
+    },
+    {
       "path": "tips/5S AUTO/Маркировка/Как продавать автолампы поштучно, если на упаковке один код маркировки",
       "file": "kak-prodavat-avtolampy-poshtuchno-esli-na-upakovke-odin-kod-markirovki.md",
       "id": "kak-prodavat-avtolampy-poshtuchno-esli-na-upakovke-odin-kod-markirovki",
@@ -1313,12 +1332,12 @@
       "path": "tips/5S AUTO/Автосервис/Не закрывается заказ-наряд, не снимается резерв",
       "file": "ne-poluchaetsya-snyat-rezerv-zakaz-naryad-ne-zakryvaetsya.md",
       "id": "ne-poluchaetsya-snyat-rezerv-zakaz-naryad-ne-zakryvaetsya",
-      "sha": "e52f3ccf31beb86bbb7f249de4602ca69a64b6e3",
+      "sha": "c209d580ca12250381f24f5baba34c899c70a6ea",
       "title": "Не закрывается заказ-наряд: не снимается резерв",
       "type": "tips",
       "order": 0,
-      "updated_at": "2026-11-10",
-      "date_kind": "created",
+      "updated_at": "2026-12-25",
+      "date_kind": "updated",
       "added_at": "2026-11-09T13:18:06+03:00",
       "history": [
         {
@@ -1328,6 +1347,10 @@
         {
           "date": "2026-11-10",
           "kind": "created"
+        },
+        {
+          "date": "2026-12-25",
+          "kind": "updated"
         }
       ]
     },
@@ -11175,20 +11198,24 @@
       "path": "articles/5S AUTO/Работа с заказами/Работа с заказами покупателя",
       "file": "rabota-s-zakazami-pokupatelya.md",
       "id": "rabota-s-zakazami-pokupatelya",
-      "sha": "7328fe44649e261740279b755efaab4abb5cb66e",
+      "sha": "69db6e293e42937891a30486b3e976e67ba112b3",
       "title": "Работа с заказами покупателя",
       "type": "articles",
       "order": 0,
-      "updated_at": "2025-05-06",
+      "updated_at": "2026-12-25",
       "date_kind": "updated",
       "added_at": "2026-09-03T10:56:48+03:00",
       "history": [
         {
           "date": "2025-05-06",
           "kind": "updated"
+        },
+        {
+          "date": "2026-12-25",
+          "kind": "updated"
         }
       ],
-      "reading_time": 14
+      "reading_time": 10
     },
     {
       "path": "articles/5S AUTO/Склад и запчасти/Шинный отель",
@@ -12157,7 +12184,7 @@
       "sha": "a8395c35c4d9bd5bf3f84c639c107e46d40a12b9",
       "title": "Прикрепление файлов к заказ-наряду",
       "type": "articles",
-      "order": 3,
+      "order": 4,
       "updated_at": "2022-06-21",
       "date_kind": "updated",
       "added_at": "2026-09-01T15:36:34+03:00",
@@ -12176,7 +12203,7 @@
       "sha": "fadf802df3282e7c5f6f183c2d8a82775d8ceee5",
       "title": "Состояние «Отказ» Заказ-наряда",
       "type": "articles",
-      "order": 2,
+      "order": 3,
       "updated_at": "2024-12-23",
       "date_kind": "updated",
       "added_at": "2026-09-01T15:33:19+03:00",
@@ -12195,7 +12222,7 @@
       "sha": "793f16625617346280179dec0c2b344e9475c975",
       "title": "Состояния Заказ-наряда",
       "type": "articles",
-      "order": 1,
+      "order": 2,
       "updated_at": "2025-06-18",
       "date_kind": "updated",
       "added_at": "2026-09-01T15:29:16+03:00",
