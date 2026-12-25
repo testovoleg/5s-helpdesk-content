@@ -1,6 +1,6 @@
 # Работа с заказами покупателя
 
-<table><tr><td><b>Время чтения:</b> 14 мин.</td><td><b>Обновлено:</b> 25.12.2026</td></tr></table>
+<table><tr><td><b>Время чтения:</b> 10 мин.</td><td><b>Обновлено:</b> 25.12.2026</td></tr></table>
 
 <sub>Источник: https://www.5systems.ru/help/rabota-s-zakazami-pokupatelya</sub>
 

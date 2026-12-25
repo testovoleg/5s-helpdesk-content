@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T17:13:01+03:00",
+  "generated_at": "2026-12-25T17:15:34+03:00",
   "count": 704,
   "sections": {
     "tips": [
@@ -811,7 +811,7 @@
       "path": "articles/5S AUTO/Автосервис/Работа с Заказ-нарядами/Отчет по запчастям заказ-наряда",
       "file": "otchet-po-zapchastyam-zakaz-naryada.md",
       "id": "otchet-po-zapchastyam-zakaz-naryada",
-      "sha": "b956677bf8ba110beffdc6e4bd6ba20a5c613217",
+      "sha": "40307a58456b8c810efa04ac1a354c48c9dd68e8",
       "title": "Отчет по запчастям заказ-наряда",
       "type": "articles",
       "order": 1,
@@ -824,7 +824,7 @@
           "kind": "created"
         }
       ],
-      "reading_time": 4
+      "reading_time": 5
     },
     {
       "path": "articles/5S AUTO/Внешние обработки/Работа с внешними обработками",
@@ -11566,7 +11566,7 @@
       "path": "articles/5S AUTO/Работа с заказами/Работа с заказами покупателя",
       "file": "rabota-s-zakazami-pokupatelya.md",
       "id": "rabota-s-zakazami-pokupatelya",
-      "sha": "e78c1fc00a5be9c7332217cd7a01a140db1188e7",
+      "sha": "435ca299b078eb4c612c0a4bb39248f65edc39ee",
       "title": "Работа с заказами покупателя",
       "type": "articles",
       "order": 0,
@@ -11583,7 +11583,7 @@
           "kind": "updated"
         }
       ],
-      "reading_time": 14
+      "reading_time": 10
     },
     {
       "path": "articles/5S AUTO/Склад и запчасти/Шинный отель",
