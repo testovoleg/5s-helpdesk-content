@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T09:42:55+03:00",
+  "generated_at": "2026-12-25T10:22:22+03:00",
   "count": 703,
   "sections": {
     "tips": [
@@ -1547,7 +1547,7 @@
       "path": "tips/5S AUTO/Автосервис/Не закрывается заказ-наряд, не снимается резерв",
       "file": "ne-poluchaetsya-snyat-rezerv-zakaz-naryad-ne-zakryvaetsya.md",
       "id": "ne-poluchaetsya-snyat-rezerv-zakaz-naryad-ne-zakryvaetsya",
-      "sha": "971ed2629046283e5415f0f463dc02fc5f9f457f",
+      "sha": "65cd08f1b481a8012226ef7af38471e76f3aa935",
       "title": "Не закрывается заказ-наряд: не снимается резерв",
       "type": "tips",
       "order": 0,
