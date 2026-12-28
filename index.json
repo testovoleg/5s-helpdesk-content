@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T15:32:19+03:00",
+  "generated_at": "2026-12-28T15:56:38+03:00",
   "count": 704,
   "sections": {
     "tips": [
@@ -811,7 +811,7 @@
       "path": "articles/5S AUTO/Автосервис/Работа с Заказ-нарядами/Отчет по запчастям заказ-наряда",
       "file": "otchet-po-zapchastyam-zakaz-naryada.md",
       "id": "otchet-po-zapchastyam-zakaz-naryada",
-      "sha": "1a531ada3830b8bfcc3ff3a2a3e9327364568507",
+      "sha": "c2d2f8cbbdd9650e3e6628407ccdebd9951f1c8b",
       "title": "Отчет по запчастям заказ-наряда",
       "type": "articles",
       "order": 1,
@@ -828,7 +828,7 @@
           "kind": "updated"
         }
       ],
-      "reading_time": 10
+      "reading_time": 11
     },
     {
       "path": "articles/5S AUTO/Внешние обработки/Работа с внешними обработками",
