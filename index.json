@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T15:00:11+03:00",
+  "generated_at": "2026-12-28T15:04:58+03:00",
   "count": 704,
   "sections": {
     "tips": [
@@ -12766,11 +12766,11 @@
       "path": "articles/5S AUTO/Автосервис/Работа с Заказ-нарядами/Заказ-наряды",
       "file": "zakaz-naryady.md",
       "id": "zakaz-naryady",
-      "sha": "3ea3d3b33c9d7d8f30fad69c5647f0388a90f1e9",
+      "sha": "b2b62343499088ddf7e1d6035972e89921421535",
       "title": "Заказ-наряды",
       "type": "articles",
       "order": 0,
-      "updated_at": "2026-12-25",
+      "updated_at": "2026-12-28",
       "date_kind": "updated",
       "added_at": "2026-09-01T15:01:04+03:00",
       "history": [
@@ -12789,9 +12789,13 @@
         {
           "date": "2026-12-25",
           "kind": "updated"
+        },
+        {
+          "date": "2026-12-28",
+          "kind": "updated"
         }
       ],
-      "reading_time": 25
+      "reading_time": 27
     },
     {
       "path": "articles/5S AUTO/Автосервис/Гарантийная политика",

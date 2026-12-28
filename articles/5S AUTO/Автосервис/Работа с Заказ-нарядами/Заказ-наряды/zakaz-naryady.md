@@ -1,6 +1,6 @@
 # Заказ-наряды
 
-<table><tr><td><b>Время чтения:</b> 25 мин.</td><td><b>Обновлено:</b> 25.12.2026</td></tr></table>
+<table><tr><td><b>Время чтения:</b> 27 мин.</td><td><b>Обновлено:</b> 28.12.2026</td></tr></table>
 
 <sub>Источник: https://www.5systems.ru/help/zakaz-naryady</sub>
 
