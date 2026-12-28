@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-27T20:26:42+03:00",
-  "count": 697,
+  "generated_at": "2026-12-28T23:01:58+03:00",
+  "count": 698,
   "sections": {
     "tips": [
       {
@@ -502,28 +502,28 @@
             "path": "articles/5S Chat/MAX",
             "id": "max",
             "uuid": "e5a705ca-e871-4ab6-b69e-1a2e9514c608",
-            "order": 1
+            "order": 2
           },
           {
             "name": "Telegram",
             "path": "articles/5S Chat/Telegram",
             "id": "telegram",
             "uuid": "e60031dc-6a2a-4039-8ddc-d5dbfaa78477",
-            "order": 2
+            "order": 3
           },
           {
             "name": "Авито",
             "path": "articles/5S Chat/Авито",
             "id": "avito",
             "uuid": "c9e4208c-16c7-4aaa-96f5-5f680a7ee67f",
-            "order": 3
+            "order": 4
           },
           {
             "name": "ВКонтакте",
             "path": "articles/5S Chat/ВКонтакте",
             "id": "vkontakte",
             "uuid": "adadc669-4d7e-453a-8bfa-264eda50a670",
-            "order": 4
+            "order": 5
           }
         ]
       },
@@ -807,6 +807,25 @@
     ]
   },
   "materials": [
+    {
+      "path": "articles/5S Chat/Возможности 5S Chat",
+      "file": "vozmozhnosti-5s-chat.md",
+      "id": "vozmozhnosti-5s-chat",
+      "sha": "830706271a8b52451469228d5be2295973617c6d",
+      "title": "Возможности 5S Chat",
+      "type": "articles",
+      "order": 0,
+      "updated_at": "2026-12-28",
+      "date_kind": "created",
+      "added_at": "2026-12-28T13:52:36+03:00",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "kind": "created"
+        }
+      ],
+      "reading_time": 17
+    },
     {
       "path": "tips/5S AUTO/Маркировка/При продаже масла на розлив списалась вся бочка",
       "file": "pri-prodazhe-masla-na-rozliv-spisalas-vsya-bochka.md",
@@ -9934,11 +9953,11 @@
       "path": "articles/5S AUTO/Сообщения/Контакт-центр 5S Chat",
       "file": "kontakt-centr-5s-chat.md",
       "id": "kontakt-centr-5s-chat",
-      "sha": "1449bf2db8863996ff15f04ac353ed6247bc06a9",
-      "title": "Контакт-центр 5S Chat",
+      "sha": "5810c7dbe83bbebbc7f77b9c2026ec191a3eb53f",
+      "title": "Контакт-центр",
       "type": "articles",
       "order": 14,
-      "updated_at": "2026-12-27",
+      "updated_at": "2026-12-28",
       "date_kind": "updated",
       "added_at": "2026-09-03T15:39:23+03:00",
       "history": [
@@ -9961,13 +9980,17 @@
         {
           "date": "2026-12-27",
           "kind": "updated"
+        },
+        {
+          "date": "2026-12-28",
+          "kind": "updated"
         }
       ],
-      "reading_time": 14,
+      "reading_time": 12,
       "also_in": [
         {
           "path": "articles/5S Chat",
-          "order": 0
+          "order": 1
         }
       ]
     },
