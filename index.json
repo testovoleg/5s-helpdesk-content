@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T14:29:22+03:00",
+  "generated_at": "2026-12-28T14:50:30+03:00",
   "count": 704,
   "sections": {
     "tips": [
@@ -811,7 +811,7 @@
       "path": "articles/5S AUTO/Автосервис/Работа с Заказ-нарядами/Отчет по запчастям заказ-наряда",
       "file": "otchet-po-zapchastyam-zakaz-naryada.md",
       "id": "otchet-po-zapchastyam-zakaz-naryada",
-      "sha": "4276765f5d018e31115cca44c1bc29b113c425ab",
+      "sha": "0b7d965e957a3377f95b1c9c0eff4276cbf89f67",
       "title": "Отчет по запчастям заказ-наряда",
       "type": "articles",
       "order": 1,
@@ -828,7 +828,7 @@
           "kind": "updated"
         }
       ],
-      "reading_time": 7
+      "reading_time": 9
     },
     {
       "path": "articles/5S AUTO/Внешние обработки/Работа с внешними обработками",
@@ -1570,7 +1570,7 @@
       "path": "tips/5S AUTO/Автосервис/Не закрывается заказ-наряд, не снимается резерв",
       "file": "ne-poluchaetsya-snyat-rezerv-zakaz-naryad-ne-zakryvaetsya.md",
       "id": "ne-poluchaetsya-snyat-rezerv-zakaz-naryad-ne-zakryvaetsya",
-      "sha": "4a65005c71167da5e00f66791cfed285b8fc7941",
+      "sha": "bca4484e968cf914d2a7bb901c527045bddd708a",
       "title": "Не закрывается заказ-наряд: не снимается резерв",
       "type": "tips",
       "order": 0,
