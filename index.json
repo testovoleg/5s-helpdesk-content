@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T15:02:52+03:00",
+  "generated_at": "2026-12-28T17:28:19+03:00",
   "count": 691,
   "sections": {
     "tips": [
@@ -811,20 +811,24 @@
       "path": "articles/5S AUTO/Автосервис/Работа с Заказ-нарядами/Отчет по запчастям заказ-наряда",
       "file": "otchet-po-zapchastyam-zakaz-naryada.md",
       "id": "otchet-po-zapchastyam-zakaz-naryada",
-      "sha": "40307a58456b8c810efa04ac1a354c48c9dd68e8",
+      "sha": "39a102bca741c07e3f7020a339177e8a9735c0ad",
       "title": "Отчет по запчастям заказ-наряда",
       "type": "articles",
       "order": 1,
-      "updated_at": "2026-12-25",
-      "date_kind": "created",
+      "updated_at": "2026-12-28",
+      "date_kind": "updated",
       "added_at": "2026-12-25T17:20:06+03:00",
       "history": [
         {
           "date": "2026-12-25",
           "kind": "created"
+        },
+        {
+          "date": "2026-12-28",
+          "kind": "updated"
         }
       ],
-      "reading_time": 5
+      "reading_time": 11
     },
     {
       "path": "tips/5S AUTO/Маркировка/Как продавать автолампы поштучно, если на упаковке один код маркировки",
@@ -1332,11 +1336,11 @@
       "path": "tips/5S AUTO/Автосервис/Не закрывается заказ-наряд, не снимается резерв",
       "file": "ne-poluchaetsya-snyat-rezerv-zakaz-naryad-ne-zakryvaetsya.md",
       "id": "ne-poluchaetsya-snyat-rezerv-zakaz-naryad-ne-zakryvaetsya",
-      "sha": "c209d580ca12250381f24f5baba34c899c70a6ea",
+      "sha": "8bf6859b3eef0466e0f8ef5a4a2aa0f7fe2197e6",
       "title": "Не закрывается заказ-наряд: не снимается резерв",
       "type": "tips",
       "order": 0,
-      "updated_at": "2026-12-25",
+      "updated_at": "2026-12-28",
       "date_kind": "updated",
       "added_at": "2026-11-09T13:18:06+03:00",
       "history": [
@@ -1350,6 +1354,10 @@
         },
         {
           "date": "2026-12-25",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-28",
           "kind": "updated"
         }
       ]
