@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageOps
 
 from editorial import material, pictures, head
-from screens import plan, render, difference, local
+from screens import add_crop_option, crop_permissions, plan, render, difference, local
 
 
 def figure(im, label):
@@ -26,7 +26,7 @@ def delta(a, b):
     return mask.point(lambda x: 255 if x else 0)
 
 
-def inspect(rows, style, limit):
+def inspect(rows, style, limit, permitted):
     known = []
     failed = False
     for row in rows:
@@ -47,7 +47,7 @@ def inspect(rows, style, limit):
             known.append((p, thumb, im.size, hash(im.tobytes())))
             figures = []
             if "source" in row:
-                clean, expected, allowed = render(row, style)
+                clean, expected, allowed = render(row, style, allow_crop=p.name in permitted)
                 figures.append(figure(clean, "После обезличивания по плану"))
                 if "clean" in row:
                     with Image.open(row["clean"]) as copy:
@@ -63,6 +63,17 @@ def inspect(rows, style, limit):
                     figures.append(figure(changes, "Отличия от плана"))
                     if ImageChops.subtract(changes, allowed).getbbox():
                         yield "<strong>Изменения за пределами выделений</strong>"
+            elif "clean" in row:
+                # Планы mark-1c могут содержать только чистую копию без source.
+                with Image.open(row["clean"]) as clean:
+                    if (im.width < clean.width or im.height < clean.height) and p.name not in permitted:
+                        figures.append(figure(clean.convert("RGBA"), "Чистая копия"))
+                        if (style.get("profile") == "mark-1c" or "crop" in row
+                                or im.width == clean.width or im.height == clean.height):
+                            failed = True
+                            yield "<strong>Итог меньше чистой копии. Обрезка допустима только по прямой просьбе автора.</strong>"
+                        else:
+                            yield "<p>Изображение уменьшено. Сверьте все четыре края с чистой копией.</p>"
             figures.append(figure(im, "Итог"))
             old = row.get("previous")
             if old or (old := head(p)):
@@ -70,7 +81,7 @@ def inspect(rows, style, limit):
                     prior = src.convert("RGBA")
                 prior.info.clear()
                 if prior.size != im.size:
-                    yield "<p>Изменились размеры или пропорции</p>"
+                    yield "<p>Изменились размеры или пропорции. Сверьте все четыре края окна с исходником.</p>"
                     figures.append(figure(prior, "До изменения"))
                 elif difference(prior, im):
                     figures += [figure(prior, "До изменения"), figure(delta(prior, im), "Изменённые пиксели")]
@@ -82,11 +93,12 @@ def inspect(rows, style, limit):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("report", type=Path)
     parser.add_argument("--plan")
     parser.add_argument("--md")
     parser.add_argument("--max-mb", default=5, type=float)
+    add_crop_option(parser)
     args = parser.parse_args()
     target = local(args.report)
     if target.suffix != ".html" or not (args.plan or args.md):
@@ -104,13 +116,19 @@ def main():
         rows = ordered + [r for k, r in lookup.items() if not any(a["output"].name == k for a in ordered)]
     if not rows:
         parser.error("Нет локальных изображений")
+    try:
+        permitted = crop_permissions(rows, args.allow_crop)
+    except ValueError as exc:
+        parser.error(str(exc))
     with target.open("x", encoding="utf-8") as f:
         f.write("""<!doctype html><meta charset=utf-8><title>Сверка экранов</title>
         <style>body{font:16px system-ui;margin:3%}section{display:flex;overflow:auto}
         figure{margin:6px;min-width:32%;flex:1}img{width:100%}
         figure:has(input:checked){min-width:max-content}figure:has(input:checked) img{width:auto}
-        pre{white-space:pre-wrap}strong{color:#a00}</style><h1>Сверка экранов</h1>""")
-        stream = inspect(rows, style, args.max_mb*1024**2)
+        pre{white-space:pre-wrap}strong{color:#a00}</style><h1>Сверка экранов</h1>
+        <p>Проверьте заголовок, оба края и нижнюю панель каждого окна.
+        Обрезка допустима только по прямой просьбе автора для конкретного снимка.</p>""")
+        stream = inspect(rows, style, args.max_mb*1024**2, permitted)
         while True:
             try:
                 f.write(next(stream))

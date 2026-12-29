@@ -13,17 +13,16 @@ async function render(input, output, templates) {
   const shot = sharp(input);
   const { format, width, height } = await shot.metadata();
   if (format !== 'png') throw new Error('Нужен обезличенный исходник в PNG.');
-  // Веб-интерфейс сохраняет исходный масштаб. Снимок Telegram занимает весь экран телефона.
+  // Оба формата целиком помещаются между скруглениями и вырезом маски.
   const native = width === 360 && height === 800;
   if (!native && (width !== 1163 || height !== 2560)) {
     throw new Error('Поддерживаются исходники 360×800 и 1163×2560.');
   }
-  const screenWidth = native ? 360 : 376;
-  const screenHeight = native ? 800 : 836;
-  const left = native ? 19 : 11;
-  const top = native ? 49 : 15;
-  if (!native) shot.resize(screenWidth, screenHeight, { fit: 'cover', position: 'centre' });
-  const screen = await shot.ensureAlpha().raw().toBuffer();
+  const { data: screen, info } = await shot.resize(350, 770, { fit: 'inside' })
+    .ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: screenWidth, height: screenHeight } = info;
+  const left = 23 + Math.floor((350 - screenWidth) / 2);
+  const top = 50 + Math.floor((770 - screenHeight) / 2);
   const [black, white] = await Promise.all(masks.map(async file => {
     const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     if (info.width !== 400 || info.height !== 870 || info.channels !== 4) {
@@ -36,11 +35,16 @@ async function render(input, output, templates) {
   for (let y = 0; y < 870; y++) {
     const sy = Math.min(screenHeight - 1, Math.max(0, y - top));
     for (let x = 0; x < 400; x++) {
-      const sx = native && y < top ? 0 : Math.min(screenWidth - 1, Math.max(0, x - left));
+      // Над и под экраном продолжаем фон угла, чтобы не растягивать значки.
+      const sx = y < top || y >= top + screenHeight ? 0 : Math.min(screenWidth - 1, Math.max(0, x - left));
       const src = (sy * screenWidth + sx) * 4;
       const dst = (y * 400 + x) * 4;
       for (let c = 0; c < 3; c++) {
-        const blend = (white[dst + c] - black[dst + c]) * screen[src + c];
+        const visibility = white[dst + c] - black[dst + c];
+        if (visibility !== 255 && x >= left && x < left + screenWidth && y >= top && y < top + screenHeight) {
+          throw new Error('Рамка перекрывает часть снимка. Проверьте маски телефона.');
+        }
+        const blend = visibility * screen[src + c];
         // У нативной сборки целочисленное деление C#, у сборки Telegram — округление JS.
         canvas[dst + c] += native ? Math.trunc((blend + 127) / 255) : Math.round(blend / 255);
       }

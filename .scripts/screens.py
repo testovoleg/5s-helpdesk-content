@@ -61,12 +61,34 @@ def font(style, size):
     return ImageFont.truetype(name, size)
 
 
-def render(item, style):
+def add_crop_option(parser):
+    parser.add_argument("--allow-crop", metavar="ИМЯ.png", action="append", default=[],
+                        help="Только по прямой просьбе автора. Укажите имя итогового PNG для каждого разрешённого кадра.")
+
+
+def crop_permissions(rows, names):
+    # Разрешение действует только в текущем запуске. Старый план его не даёт.
+    outputs = [row["output"].name for row in rows]
+    for name in names:
+        if outputs.count(name) != 1:
+            raise ValueError(f"Для --allow-crop нужно уникальное имя выбранного PNG: {name}")
+    return set(names)
+
+
+def render(item, style, *, allow_crop=False):
     if digest(item["source"]) != item["sha256"].lower():
         raise ValueError(f"Изменён исходник {item['source']}")
     with Image.open(item["source"]) as src:
         if getattr(src, "is_animated", False):
             raise ValueError("Нужен статичный исходник")
+        full = (0, 0, *src.size)
+        crop = item.get("crop", full)
+        if not isinstance(crop, (list, tuple)) or len(crop) != 4 or any(type(v) is not int for v in crop):
+            raise ValueError("crop — четыре целых числа")
+        left, top, right, bottom = box(crop, src.size)
+        if tuple(crop) != full and not allow_crop:
+            raise ValueError(f"{item['source']}: обрезка запрещена без прямой просьбы автора. "
+                             "Уберите crop и задайте выделения на полном снимке.")
         clean = src.convert("RGBA")
     clean.info.clear()
     if item.get("redact") and "clean" not in item:
@@ -84,9 +106,7 @@ def render(item, style):
             if c-a > area[2]-area[0]+1 or d-b > area[3]-area[1]+1:
                 raise ValueError("Замена не помещается в поле")
             draw.text((area[0]-a, area[1]-b), edit["text"], "black", font=f)
-    crop = item.get("crop", [0, 0, *clean.size])
-    x, y, r, b = box(crop, clean.size)
-    out = clean.crop((x, y, r+1, b+1))
+    out = clean.copy() if tuple(crop) == full else clean.crop((left, top, right+1, bottom+1))
     mask = Image.new("L", out.size)
     draw = ImageDraw.Draw(out)
     allowed = ImageDraw.Draw(mask)
