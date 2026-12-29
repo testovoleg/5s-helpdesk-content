@@ -5,6 +5,11 @@
 .PARAMETER Marks
 Массив хеш-таблиц. Для frame и button задайте левый верхний и правый
 нижний углы по оси обводки, для arrow и menuArrow — начало и остриё.
+Вкладки форм выделяйте жёлтым текстовыделителем marker без рамки.
+Задайте углы внутри вкладки, включая крайние пиксели выделения.
+.EXAMPLE
+-Marks @(@{marker=110,258,205,274}, @{frame=649,276,706,298})
+Вкладка «Товары» и прямоугольная рамка кнопки «Отчет».
 .PARAMETER Hand
 Координаты кончика пальца. На снимке результата курсор обычно не нужен.
 #>
@@ -126,6 +131,17 @@ public static class ScreenshotMarks1C {
         }
     }
 
+    public static void Highlight(Bitmap image, int x, int y, int r, int b) {
+        if (r<x || b<y) throw new ArgumentException("Проверьте углы выделения маркером");
+        // Авторский текстовыделитель 1С. Белый фон становится #ffff8c,
+        // чёрные буквы остаются чёрными. У маркера нет обводки и тени.
+        for (int v=y; v<=b; v++)
+        for (int u=x; u<=r; u++) {
+            Color c = image.GetPixel(u,v);
+            image.SetPixel(u,v,Color.FromArgb(c.R,c.G,c.B*141/256));
+        }
+    }
+
     public static void Draw(Graphics g, Pen pen, string kind, int x, int y, int r, int b) {
         int dx=r-x, dy=b-y;
         using var path = new GraphicsPath();
@@ -228,7 +244,11 @@ try {
             $x,$y,$r,$b = $coords
             if ($x -lt 0 -or $x -ge $w -or $r -lt 0 -or $r -ge $w -or
                 $y -lt 0 -or $y -ge $h -or $b -lt 0 -or $b -ge $h) { throw "За границами снимка: $coords" }
-            [ScreenshotMarks1C]::Draw($g,$pen,$kind.ToLowerInvariant(),$x,$y,$r,$b)
+            if ($kind -eq 'marker') {
+                [ScreenshotMarks1C]::Highlight($image,$x,$y,$r,$b)
+            } else {
+                [ScreenshotMarks1C]::Draw($g,$pen,$kind.ToLowerInvariant(),$x,$y,$r,$b)
+            }
         }
         $g.Flush()
         [ScreenshotMarks1C]::Apply($image,$mask,0,0,$false)

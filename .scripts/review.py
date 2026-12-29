@@ -1,5 +1,6 @@
 """Редакторская проверка одного материала без изменения контента."""
 import argparse
+import difflib
 import json
 import re
 from collections import Counter
