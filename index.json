@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28T17:45:13+03:00",
-  "count": 691,
+  "generated_at": "2026-12-29T07:15:33+03:00",
+  "count": 692,
   "sections": {
     "tips": [
       {
@@ -807,6 +807,29 @@
     ]
   },
   "materials": [
+    {
+      "path": "articles/5S Chat/Возможности 5S Chat",
+      "file": "vozmozhnosti-5s-chat.md",
+      "id": "vozmozhnosti-5s-chat",
+      "sha": "31b76c42a2f8e73c661bf53a44bd9555d0077f5d",
+      "title": "Возможности 5S Chat",
+      "type": "articles",
+      "order": 0,
+      "updated_at": "2026-12-29",
+      "date_kind": "created",
+      "added_at": "2026-12-29T07:13:31+03:00",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "kind": "created"
+        },
+        {
+          "date": "2026-12-29",
+          "kind": "created"
+        }
+      ],
+      "reading_time": 17
+    },
     {
       "path": "articles/5S AUTO/Автосервис/Работа с Заказ-нарядами/Отчет по запчастям заказ-наряда",
       "file": "otchet-po-zapchastyam-zakaz-naryada.md",
@@ -9808,11 +9831,11 @@
       "path": "articles/5S AUTO/Сообщения/Контакт-центр 5S Chat",
       "file": "kontakt-centr-5s-chat.md",
       "id": "kontakt-centr-5s-chat",
-      "sha": "7ad2c3044a7fce0c8d36d637f9e87522601240b7",
-      "title": "Контакт-центр 5S Chat",
+      "sha": "6b3dfa16d01874b562ed8f1379f28d3ec9873163",
+      "title": "Контакт-центр",
       "type": "articles",
       "order": 14,
-      "updated_at": "2026-12-03",
+      "updated_at": "2026-12-28",
       "date_kind": "updated",
       "added_at": "2026-09-03T15:39:23+03:00",
       "history": [
@@ -9827,13 +9850,17 @@
         {
           "date": "2026-12-03",
           "kind": "updated"
+        },
+        {
+          "date": "2026-12-28",
+          "kind": "updated"
         }
       ],
-      "reading_time": 14,
+      "reading_time": 12,
       "also_in": [
         {
           "path": "articles/5S Chat",
-          "order": 0
+          "order": 5
         }
       ]
     },
