@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T07:15:33+03:00",
+  "generated_at": "2026-12-29T08:40:09+03:00",
   "count": 692,
   "sections": {
     "tips": [
@@ -498,6 +498,13 @@
         "order": 2,
         "sections": [
           {
+            "name": "Работа с приложением",
+            "path": "articles/5S Chat/Работа с приложением",
+            "id": "rabota-s-prilozheniem",
+            "uuid": "2a89e53e-c7a8-466a-9ab8-0ae430b5643c",
+            "order": 0
+          },
+          {
             "name": "MAX",
             "path": "articles/5S Chat/MAX",
             "id": "max",
@@ -808,10 +815,10 @@
   },
   "materials": [
     {
-      "path": "articles/5S Chat/Возможности 5S Chat",
+      "path": "articles/5S Chat/Работа с приложением/Возможности 5S Chat",
       "file": "vozmozhnosti-5s-chat.md",
       "id": "vozmozhnosti-5s-chat",
-      "sha": "31b76c42a2f8e73c661bf53a44bd9555d0077f5d",
+      "sha": "da015b7280ada4bd72212e160e321c8e30461bc3",
       "title": "Возможности 5S Chat",
       "type": "articles",
       "order": 0,
@@ -9831,7 +9838,7 @@
       "path": "articles/5S AUTO/Сообщения/Контакт-центр 5S Chat",
       "file": "kontakt-centr-5s-chat.md",
       "id": "kontakt-centr-5s-chat",
-      "sha": "6b3dfa16d01874b562ed8f1379f28d3ec9873163",
+      "sha": "0a76bc6f7d5a7cd13b36295815611507c950c641",
       "title": "Контакт-центр",
       "type": "articles",
       "order": 14,
