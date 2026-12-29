@@ -5,13 +5,18 @@ import re
 from collections import Counter
 from datetime import date
 from pathlib import Path
-from editorial_checks import INTERNAL, SITE, layout_findings, mask, wording
+from editorial_checks import INTERNAL, SITE, draft_comment_errors, layout_findings, mask, wording
 
 from editorial import ROOT, checks, meta, material, status, pictures, fingerprint, head
 
 
-def audit(text, tip=False, publish=False):
+def audit(text, tip=False, publish=False, *, check_comments=True):
     errors, notes = [], []
+    invalid_comments = set()
+    if check_comments:
+        for row, message, _ in draft_comment_errors(text):
+            invalid_comments.add(row)
+            errors.append(f"{row} · {message}")
     masked = mask(text)
     sections = checks.split_h2_sections(masked)
     if tip:
@@ -55,7 +60,7 @@ def audit(text, tip=False, publish=False):
             indent = None
         if wording(line, raw):
             notes.append(f"{n} · Проверьте термин, пробелы или повтор")
-        if INTERNAL.search(source[n-1]):
+        if n not in invalid_comments and INTERNAL.search(source[n-1]):
             (errors if publish else notes).append(f"{n} · {raw.strip()}")
         elif publish and SITE.search(source[n-1]):
             errors.append(f"{n} · Проверьте внутренний адрес сайта")

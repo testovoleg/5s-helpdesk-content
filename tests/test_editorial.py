@@ -35,7 +35,7 @@ class Editing(unittest.TestCase):
         self.assertEqual(review.audit("Загрузите файл `.epf` или другой.\n**Теги:** тест"), ([], []))
 
     def test_publication(self):
-        text = "> 🛠 Комментарий для черновика: проверить\n**Теги:** тест"
+        text = "> 🛠 Комментарий для черновика: *проверить*\n**Теги:** тест"
         self.assertFalse(review.audit(text)[0])
         self.assertTrue(review.audit(text, publish=True)[0])
 

@@ -5,14 +5,46 @@ from urllib.parse import unquote
 
 from editorial import checks
 
-INTERNAL = re.compile(
-    r"комментарий для черновика|<sub>\s*(?:тикеты?|источник|черновик обновл[её]н)\s*:"
-    r"|^\s*\*\*(?:источник|тикеты?):\*\*|^######\s+\*?опубликовано"
-    r"|<!--.*(?:TODO|провер|уточн|замен|служебный|для редактора|для редакции)"
-    r"|support\.5systems\.ru/[^\s]*ticket/"
+COMMENT_EXAMPLE = "> 🛠 Комментарий для черновика: *Проверить в программе.*"
+COMMENT_MARK = re.compile(
+    r"комментарий\s+для\s+черновика\b"
     r"|🛠\ufe0f?\s*[*_]*(?:проверить|уточнить|заменить|переснять|исправить|TODO|"
-    r"для редактора|вопрос автору|редакторск\w+|служебн\w+|черновик|комментарий)\b", re.I)
+    r"для редактора|вопрос автору|редакторск\w+|служебн\w+|черновик|комментарий)\b"
+    r"|^\s*>\s*(?:🛠|[*_]*Комментарий:)"
+    r"|^\s*(?:>\s*)?[*_]*(?:для редакции|для редактора|редакторская пометка|TODO)\b", re.I)
+HTML_COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.S)
+HIDDEN_MARK = re.compile(r"🛠|\b(?:TODO\b|FIXME\b|провер|уточн|замен|пересня|сверить|комментарий|"
+                         r"служебн|для редактора|для редакции|для автора|черновик|редакторск|вопрос автору)", re.I)
+INTERNAL = re.compile(
+    COMMENT_MARK.pattern + r"|<sub>\s*(?:тикеты?|источник|черновик обновл[её]н)\s*:"
+    r"|^\s*\*\*(?:источник|тикеты?):\*\*|^######\s+\*?опубликовано"
+    r"|support\.5systems\.ru/[^\s]*ticket/", re.I)
 SITE = re.compile(r"https?://kb\.5systems\.ru/", re.I)
+
+
+def draft_comment_errors(text):
+    """Строка, подсказка и исходная пометка без привязки к номеру строки."""
+    source = checks.mask_code(text)
+    raw = text.splitlines()
+    for match in HTML_COMMENT.finditer(source):
+        if COMMENT_MARK.search(match[0]) or HIDDEN_MARK.search(match[0]):
+            row = source.count("\n", 0, match.start()) + 1
+            value = text[match.start():match.end()]
+            yield row, f"Пометка скрыта в HTML-комментарии. Образец: {COMMENT_EXAMPLE}", value
+
+    visible = HTML_COMMENT.sub(lambda m: "\n" * m[0].count("\n"), source)
+    for row, line in enumerate(visible.splitlines(), 1):
+        if not COMMENT_MARK.search(line):
+            continue
+        value = raw[row-1].strip()
+        prefix = re.fullmatch(r"> 🛠\ufe0f? Комментарий для черновика: (.*)", value)
+        if not prefix:
+            reason = "Добавьте метку 🛠" if "🛠" not in value else "Проверьте цитату и метку пометки"
+        elif not re.fullmatch(r"\*(?=\S)(?:[^*]|\*\*[^*]+\*\*)+(?<!\s)\*", prefix[1]):
+            reason = "Выделите весь текст пометки после метки курсивом"
+        else:
+            continue
+        yield row, f"{reason}. Образец: {COMMENT_EXAMPLE}", value
 
 
 def wording(line, raw):

@@ -13,6 +13,38 @@ def notes(text):
 
 
 class EditorialChecks(unittest.TestCase):
+    def test_draft_comments(self):
+        sample = "> 🛠 Комментарий для черновика: *Проверить в программе.*"
+        for good in (sample, "   " + sample, sample.replace("🛠", "🛠️"),
+                     sample.replace("программе", "**программе**")):
+            with self.subTest(good=good):
+                text = good + "\n\n**Теги:** тест"
+                self.assertFalse(audit(text)[0])
+                self.assertTrue(audit(text, publish=True)[0])
+                self.assertTrue(list(publication(text, "a.md", set())))
+        for bad in (sample[2:], sample.replace("🛠 ", ""), sample.replace(">", "-"),
+                    sample.replace("Комментарий для черновика:", "**Комментарий для черновика:**"),
+                    sample.replace("*", ""), sample.replace("*", "**"), sample.replace(" в ", "* в *"),
+                    sample.split(":")[0] + ": **", "> *Комментарий: проверить*",
+                    "🛠 Проверить настройки", "<!-- " + sample + " -->",
+                    "<!--\nДля редакции. Нужен снимок.\n-->", "<!-- TODO: уточнить -->",
+                    "Текст <!-- 🛠 Комментарий для черновика: проверить -->", "<!--\n" + sample):
+            with self.subTest(bad=bad):
+                text = "# Тест\n\n" + bad + "\n\n**Теги:** тест"
+                errors, _ = audit(text)
+                self.assertEqual(len(errors), 1)
+                self.assertTrue(errors[0].startswith("3 · "))
+                self.assertIn(sample, errors[0])
+                self.assertTrue(list(publication(text, "a.md", set())))
+
+    def test_draft_exceptions(self):
+        text = ("<!-- раздел -->\n`<!-- TODO -->`\n```md\n> Комментарий для черновика: текст\n```\n"
+                "Заполните поле «Комментарий».\n🛠️ Также в релиз вошли исправления.\n**Теги:** тест")
+        self.assertFalse(audit(text, publish=True)[0])
+        self.assertFalse(list(publication(text, "a.md", set())))
+        for line in ("<sub>Тикет: пример</sub>", "<sub>Источник: пример</sub>", "###### *Опубликовано*"):
+            self.assertFalse(audit(line + "\n" + text)[0])
+
     def test_release_and_internal(self):
         release = "🛠️ Также в релиз вошел ряд небольших усовершенствований."
         for line, blocked in [(release, False), ("🛠 Обновили справочник", False),
@@ -21,6 +53,7 @@ class EditorialChecks(unittest.TestCase):
                               ("🛠 Проверить настройки", True),
                               ("<!-- TODO: заменить -->", True),
                               ("<!-- Для редакции. Нужен новый снимок. -->", True),
+                              ("<!-- <sub>Тикет: пример</sub> -->", True),
                               ("<sub>Источник: пример</sub>", True),
                               ("<sub>Тикет: пример</sub>", True),
                               ("[Тема](https://kb.5systems.ru/tips/a)", True),

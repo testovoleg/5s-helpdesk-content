@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T12:46:59+03:00",
+  "generated_at": "2026-12-29T13:03:29+03:00",
   "count": 704,
   "sections": {
     "tips": [
@@ -811,7 +811,7 @@
       "path": "articles/5S AUTO/Автосервис/Работа с Заказ-нарядами/Отчет по запчастям заказ-наряда",
       "file": "otchet-po-zapchastyam-zakaz-naryada.md",
       "id": "otchet-po-zapchastyam-zakaz-naryada",
-      "sha": "70c095e18dad82a422e997e9bcc1a48a9d077247",
+      "sha": "6c8fc19221fc1d5c50f3e348d0f135482e3bf84a",
       "title": "Отчет по запчастям заказ-наряда",
       "type": "articles",
       "order": 1,
@@ -936,7 +936,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Управление приложением 5S LINK v2",
       "file": "upravlenie-prilozheniem-5s-link-v2.md",
       "id": "upravlenie-prilozheniem-5s-link-v2",
-      "sha": "f48a5e2d0b0026c562be4547436f34ed1c053055",
+      "sha": "427f776e507aa2b0879e38cf82926bd41bf50eda",
       "title": "Управление приложением 5S LINK v2",
       "type": "articles",
       "order": 4,
@@ -1016,7 +1016,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Интерфейс 5S LINK v2",
       "file": "interfeys-5s-link-v2.md",
       "id": "interfeys-5s-link-v2",
-      "sha": "322c1dab18a00d7fff6713620608714d8faa2ff8",
+      "sha": "fa07b97bbc1fcd8e2aba55a530c8b5ed69390f1b",
       "title": "Интерфейс 5S LINK v2",
       "type": "articles",
       "order": 0,
@@ -1574,7 +1574,7 @@
       "path": "tips/5S AUTO/Автосервис/Не закрывается заказ-наряд, не снимается резерв",
       "file": "ne-poluchaetsya-snyat-rezerv-zakaz-naryad-ne-zakryvaetsya.md",
       "id": "ne-poluchaetsya-snyat-rezerv-zakaz-naryad-ne-zakryvaetsya",
-      "sha": "91a779462d7df4b29268e779333c0f889af34437",
+      "sha": "f2282b8174aefb3ba444ab257567c475d6c24ef7",
       "title": "Не закрывается заказ-наряд: не снимается резерв",
       "type": "tips",
       "order": 0,

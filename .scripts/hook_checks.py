@@ -7,7 +7,7 @@ from urllib.parse import unquote, urlsplit
 from editorial import checks, meta
 from git_snapshot import article, git, paths
 from review import audit
-from editorial_checks import INTERNAL, SITE, layout_findings, mask
+from editorial_checks import INTERNAL, SITE, draft_comment_errors, layout_findings, mask
 
 RASTER = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".tiff", ".tif"}
 
@@ -57,8 +57,9 @@ def publication(text, name, pending):
     """Только служебные пометки и ссылки в тексте, без примеров кода."""
     masked = checks.mask_code(text)
     lines = masked.splitlines()
+    invalid = {row for row, _, _ in draft_comment_errors(text)}
     for n, line in enumerate(lines, 1):
-        if INTERNAL.search(line):
+        if n in invalid or INTERNAL.search(line):
             yield n, "Уберите служебную пометку из версии для сайта", line.strip()
         elif SITE.search(line):
             yield n, "Замените внутренний URL относительной ссылкой для сайта", line.strip()
@@ -74,6 +75,7 @@ def publication(text, name, pending):
 
 def layout(text):
     """Блокировать только однозначные нарушения."""
+    yield from draft_comment_errors(text)
     for row, message, key, strict in layout_findings(text, mask(text)):
         if strict:
             yield row, message, key
@@ -95,7 +97,8 @@ def check_materials(folder, base, changed, target=None):
         previous = git("show", base + ":" + old).decode("utf-8-sig") if old in before else ""
         if article(name):
             tip = name.startswith("tips/")
-            findings, notes = audit(text, tip)
+            # Пометки сравниваем в layout по исходному тексту, без номера строки.
+            findings, notes = audit(text, tip, check_comments=False)
             prior_layout = Counter((msg, key) for _, msg, key in layout(previous))
             blocking = set()
             for n, msg, key in layout(text):
@@ -105,7 +108,7 @@ def check_materials(folder, base, changed, target=None):
                     print(f"РАНЕЕ {name}:{n}: {msg}")
                 else:
                     errors.append(f"{name}:{n}: {msg}")
-            known = Counter(audit(previous, tip)[0]) if previous else Counter()
+            known = Counter(audit(previous, tip, check_comments=False)[0]) if previous else Counter()
             for message in findings:
                 # Номера строк не входят в ключ, иначе сдвиг текста превращает старую ошибку в новую.
                 line = next((n for n, s in enumerate(text.splitlines(), 1)

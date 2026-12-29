@@ -153,9 +153,37 @@ class Hooks(unittest.TestCase):
         self.git("add", DOC)
         self.assertIn("обёртку", self.git("commit", "-m", "new issue", fail=True))
 
+    def test_draft_comment_in_index(self):
+        hidden = "<!-- 🛠 Комментарий для черновика: проверить -->"
+        visible = "> 🛠 Комментарий для черновика: *Проверить в программе.*"
+        current = self.git("show", "HEAD:" + TIP)
+        self.write(TIP, current + "\n" + hidden + "\n")
+        self.git("add", TIP)
+        self.write(TIP, current + "\n" + visible + "\n")
+        output = self.git("commit", "-m", "hidden", fail=True)
+        self.assertIn(f"{TIP}:{len(current.splitlines())+2}:", output)
+        self.assertIn(visible, output)
+        self.assertEqual(self.git("rev-parse", "HEAD").strip(), self.base)
+        self.git("add", TIP)
+        self.git("commit", "-qm", "visible")
+
+    def test_existing_draft_comment(self):
+        bad = "> 🛠 Комментарий для черновика: проверить"
+        self.write(DOC, TEXT + bad + "\n")
+        self.git("add", DOC)
+        self.git("-c", "core.hooksPath=.empty", "commit", "-qm", "legacy")
+        shifted = TEXT + "Новый абзац.\n\n" + bad + "\n"
+        self.write(DOC, shifted)
+        self.git("add", DOC)
+        self.git("commit", "-qm", "shift")
+        for text in (shifted + bad + "\n", shifted.replace("проверить", "уточнить")):
+            self.write(DOC, text)
+            self.git("add", DOC)
+            self.assertIn("курсивом", self.git("commit", "-m", "bad", fail=True))
+
     def test_push_checks_committed_files_and_destination(self):
         self.git("init", "--bare", "-q", "remote.git")
-        self.write(DOC, TEXT + "\n> 🛠 Комментарий для черновика: проверить\n")
+        self.write(DOC, TEXT + "\n> 🛠 Комментарий для черновика: *проверить*\n")
         self.git("add", DOC)
         self.git("commit", "-qm", "draft")
         self.write(DOC, TEXT)
