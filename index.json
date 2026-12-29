@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T10:36:24+03:00",
+  "generated_at": "2026-12-29T11:58:43+03:00",
   "count": 692,
   "sections": {
     "tips": [
@@ -1206,16 +1206,20 @@
       "path": "tips/5S AUTO/Автосервис/Не закрывается заказ-наряд, отрицательный резерв",
       "file": "ne-poluchaetsya-zakryt-zakaz-naryad-otricatelnyy-rezerv.md",
       "id": "ne-poluchaetsya-zakryt-zakaz-naryad-otricatelnyy-rezerv",
-      "sha": "159a6fdaad20a04359584d6179542bde07ba5e10",
+      "sha": "c74625b812e556bf9137c1c61bbea6cf469ad2d6",
       "title": "Не закрывается заказ-наряд: отрицательный резерв",
       "type": "tips",
       "order": 0,
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-12-29",
       "date_kind": "updated",
       "added_at": "2026-11-27T15:29:43+03:00",
       "history": [
         {
           "date": "2026-11-27",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-29",
           "kind": "updated"
         }
       ]
