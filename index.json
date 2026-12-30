@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T17:01:42+03:00",
+  "generated_at": "2026-12-30T17:09:26+03:00",
   "count": 704,
   "sections": {
     "tips": [
@@ -952,7 +952,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Управление приложением 5S LINK v2",
       "file": "upravlenie-prilozheniem-5s-link-v2.md",
       "id": "upravlenie-prilozheniem-5s-link-v2",
-      "sha": "427f776e507aa2b0879e38cf82926bd41bf50eda",
+      "sha": "a455ce2beff0b4c62b2b5abd138b87f845cda977",
       "title": "Управление приложением 5S LINK v2",
       "type": "articles",
       "order": 4,
@@ -1007,7 +1007,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Запись на ремонт через 5S LINK v2",
       "file": "zapis-na-remont-cherez-5s-link-v2.md",
       "id": "zapis-na-remont-cherez-5s-link-v2",
-      "sha": "053d770758d721e85d0a7a29b241001a45d5defc",
+      "sha": "28bfdde9ceab28839aa9eca126acdb0edad6ef48",
       "title": "Запись на ремонт через 5S LINK v2",
       "type": "articles",
       "order": 1,
@@ -1032,7 +1032,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Интерфейс 5S LINK v2",
       "file": "interfeys-5s-link-v2.md",
       "id": "interfeys-5s-link-v2",
-      "sha": "fa07b97bbc1fcd8e2aba55a530c8b5ed69390f1b",
+      "sha": "c655c11eb3580cd025a3abc81f8e57eba469566e",
       "title": "Интерфейс 5S LINK v2",
       "type": "articles",
       "order": 0,
@@ -1057,7 +1057,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Регистрация и авторизация в 5S LINK v2",
       "file": "registraciya-i-avtorizaciya-v-5s-link-v2.md",
       "id": "registraciya-i-avtorizaciya-v-5s-link-v2",
-      "sha": "0e0bac8376fb896c37283da2405976ba2224bb46",
+      "sha": "85f071058ed20f188f4c981080c47d7c721f8f24",
       "title": "Регистрация и авторизация в 5S LINK v2",
       "type": "articles",
       "order": 2,
@@ -7229,11 +7229,11 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Внешние пользователи",
       "file": "vneshnie-polzovateli.md",
       "id": "vneshnie-polzovateli",
-      "sha": "99543e2f352169d918a1b8f454b8b11267c0b713",
+      "sha": "2150ffe73ea04d2ff8df8c869781d475e4de51f4",
       "title": "Внешние пользователи",
       "type": "articles",
       "order": 7,
-      "updated_at": "2026-12-11",
+      "updated_at": "2026-12-30",
       "date_kind": "updated",
       "added_at": "2026-09-09T15:38:29+03:00",
       "history": [
@@ -7247,6 +7247,10 @@
         },
         {
           "date": "2026-12-11",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-30",
           "kind": "updated"
         }
       ],
@@ -7262,11 +7266,11 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Настройка каталога услуг",
       "file": "nastroyka-kataloga-uslug.md",
       "id": "nastroyka-kataloga-uslug",
-      "sha": "73b591bcea3869bc14b2118cd4e19fa9c7491a3a",
+      "sha": "19d6260c62dacb694957934d6b6c500368a8aad6",
       "title": "Настройка каталога услуг",
       "type": "articles",
       "order": 5,
-      "updated_at": "2026-12-11",
+      "updated_at": "2026-12-30",
       "date_kind": "updated",
       "added_at": "2026-09-09T15:38:29+03:00",
       "history": [
@@ -7280,6 +7284,10 @@
         },
         {
           "date": "2026-12-11",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-30",
           "kind": "updated"
         }
       ],
@@ -7295,11 +7303,11 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Настройка приложения 5S LINK v2",
       "file": "nastroyka-prilozheniya-5s-link-v2.md",
       "id": "nastroyka-prilozheniya-5s-link-v2",
-      "sha": "600ab0f3b4a0ba33f91f82658ee44b1a39df2662",
+      "sha": "248de25253f445d760384d675cc9347cb35fbd44",
       "title": "Настройка интеграции программы с 5S LINK v2",
       "type": "articles",
       "order": 3,
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-30",
       "date_kind": "updated",
       "added_at": "2026-09-09T15:38:29+03:00",
       "history": [
@@ -7326,6 +7334,10 @@
         {
           "date": "2026-12-15",
           "kind": "updated"
+        },
+        {
+          "date": "2026-12-30",
+          "kind": "updated"
         }
       ],
       "reading_time": 17,
@@ -7340,11 +7352,11 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Настройка филиалов компании",
       "file": "nastroyka-filialov-kompanii.md",
       "id": "nastroyka-filialov-kompanii",
-      "sha": "4ce1794ac88d8dee3babdfb77bd5a6d1505038f7",
+      "sha": "e3117554388537b861d8d90a2f6de9ba3ddd5d9e",
       "title": "Настройка филиалов компании",
       "type": "articles",
       "order": 6,
-      "updated_at": "2026-12-11",
+      "updated_at": "2026-12-30",
       "date_kind": "updated",
       "added_at": "2026-09-09T15:38:29+03:00",
       "history": [
@@ -7358,6 +7370,10 @@
         },
         {
           "date": "2026-12-11",
+          "kind": "updated"
+        },
+        {
+          "date": "2026-12-30",
           "kind": "updated"
         }
       ],
