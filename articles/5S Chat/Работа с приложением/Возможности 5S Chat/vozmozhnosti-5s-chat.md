@@ -2,8 +2,6 @@
 
 <table><tr><td><b>Время чтения:</b> 17 мин.</td><td><b>Создано:</b> 29.12.2026</td></tr></table>
 
-**5S Chat** — приложение для общения с клиентами и коллегами на компьютере и телефоне. Оно входит в состав [контакт-центра 5SYSTEMS](../../../5S%20AUTO/%D0%A1%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D1%8F/%D0%9A%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82-%D1%86%D0%B5%D0%BD%D1%82%D1%80%205S%20Chat/kontakt-centr-5s-chat.md). В этой инструкции вы узнаете, как войти в приложение, найти переписку, ответить клиенту и передать файлы в 5S AUTO.
-
 ## Содержание
 
 - [Как устроен 5S Chat](#как-устроен-5s-chat)
@@ -16,6 +14,8 @@
 - [7. Профиль и уведомления](#7-профиль-и-уведомления)
 
 ## Как устроен 5S Chat
+
+**5S Chat** — приложение для общения с клиентами и коллегами на компьютере и телефоне. Оно входит в состав [контакт-центра 5SYSTEMS](../../../5S%20AUTO/%D0%A1%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D1%8F/%D0%9A%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82-%D1%86%D0%B5%D0%BD%D1%82%D1%80%205S%20Chat/kontakt-centr-5s-chat.md). В этой инструкции вы узнаете, как войти в приложение, найти переписку, ответить клиенту и передать файлы в 5S AUTO.
 
 **5S Chat** объединяет переписку с клиентами из разных каналов связи. Например, клиент пишет в MAX, чтобы записаться на замену колодок. Вы отвечаете в [5S Chat](https://chat.5systems.ru/), клиент получает ответ в MAX, а история разговора сохраняется в 5S AUTO.
 
@@ -66,7 +66,9 @@
 3. Введите пароль и подтвердите вход. Если откроется страница с запросом доступа, проверьте выбранную учётную запись и разрешите вход в 5S Chat.
 4. Если имя в профиле ещё не задано, введите имя и фамилию и нажмите **«Сохранить»**. По этому имени коллеги смогут найти вас и упомянуть в группе.
 
-[<img src="attachments/06-5s-chat-server.png" width="200" alt="Экран входа в 5S Chat">](attachments/06-5s-chat-server.png) [<img src="attachments/07-5s-chat-avtorizaciya-login.png" width="200" alt="Ввод логина в 5S Cloud на iPhone">](attachments/07-5s-chat-avtorizaciya-login.png) [<img src="attachments/08-5s-chat-avtorizaciya-parol.png" width="200" alt="Пример ввода пароля в 5S Cloud на iPhone">](attachments/08-5s-chat-avtorizaciya-parol.png) [<img src="attachments/09-5s-chat-imya.png" width="200" alt="Имя и фамилия при первом входе">](attachments/09-5s-chat-imya.png)
+[<img src="attachments/06-5s-chat-server.png" width="272" alt="Экран входа в 5S Chat">](attachments/06-5s-chat-server.png) [<img src="attachments/07-5s-chat-avtorizaciya-login.png" width="272" alt="Ввод логина в 5S Cloud на iPhone">](attachments/07-5s-chat-avtorizaciya-login.png)
+
+[<img src="attachments/08-5s-chat-avtorizaciya-parol.png" width="272" alt="Пример ввода пароля в 5S Cloud на iPhone">](attachments/08-5s-chat-avtorizaciya-parol.png) [<img src="attachments/09-5s-chat-imya.png" width="272" alt="Имя и фамилия при первом входе">](attachments/09-5s-chat-imya.png)
 
 Если администратор выдал отдельные логин и пароль для чата, воспользуйтесь кнопкой **«Войти по паролю»**, когда она доступна.
 
