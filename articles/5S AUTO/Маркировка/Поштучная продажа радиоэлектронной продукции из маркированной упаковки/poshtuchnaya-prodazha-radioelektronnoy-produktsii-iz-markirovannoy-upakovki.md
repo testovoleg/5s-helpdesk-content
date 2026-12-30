@@ -2,6 +2,8 @@
 
 <table><tr><td><b>Время чтения:</b> 16 мин.</td><td><b>Создано:</b> 30.12.2026</td></tr></table>
 
+###### *Опубликовано 30.12.2026: [https://kb.5systems.ru/articles/5s-auto/markirovka/poshtuchnaya-prodazha-radioelektronnoy-produktsii-iz-markirovannoy-upakovki](https://kb.5systems.ru/articles/5s-auto/markirovka/poshtuchnaya-prodazha-radioelektronnoy-produktsii-iz-markirovannoy-upakovki)*
+
 > *Автоматический вывод из оборота с причиной «Фасовка» доступен с версии конфигурации 5S AUTO **2.8.5.26**.*
 
 > 🛠 Комментарий для черновика: *Уточнить официальный номер релиза для шапки статьи. В примерах использованы тестовые данные. Карточку без остатков и записанное поступление сверили в учебной базе 5S AUTO 2.8.5.27. Тестовый код ввели через «Действия» → «Ввести код». Сканер и проверку через API не использовали.*
