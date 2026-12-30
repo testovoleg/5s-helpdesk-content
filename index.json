@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-30T13:06:19+03:00",
-  "count": 692,
+  "generated_at": "2026-12-30T17:03:20+03:00",
+  "count": 693,
   "sections": {
     "tips": [
       {
@@ -383,7 +383,7 @@
                 "path": "articles/5S AUTO/Маркировка/Интеграция с ТС ПИоТ",
                 "id": "integraciya-s-ts-piot",
                 "uuid": "3452de6a-d855-4b1c-97e4-e35ef245ca0a",
-                "order": 8
+                "order": 9
               }
             ]
           },
@@ -815,6 +815,25 @@
   },
   "materials": [
     {
+      "path": "articles/5S AUTO/Маркировка/Поштучная продажа радиоэлектронной продукции из маркированной упаковки",
+      "file": "poshtuchnaya-prodazha-radioelektronnoy-produktsii-iz-markirovannoy-upakovki.md",
+      "id": "poshtuchnaya-prodazha-radioelektronnoy-produktsii-iz-markirovannoy-upakovki",
+      "sha": "f12cf1fd32dcc94c818e6484de3996b5b3936fa2",
+      "title": "Поштучная продажа радиоэлектронной продукции из маркированной упаковки",
+      "type": "articles",
+      "order": 4,
+      "updated_at": "2026-12-30",
+      "date_kind": "created",
+      "added_at": "2026-12-30T17:03:17+03:00",
+      "history": [
+        {
+          "date": "2026-12-30",
+          "kind": "created"
+        }
+      ],
+      "reading_time": 16
+    },
+    {
       "path": "articles/5S Chat/Работа с приложением/Возможности 5S Chat",
       "file": "vozmozhnosti-5s-chat.md",
       "id": "vozmozhnosti-5s-chat",
@@ -864,17 +883,21 @@
       "path": "tips/5S AUTO/Маркировка/Как продавать автолампы поштучно, если на упаковке один код маркировки",
       "file": "kak-prodavat-avtolampy-poshtuchno-esli-na-upakovke-odin-kod-markirovki.md",
       "id": "kak-prodavat-avtolampy-poshtuchno-esli-na-upakovke-odin-kod-markirovki",
-      "sha": "555dfd592e7a40d5e46461b81dccf713e509073b",
+      "sha": "20e266ce6cd49a282ab63b0c004ba2fe29d7eff8",
       "title": "Как продавать автолампы поштучно, если код маркировки один на всю коробку",
       "type": "tips",
       "order": 2,
-      "updated_at": "2026-12-18",
-      "date_kind": "created",
+      "updated_at": "2026-12-30",
+      "date_kind": "updated",
       "added_at": "2026-12-18T17:14:18+03:00",
       "history": [
         {
           "date": "2026-12-18",
           "kind": "created"
+        },
+        {
+          "date": "2026-12-30",
+          "kind": "updated"
         }
       ]
     },
@@ -7397,7 +7420,7 @@
       "sha": "cc15455a3d2156c0038f0f1a6416e80f95930feb",
       "title": "Инвентаризация кодов маркировки",
       "type": "articles",
-      "order": 4,
+      "order": 5,
       "updated_at": "2026-05-21",
       "date_kind": "updated",
       "added_at": "2026-09-09T10:36:12+03:00",
@@ -7447,7 +7470,7 @@
       "sha": "01244d7c4944fd4e9b647846a3ec63f79d5e656e",
       "title": "Настройка интеграции с Честным знаком",
       "type": "articles",
-      "order": 6,
+      "order": 7,
       "updated_at": "2026-12-15",
       "date_kind": "updated",
       "added_at": "2026-09-09T10:36:12+03:00",
@@ -7501,7 +7524,7 @@
       "sha": "514b71db4edad772390b0e98f6d19142c2b4df20",
       "title": "Получение токена доступа к API Честного знака",
       "type": "articles",
-      "order": 7,
+      "order": 8,
       "updated_at": "2026-04-27",
       "date_kind": "updated",
       "added_at": "2026-09-09T10:36:12+03:00",
@@ -7520,7 +7543,7 @@
       "sha": "745318cb2d6a437e5094502c0b95f1d6b5634c36",
       "title": "Регистрация в системе Честный знак",
       "type": "articles",
-      "order": 5,
+      "order": 6,
       "updated_at": "2026-04-30",
       "date_kind": "updated",
       "added_at": "2026-09-09T10:36:12+03:00",
@@ -7543,7 +7566,7 @@
       "sha": "c62b4564ca5970c2e56f70b4228d333982fb205d",
       "title": "Частичное выбытие маркированного товара",
       "type": "articles",
-      "order": 9,
+      "order": 10,
       "updated_at": "2026-12-15",
       "date_kind": "updated",
       "added_at": "2026-09-09T10:36:12+03:00",
@@ -11392,7 +11415,7 @@
       "also_in": [
         {
           "path": "articles/5S AUTO/Маркировка",
-          "order": 10
+          "order": 11
         },
         {
           "path": "articles/5S AUTO/Торговое оборудование",
