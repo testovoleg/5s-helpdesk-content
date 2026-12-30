@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T17:11:48+03:00",
+  "generated_at": "2026-12-30T17:12:16+03:00",
   "count": 704,
   "sections": {
     "tips": [
@@ -952,7 +952,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Управление приложением 5S LINK v2",
       "file": "upravlenie-prilozheniem-5s-link-v2.md",
       "id": "upravlenie-prilozheniem-5s-link-v2",
-      "sha": "a455ce2beff0b4c62b2b5abd138b87f845cda977",
+      "sha": "330802af8dffbe4471c6b3fa1cd9532d0aa211ac",
       "title": "Управление приложением 5S LINK v2",
       "type": "articles",
       "order": 4,
@@ -965,7 +965,7 @@
           "kind": "created"
         }
       ],
-      "reading_time": 7,
+      "reading_time": 8,
       "also_in": [
         {
           "path": "articles/5S AUTO/Приложение 5S LINK",
@@ -1032,7 +1032,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Интерфейс 5S LINK v2",
       "file": "interfeys-5s-link-v2.md",
       "id": "interfeys-5s-link-v2",
-      "sha": "c655c11eb3580cd025a3abc81f8e57eba469566e",
+      "sha": "7e296418aa9068a972e9d78fc0b6138f5e26ab5f",
       "title": "Интерфейс 5S LINK v2",
       "type": "articles",
       "order": 0,
@@ -1045,7 +1045,7 @@
           "kind": "created"
         }
       ],
-      "reading_time": 19,
+      "reading_time": 20,
       "also_in": [
         {
           "path": "articles/5S AUTO/Приложение 5S LINK",
@@ -1057,7 +1057,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Регистрация и авторизация в 5S LINK v2",
       "file": "registraciya-i-avtorizaciya-v-5s-link-v2.md",
       "id": "registraciya-i-avtorizaciya-v-5s-link-v2",
-      "sha": "85f071058ed20f188f4c981080c47d7c721f8f24",
+      "sha": "6e83ba25f4a7b1b9eea794e1903a3241f58c9d96",
       "title": "Регистрация и авторизация в 5S LINK v2",
       "type": "articles",
       "order": 2,
@@ -1070,7 +1070,7 @@
           "kind": "created"
         }
       ],
-      "reading_time": 10,
+      "reading_time": 9,
       "also_in": [
         {
           "path": "articles/5S AUTO/Приложение 5S LINK",
@@ -7303,7 +7303,7 @@
       "path": "articles/5S LINK/Приложение 5S LINK/Настройка приложения 5S LINK v2",
       "file": "nastroyka-prilozheniya-5s-link-v2.md",
       "id": "nastroyka-prilozheniya-5s-link-v2",
-      "sha": "248de25253f445d760384d675cc9347cb35fbd44",
+      "sha": "27aa8a30f4f6b7ea17f84dae202624c1ada22502",
       "title": "Настройка интеграции программы с 5S LINK v2",
       "type": "articles",
       "order": 3,
@@ -7340,7 +7340,7 @@
           "kind": "updated"
         }
       ],
-      "reading_time": 17,
+      "reading_time": 16,
       "also_in": [
         {
           "path": "articles/5S AUTO/Приложение 5S LINK",

@@ -1,6 +1,6 @@
 # Настройка интеграции программы с 5S LINK v2
 
-<table><tr><td><b>Время чтения:</b> 17 мин.</td><td><b>Обновлено:</b> 30.12.2026</td></tr></table>
+<table><tr><td><b>Время чтения:</b> 16 мин.</td><td><b>Обновлено:</b> 30.12.2026</td></tr></table>
 
 <sub>Источник: https://www.5systems.ru/help/nastroyka-prilozheniya-5s-link-v2</sub>
 
